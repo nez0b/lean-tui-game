@@ -1,0 +1,47 @@
+title: A mirror in front of a mirror
+paint: accent = 2 4 5; accent2 = 3; good = ihl ihr; goal = t
+=== A tree. The branch with 2, 4 and 5 hangs on the left, and 3 hangs on the right.
+         t
+         1
+       /   \
+     2       3
+   /   \
+ 4       5
+=== mirror swaps left and right at every node, so 4 and 5 change places too.
+         t                mirror t
+         1                    1
+       /   \                /   \
+     2       3   ═══▶     3       2
+   /   \                        /   \
+ 4       5                    5       4
+=== Do it again and each node is back where it was. For one tree you can see it. For all trees you need induction.
+         t                mirror t           mirror (mirror t)
+         1                    1                      1
+       /   \                /   \                  /   \
+     2       3   ═══▶     3       2      ═══▶    2       3
+   /   \                        /   \          /   \
+ 4       5                    5       4      4       5
+=== One step of mirror swaps the two subtrees, and mirrors each of them.
+         t                mirror t           mirror (mirror t)
+         1                    1                      1
+       /   \                /   \                  /   \
+     2       3   ═══▶     3       2      ═══▶    2       3
+   /   \                        /   \          /   \
+ 4       5                    5       4      4       5
+
+
+  mirror (node n l r)    = node n (mirror r) (mirror l)
+=== Two steps swap them back. What is left is the same claim for l and for r, and those are the two hypotheses.
+         t                mirror t           mirror (mirror t)
+         1                    1                      1
+       /   \                /   \                  /   \
+     2       3   ═══▶     3       2      ═══▶    2       3
+   /   \                        /   \          /   \
+ 4       5                    5       4      4       5
+
+
+  mirror (node n l r)    = node n (mirror r) (mirror l)
+
+  mirror (node n (mirror r) (mirror l))
+     = node n (mirror (mirror l)) (mirror (mirror r))
+     = node n l r                     by ihl and ihr

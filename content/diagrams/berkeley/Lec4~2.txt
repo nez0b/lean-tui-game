@@ -1,0 +1,82 @@
+title: Sensitivity counts the neighbours that disagree
+paint: star = ◉ 110; bad = ✗ ○════════════ ○══════════ ═══════◉ ══════◉ ╱; good = ✓; accent = x₀ x₁; accent2 = x₂
+=== Every input is a corner x₀x₁x₂ of a cube. Two corners are joined when they differ in one bit.
+  f x = if x₀ then x₁ else x₂      ● f = 1      ○ f = 0
+
+              011 ●───────────────────● 111
+               /  │                /  │
+             /    │              /    │
+      001 ●───────────────────○ 101   │
+          │       │           │       │
+          │       │           │       │
+          │   010 ○────────── │ ──────● 110
+          │    /              │    /
+          │  /                │  /
+      000 ○───────────────────○ 100
+=== Stand at 110. The three edges that leave it are the three single flips.
+  f x = if x₀ then x₁ else x₂      ● f = 1      ○ f = 0
+
+              011 ●───────────────────● 111   x = 110,  f x = 1
+               /  │                /  │
+             /    │              /    │
+      001 ●───────────────────○ 101   │
+          │       │           │       │
+          │       │           │       │
+          │   010 ○────────── │ ──────◉ 110
+          │    /              │    /
+          │  /                │  /
+      000 ○───────────────────○ 100
+=== Flip x₀ and you land on 010, where f is 0. The answer changed, so x₀ is sensitive here.
+  f x = if x₀ then x₁ else x₂      ● f = 1      ○ f = 0
+
+              011 ●───────────────────● 111   x = 110,  f x = 1
+               /  │                /  │
+             /    │              /    │       flip x₀:  f = 0  ✗
+      001 ●───────────────────○ 101   │
+          │       │           │       │
+          │       │           │       │
+          │   010 ○══════════ │ ══════◉ 110
+          │    /              │    /
+          │  /                │  /
+      000 ○───────────────────○ 100
+=== Flip x₁ and you land on 100. The answer changes again.
+  f x = if x₀ then x₁ else x₂      ● f = 1      ○ f = 0
+
+              011 ●───────────────────● 111   x = 110,  f x = 1
+               /  │                /  │
+             /    │              /    │       flip x₀:  f = 0  ✗
+      001 ●───────────────────○ 101   │       flip x₁:  f = 0  ✗
+          │       │           │       │
+          │       │           │       │
+          │   010 ○══════════ │ ══════◉ 110
+          │    /              │    ╱
+          │  /                │  ╱
+      000 ○───────────────────○ 100
+=== Flip x₂ and you go up to 111, where f is still 1. This bit does not matter at 110.
+  f x = if x₀ then x₁ else x₂      ● f = 1      ○ f = 0
+
+              011 ●───────────────────● 111   x = 110,  f x = 1
+               /  │                /  │
+             /    │              /    │       flip x₀:  f = 0  ✗
+      001 ●───────────────────○ 101   │       flip x₁:  f = 0  ✗
+          │       │           │       │       flip x₂:  f = 1  ✓
+          │       │           │       │
+          │   010 ○══════════ │ ══════◉ 110
+          │    /              │    ╱
+          │  /                │  ╱
+      000 ○───────────────────○ 100
+=== Two of three neighbours disagree. No corner of this cube has more than two, so s(f) = 2.
+  f x = if x₀ then x₁ else x₂      ● f = 1      ○ f = 0
+
+              011 ●───────────────────● 111   x = 110,  f x = 1
+               /  │                /  │
+             /    │              /    │       flip x₀:  f = 0  ✗
+      001 ●───────────────────○ 101   │       flip x₁:  f = 0  ✗
+          │       │           │       │       flip x₂:  f = 1  ✓
+          │       │           │       │
+          │   010 ○══════════ │ ══════◉ 110
+          │    /              │    ╱
+          │  /                │  ╱
+      000 ○───────────────────○ 100
+
+  sensitivityAt f x = 2        sensitivity f = the largest count = 2

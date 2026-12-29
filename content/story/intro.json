@@ -141,7 +141,7 @@
       "planet": "Tactica",
       "biome": "ocean",
       "arrive": [
-        "QED: Until now you wrote proofs whole. Down there, you build them one move at a time.",
+        "QED: So far you mostly wrote proofs in one piece. Down there, you build them one move at a time.",
         "QED: Watch the goal panel. It always shows what is in your bag and what is left to prove."
       ],
       "clear": [
@@ -178,7 +178,7 @@
       "biome": "storm",
       "arrive": [
         "LOG: Large object ahead. It is a library. It is holding position in our path.",
-        "QED: The Archivist guards it. Twenty questions, everything you have seen so far, and no lesson text to lean on.",
+        "QED: The Archivist guards it. Twenty questions, everything you have seen so far, and nothing new. Old lessons are allowed.",
         "QED: Take them one at a time. It has waited a long time. It can wait for you."
       ],
       "clear": [
@@ -338,7 +338,7 @@
       "biome": "ice",
       "arrive": [
         "LOG: Something is growing across the only way out. It branches.",
-        "QED: The Arborist keeps binary trees. Every branch holds a smaller tree, so every proof gives you two hypotheses.",
+        "QED: The Arborist keeps binary trees. Every branch holds a smaller tree, so an induction gives you two hypotheses.",
         "QED: Everything you know goes into this one. I will be here. I will also be checking."
       ],
       "clear": [

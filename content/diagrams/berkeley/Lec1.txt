@@ -1,0 +1,42 @@
+title: One step that works on every line
+paint: good = ih S; accent = 1² 2² 3² (n+1)²; dim = ⋮
+=== Add up the squares, and compare with the formula. For n = 0 both sides are 0. Lean checks that by rfl.
+  n             squares added up          n(n+1)(2n+1)/6
+  ──────────────────────────────────────────────────────
+  0                    0                        0
+=== Three more lines agree. You could go on all night, and there would still be lines you have not checked.
+  n             squares added up          n(n+1)(2n+1)/6
+  ──────────────────────────────────────────────────────
+  0                    0                        0
+                             + 1²
+  1                    1                        1
+                             + 2²
+  2                    5                        5
+                             + 3²
+  3                   14                       14
+=== So take any line n, and suppose that both sides agree there. That is the induction hypothesis, ih.
+  n             squares added up          n(n+1)(2n+1)/6
+  ──────────────────────────────────────────────────────
+  0                    0                        0
+                             + 1²
+  1                    1                        1
+                             + 2²
+  2                    5                        5
+                             + 3²
+  3                   14                       14
+                       ⋮                        ⋮
+  n                    S          =  ih  =      S
+=== The left side grows by (n+1)². Algebra shows that the formula grows by the same amount. So every line agrees.
+  n             squares added up          n(n+1)(2n+1)/6
+  ──────────────────────────────────────────────────────
+  0                    0                        0
+                             + 1²
+  1                    1                        1
+                             + 2²
+  2                    5                        5
+                             + 3²
+  3                   14                       14
+                       ⋮                        ⋮
+  n                    S          =  ih  =      S
+                             + (n+1)²                + (n+1)²
+  n+1          S + (n+1)²            =     S + (n+1)²

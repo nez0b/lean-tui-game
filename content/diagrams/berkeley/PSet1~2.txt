@@ -1,0 +1,27 @@
+title: Two triangles make a rectangle
+paint: accent = ●; accent2 = ○; goal = n
+=== The numbers 1, 2, 3 and 4 as rows of dots. sumFirstN 5 stops before 5, so there are four rows.
+    sumFirstN 5  =  0 + 1 + 2 + 3 + 4
+
+        ●
+        ●  ●
+        ●  ●  ●
+        ●  ●  ●  ●
+=== Turn a copy upside down and fit it in. Each row now has 5 dots.
+    sumFirstN 5  =  0 + 1 + 2 + 3 + 4
+
+        ●  ○  ○  ○  ○
+        ●  ●  ○  ○  ○
+        ●  ●  ●  ○  ○
+        ●  ●  ●  ●  ○
+=== Two triangles fill n - 1 rows of n dots. A picture for n = 5, and by induction a theorem for every n.
+    sumFirstN 5  =  0 + 1 + 2 + 3 + 4
+
+        ●  ○  ○  ○  ○   ▲
+        ●  ●  ○  ○  ○   │ n - 1
+        ●  ●  ●  ○  ○   │
+        ●  ●  ●  ●  ○   ▼
+
+        ◀──── n ────▶
+
+    2 * sumFirstN n  =  n * (n - 1)

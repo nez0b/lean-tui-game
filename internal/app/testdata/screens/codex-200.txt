@@ -27,7 +27,7 @@
 │   Classical Logic          ┃ ││                                                                                                                                                                    ┃ │
 │   Nat Proofs               ┃ ││ ▎ theorem repeat_assumption (P : Prop) : P → P := by                                                                                                               ┃ │
 │   List Proofs              ┃ ││ ▎   intro h    -- introduces hypothesis `h : P`                                                                                                                    ┃ │
-│   Final Quiz               ┃ ││ ▎   exact h    -- closes the goal with `h`                                                                                                                         ┃ │
+│   Final Quiz               │ ││ ▎   exact h    -- closes the goal with `h`                                                                                                                         ┃ │
 │ Natural Number Game        │ ││                                                                                                                                                                    │ │
 │   Tutorial World           │ ││ Follow the proof state in this example:                                                                                                                            │ │
 │   Addition World           │ ││ • Before intro h, the goal is P → P.                                                                                                                               │ │

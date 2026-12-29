@@ -1,5 +1,5 @@
  ✦ Home › Blueprints                                                                                                                                               Lv 10 ██████▋       ★ 189  ▲ 24 days
-   Dropping never lengthens     The descent lemma     Projected online gradient descent     The 1/T rate     Exponential convergence     Von Neumann's minimax theorem     Mirror descent
+   The message comes back     From colours to values     The descent lemma     Projected online gradient descent     The 1/T rate     Exponential convergence     Von Neumann's minimax theorem   …
 
 
 

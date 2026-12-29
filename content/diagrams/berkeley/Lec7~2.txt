@@ -1,0 +1,63 @@
+title: Why the key opens the lock
+paint: good = [3] [1]; accent = Fermat: turns; star = 301
+=== The powers of 3 modulo 7. Each step around the wheel multiplies by 3.
+                1                 one step: times 3
+           ↗         ↘
+                                  3⁰ = 1
+      5                  [3]      3¹ = 3
+                                  3² = 2
+      ↑      mod 7        ↓       3³ = 6
+
+      4                   2
+
+           ↖         ↙
+                6
+=== After 6 steps you are back at 1. That is Fermat's little theorem for p = 7.
+               [1]                one step: times 3
+           ↗         ↘
+                                  3⁶ = 1
+      5                   3
+                                  Fermat:  x ^ (p - 1) = 1
+      ↑      mod 7        ↓       for every x ≠ 0,
+                                  and 0 stays 0
+      4                   2
+
+           ↖         ↙
+                6
+=== The keys are chosen so that e * d is 1 more than a multiple of 6. So encrypting and decrypting ends at 3 again.
+                1                 n = 7 * 11,  e = 7,  d = 43
+           ↗         ↘
+                                  e * d = 301
+      5                  [3]            = 1 + 50 * 6
+
+      ↑      mod 7        ↓       50 turns and one step:
+                                  3 ^ 301 = 3
+      4                   2
+
+           ↖         ↙
+                6
+=== The same exponent is also 1 more than a multiple of 10, so the wheel for 11 agrees.
+                1                 n = 7 * 11,  e = 7,  d = 43
+           ↗         ↘
+                                  e * d = 301
+      5                  [3]            = 1 + 50 * 6
+
+      ↑      mod 7        ↓       50 turns and one step:
+                                  3 ^ 301 = 3
+      4                   2
+                                  mod 11:  301 = 1 + 30 * 10
+           ↖         ↙                     3 ^ 301 = 3
+                6
+=== Right modulo 7 and right modulo 11 is right modulo 77, because 7 and 11 are coprime.
+                1                 n = 7 * 11,  e = 7,  d = 43
+           ↗         ↘
+                                  e * d = 301
+      5                  [3]            = 1 + 50 * 6
+
+      ↑      mod 7        ↓       50 turns and one step:
+                                  3 ^ 301 = 3
+      4                   2
+                                  mod 11:  301 = 1 + 30 * 10
+           ↖         ↙                     3 ^ 301 = 3
+                6
+                                  mod 77:  3 ^ 301 = 3

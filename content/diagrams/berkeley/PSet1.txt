@@ -1,0 +1,43 @@
+title: The lemma that nobody asked for
+paint: accent = 1 2 L; accent2 = 3 4 5 M; good = ih
+=== Two lists, one after the other.
+              ┌───┬───┐  ┌───┬───┬───┐
+  L ++ M      │ 1 │ 2 │  │ 3 │ 4 │ 5 │
+              └───┴───┘  └───┴───┴───┘
+=== Read the whole thing backwards. The elements of M now come first.
+              ┌───┬───┐  ┌───┬───┬───┐
+  L ++ M      │ 1 │ 2 │  │ 3 │ 4 │ 5 │
+              └───┴───┘  └───┴───┴───┘
+
+                        ▼
+              ┌───┬───┬───┐  ┌───┬───┐
+  reverse     │ 5 │ 4 │ 3 │  │ 2 │ 1 │
+              └───┴───┴───┘  └───┴───┘
+=== Each part is reversed, and the parts change places. This is the lemma.
+              ┌───┬───┐  ┌───┬───┬───┐
+  L ++ M      │ 1 │ 2 │  │ 3 │ 4 │ 5 │
+              └───┴───┘  └───┴───┴───┘
+                 L             M
+                        ▼
+              ┌───┬───┬───┐  ┌───┬───┐
+  reverse     │ 5 │ 4 │ 3 │  │ 2 │ 1 │
+              └───┴───┴───┘  └───┴───┘
+              reverse  M     reverse  L
+
+  reverse (L ++ M)  =  reverse M ++ reverse L
+=== Without it, reversing twice gets stuck at reverse (... ++ [x]). With it, one rewrite brings x back to the front.
+              ┌───┬───┐  ┌───┬───┬───┐
+  L ++ M      │ 1 │ 2 │  │ 3 │ 4 │ 5 │
+              └───┴───┘  └───┴───┴───┘
+                 L             M
+                        ▼
+              ┌───┬───┬───┐  ┌───┬───┐
+  reverse     │ 5 │ 4 │ 3 │  │ 2 │ 1 │
+              └───┴───┴───┘  └───┴───┘
+              reverse  M     reverse  L
+
+  reverse (L ++ M)  =  reverse M ++ reverse L
+
+  reverse (reverse (x :: xs))  =  reverse (reverse xs ++ [x])
+                               =  [x] ++ reverse (reverse xs)
+                               =  x :: xs     by ih

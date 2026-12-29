@@ -1,0 +1,165 @@
+{
+  "course": "berkeley",
+  "galaxy": {
+    "name": "The Proving Grounds",
+    "tagline": "A graduate course, checked line by line",
+    "palette": "green"
+  },
+  "opening": [
+    "QED: Berkeley, Captain. Eight lectures and three problem sets, every theorem down to the axioms.",
+    "QED: You will know most of these theorems. That helps less than you think. Knowing why something is true and saying it without a gap are different skills.",
+    "QED: From here on we have Mathlib aboard. It is a large library. When you need a fact, it is probably in there under a sensible name.",
+    "LOG: Ten exercises in the course notes came without solutions. All ten have been proved. The proofs are in the hold, marked unofficial."
+  ],
+  "ending": [
+    "QED: Automata, decision trees, graphs, codes, a cipher and two reductions. All of it checked, and none of it on trust.",
+    "QED: You also found a few places where the lecture notes were wrong. Reading that carefully is a habit now. I am sorry about that.",
+    "QED: Next is the edge of my chart: online learning and optimization. Regret, descent, minimax. You know that country better than I do.",
+    "LOG: Course set for the Gradient Expanse."
+  ],
+  "units": {
+    "Lec1": {
+      "title": "First proofs",
+      "planet": "First Light",
+      "biome": "moonrock",
+      "arrive": [
+        "QED: The first lecture proves that 2 + 5 is 7. Do not be offended. We are checking the instruments, not you.",
+        "QED: Then we ask why n + 0 = n is free and 0 + n = n is not. That question has a longer reach than it seems.",
+        "LOG: Two famous conjectures logged in this sector. Landing there is optional. Nobody has come back with a proof of the second."
+      ],
+      "clear": [
+        "QED: Unfold once, rewrite with the hypothesis, finish with arithmetic. That was a whole induction. Most of the others look the same."
+      ]
+    },
+    "Lec2": {
+      "title": "Tactics at work",
+      "planet": "Looking Glass",
+      "biome": "crystal",
+      "arrive": [
+        "QED: Every connective has two sides: how to prove it, and how to use it. Learn the pairs and the rest is bookkeeping.",
+        "QED: There is a tree on this planet that is its own reflection's reflection. You will be asked to say why."
+      ],
+      "clear": [
+        "QED: The tree had two branches, so you got two hypotheses. Lean hands out exactly as many as the data has parts."
+      ]
+    },
+    "PSet1": {
+      "title": "Numbers and lists",
+      "planet": "Palindra",
+      "biome": "desert",
+      "arrive": [
+        "QED: Homework, Captain. The first half is for your hands. The second half is for you.",
+        "QED: A list is nothing, or one thing and a list. Say that slowly and you have the proof of every theorem down there."
+      ],
+      "clear": [
+        "QED: You reversed a list twice and got it back, but only after proving a lemma nobody asked for.",
+        "QED: Remember how you found it. The goal you were stuck on was the statement."
+      ]
+    },
+    "Lec3": {
+      "title": "Logic and automata",
+      "planet": "Turnstile",
+      "biome": "ringed",
+      "arrive": [
+        "QED: The machines here have no memory except the state they are in. They read a letter, they change state, they forget.",
+        "QED: Before that, some logic: there is, for all, exactly one. To prove that something exists, bring it along."
+      ],
+      "clear": [
+        "QED: You built three machines by asking what each one must remember. The answer to that question is the set of states."
+      ]
+    },
+    "Lec4": {
+      "title": "Trees and sensitivity",
+      "planet": "Querent",
+      "biome": "jungle",
+      "arrive": [
+        "QED: Everything on this planet is a question about one bit. The trees ask, you answer, and we count the questions.",
+        "QED: If flipping a bit changes the answer, a tree that never looked at that bit cannot be right. The whole lecture is in that sentence.",
+        "QED: The course left five exercises here without a solution. I have checked ours. You will want your own."
+      ],
+      "clear": [
+        "QED: Sensitivity below path length, path length below depth, depth at most n. AND makes all of them equal.",
+        "QED: How far apart can the two ends be? That stayed open for decades. The answer came in 2019, and its key step fits on a page or two."
+      ]
+    },
+    "PSet2": {
+      "title": "Machines, proved correct",
+      "planet": "Parity",
+      "biome": "gas",
+      "arrive": [
+        "QED: You built the machines. Now you prove that they do what you said, for every word there is. Testing stops being enough here.",
+        "QED: A warning about the last one: the claim you want is too weak to prove. Ask for more."
+      ],
+      "clear": [
+        "QED: The claim about one state would not go through. The claim about every state did. Induction pays you in the currency you ask for."
+      ]
+    },
+    "Lec5": {
+      "title": "Colouring and walks",
+      "planet": "Chromata",
+      "biome": "ocean",
+      "arrive": [
+        "QED: Islands and bridges, and no two islands joined by a bridge may share a colour. We have one colour more than any island has bridges.",
+        "QED: After that we walk. If a walk is longer than the map, it has been somewhere twice."
+      ],
+      "clear": [
+        "QED: Greedy colouring, one vertex at a time. It never needs to be clever, because there is always one colour nobody nearby has used.",
+        "LOG: Two hypotheses borrowed for the short walk theorem. Repayment is due at Problem Set 3."
+      ]
+    },
+    "Lec6": {
+      "title": "Error-correcting codes",
+      "planet": "Static",
+      "biome": "storm",
+      "arrive": [
+        "QED: Radio is bad down there. Some of what you hear will be wrong, and nobody will tell you which part.",
+        "QED: So we speak in words that lie far apart. Then a damaged word is still closer to the right one than to any other.",
+        "QED: Bring the triangle inequality. You were told to keep it."
+      ],
+      "clear": [
+        "QED: Balls that do not touch must fit into the space. That is the Hamming bound, and it is a statement about packing.",
+        "QED: You also proved every exercise the notes left open. The decoder and I are grateful."
+      ]
+    },
+    "PSet3": {
+      "title": "Colourings, connectivity",
+      "planet": "Shortcut",
+      "biome": "desert",
+      "arrive": [
+        "QED: We owe two lemmas from the last graph lecture. Here is the bill.",
+        "QED: One says that a list without repeats fits into the vertex set. The other says that skipping ahead never makes a walk longer.",
+        "QED: The second sounds too obvious to need a proof. Those are the ones that take an afternoon."
+      ],
+      "clear": [
+        "QED: Paid in full. The short walk theorem now stands with nothing underneath it but the definitions."
+      ]
+    },
+    "Lec7": {
+      "title": "Counting steps, and RSA",
+      "planet": "Tollgate",
+      "biome": "lava",
+      "arrive": [
+        "QED: Every step costs one coin here, and the program carries its own bill. First we show that it sorts. Then we show what it owes.",
+        "QED: On the far side there is a lock with two primes in it. We will not break it. We will prove that the key opens it."
+      ],
+      "clear": [
+        "QED: One prime, then the other, then both at once. Fermat did the work, and the Chinese remainder theorem did the joining.",
+        "QED: Note what you did not prove: that nobody else can open it. No one has."
+      ]
+    },
+    "Lec8": {
+      "title": "Reductions",
+      "planet": "Gadgetry",
+      "biome": "ice",
+      "arrive": [
+        "QED: Last lecture. We do not solve any problem here. We show that one problem is another one in disguise.",
+        "QED: Both directions count. A translation that always says yes is easy to write, and worthless.",
+        "QED: The notes ask for a counterexample on this planet that does not exist. You will prove that it does not."
+      ],
+      "clear": [
+        "QED: A colouring came in, and an assignment came out. Hardness travels along that arrow.",
+        "QED: And the small cases? You let the machine look at all of them. That is not cheating, Captain. That is what it is for."
+      ]
+    }
+  }
+}

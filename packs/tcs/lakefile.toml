@@ -17,9 +17,9 @@ globs = ["Voyage.+"]
 [[lean_lib]]
 name = "Berkeley"
 srcDir = "courses/berkeley/solutions"
-globs = []  # one entry per unit that exists, e.g. "Lec1.+"
+globs = ["Lec1.+", "Lec2.+", "PSet1.+", "Lec3.+", "Lec4.+", "PSet2.+", "Lec5.+", "Lec6.+", "PSet3.+", "Lec7.+", "Lec8.+"]  # one entry per unit that exists
 
 [[lean_lib]]
 name = "Optimization"
 srcDir = "courses/optimization/solutions"
-globs = ["Regret.+"]  # one entry per unit that exists
+globs = ["Convexity.+", "Regret.+", "Descent.+", "Minimax.+", "Mirror.+"]  # one entry per unit that exists

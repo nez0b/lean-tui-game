@@ -1,0 +1,72 @@
+title: A machine that forgets everything but its state
+paint: good = ● ✓; accent = I; accent2 = O; goal = 0
+=== This machine counts the letters I, modulo 3. Its only memory is the state it is in.
+  word      I    O    I    I                 ● the machine is here
+            ▲
+
+       ┌───────┐   I   ┌───────┐   I   ┌───────┐
+  ────▶│ 0   ● │──────▶│ 1     │──────▶│ 2     │
+       └───────┘       └───────┘       └───┬───┘
+           ▲                               │
+           └───────────────  I  ───────────┘
+
+  letter O: stay where you are
+  accept in state 0
+
+  run M 0 [I, O, I, I]
+=== The first letter is I, so it moves from 0 to 1. The letter is then gone for good.
+  word      I    O    I    I                 ● the machine is here
+                 ▲
+
+       ┌───────┐   I   ┌───────┐   I   ┌───────┐
+  ────▶│ 0     │──────▶│ 1   ● │──────▶│ 2     │
+       └───────┘       └───────┘       └───┬───┘
+           ▲                               │
+           └───────────────  I  ───────────┘
+
+  letter O: stay where you are
+  accept in state 0
+
+  run M 1 [O, I, I]
+=== The letter O does not change the count. It stays in 1.
+  word      I    O    I    I                 ● the machine is here
+                      ▲
+
+       ┌───────┐   I   ┌───────┐   I   ┌───────┐
+  ────▶│ 0     │──────▶│ 1   ● │──────▶│ 2     │
+       └───────┘       └───────┘       └───┬───┘
+           ▲                               │
+           └───────────────  I  ───────────┘
+
+  letter O: stay where you are
+  accept in state 0
+
+  run M 1 [I, I]
+=== Another I. Now it knows that it has seen 2, modulo 3. It does not know which ones.
+  word      I    O    I    I                 ● the machine is here
+                           ▲
+
+       ┌───────┐   I   ┌───────┐   I   ┌───────┐
+  ────▶│ 0     │──────▶│ 1     │──────▶│ 2   ● │
+       └───────┘       └───────┘       └───┬───┘
+           ▲                               │
+           └───────────────  I  ───────────┘
+
+  letter O: stay where you are
+  accept in state 0
+
+  run M 2 [I]
+=== The last I takes it around to 0. The word is over, and 0 is an accepting state.
+  word      I    O    I    I                 ● the machine is here
+                              ▲ end
+
+       ┌───────┐   I   ┌───────┐   I   ┌───────┐
+  ────▶│ 0   ● │──────▶│ 1     │──────▶│ 2     │
+       └───────┘       └───────┘       └───┬───┘
+           ▲                               │
+           └───────────────  I  ───────────┘
+
+  letter O: stay where you are
+  accept in state 0
+
+  run M 0 []  =  0      accepts M [I, O, I, I] = true  ✓

@@ -1,0 +1,64 @@
+title: Four boxes, five stops
+paint: accent = ●; star = u v; warn = x
+=== Put every stop of a walk into the box of its vertex. The graph has four vertices, so there are four boxes.
+  the stops of a walk     ·     ·     ·     ·     ·
+
+
+
+  the vertices            ┌───┐ ┌───┐ ┌───┐ ┌───┐
+                          │   │ │   │ │   │ │   │
+                          └───┘ └───┘ └───┘ └───┘
+                            u     x     b     v
+=== Three different stops, three boxes. So far nothing repeats.
+  the stops of a walk     u     x     b     ·     ·
+
+
+
+  the vertices            ┌───┐ ┌───┐ ┌───┐ ┌───┐
+                          │ ● │ │ ● │ │ ● │ │   │
+                          └───┘ └───┘ └───┘ └───┘
+                            u     x     b     v
+=== The next stop is x again. Two stops share a box, and with five stops and four boxes that had to happen.
+  the stops of a walk     u     x     b     x     ·
+
+
+
+  the vertices            ┌───┐ ┌───┐ ┌───┐ ┌───┐
+                          │ ● │ │● ●│ │ ● │ │   │
+                          └───┘ └───┘ └───┘ └───┘
+                            u     x     b     v
+=== The loop was for nothing. Use dropTo on the part after the first x, and it jumps to the second one.
+  the stops of a walk     u     x     b     x     ·
+                                ▲           ▲
+                                └─ dropTo ──┘
+
+  the vertices            ┌───┐ ┌───┐ ┌───┐ ┌───┐
+                          │ ● │ │● ●│ │ ● │ │   │
+                          └───┘ └───┘ └───┘ └───┘
+                            u     x     b     v
+=== Here are the two facts that Lecture 5 borrowed. The second needs an induction, however obvious it looks.
+  the stops of a walk     u     x     b     x     ·
+                                ▲           ▲
+                                └─ dropTo ──┘
+
+  the vertices            ┌───┐ ┌───┐ ┌───┐ ┌───┐
+                          │ ● │ │● ●│ │ ● │ │   │
+                          └───┘ └───┘ └───┘ └───┘
+                            u     x     b     v
+
+  l.Nodup         ⇒   l.length ≤ Fintype.card V
+  length_dropTo_le  (p.dropTo x hx).length ≤ p.length
+=== With both proved, the short walk theorem needs no hypotheses.
+  the stops of a walk     u     x     b     x     ·
+                                ▲           ▲
+                                └─ dropTo ──┘
+
+  the vertices            ┌───┐ ┌───┐ ┌───┐ ┌───┐
+                          │ ● │ │● ●│ │ ● │ │   │
+                          └───┘ └───┘ └───┘ └───┘
+                            u     x     b     v
+
+  l.Nodup         ⇒   l.length ≤ Fintype.card V
+  length_dropTo_le  (p.dropTo x hx).length ≤ p.length
+
+  every connected u and v have a walk with p.length < Fintype.card V

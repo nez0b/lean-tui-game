@@ -1,0 +1,48 @@
+title: Two extra items
+paint: accent = 3 5; accent2 = 6; star = 20 22; good = ⇔ 28
+=== Subset Sum: do some of the items weigh exactly 8? Here 3 and 5 do.
+  ┌─────┬─────────┬───────────┐
+  │  3  │    5    │     6     │     W = 14
+  └─────┴─────────┴───────────┘
+  ◀────── 8 ──────▶
+  target T = 8:  take 3 and 5
+=== Partition asks for two equal halves. These two sides weigh 8 and 6, so this split is no answer yet.
+  ┌─────┬─────────┐
+  │  3  │    5    │                 8
+  └─────┴─────────┘
+
+  ┌───────────┐
+  │     6     │                     6
+  └───────────┘
+=== Add an item of weight 20 on one side and one of weight 22 on the other. Now both sides weigh 28.
+  ┌─────┬─────────┬───────────────────────────────────────┐
+  │  3  │    5    │              2W - T = 20              │  = 28
+  └─────┴─────────┴───────────────────────────────────────┘
+
+  ┌───────────┬───────────────────────────────────────────┐
+  │     6     │                 W + T = 22                │  = 28
+  └───────────┴───────────────────────────────────────────┘
+=== This is no accident. The new weights are chosen so that both sides reach 2W whenever the first side weighs T.
+  ┌─────┬─────────┬───────────────────────────────────────┐
+  │  3  │    5    │              2W - T = 20              │  = 28
+  └─────┴─────────┴───────────────────────────────────────┘
+
+  ┌───────────┬───────────────────────────────────────────┐
+  │     6     │                 W + T = 22                │  = 28
+  └───────────┴───────────────────────────────────────────┘
+
+  T       + (2W - T)  =  2W
+  (W - T) + (W + T)   =  2W
+=== And back: in any equal split the new items are apart, so the old items beside 20 weigh exactly T.
+  ┌─────┬─────────┬───────────────────────────────────────┐
+  │  3  │    5    │              2W - T = 20              │  = 28
+  └─────┴─────────┴───────────────────────────────────────┘
+
+  ┌───────────┬───────────────────────────────────────────┐
+  │     6     │                 W + T = 22                │  = 28
+  └───────────┴───────────────────────────────────────────┘
+
+  20 + 22 = 42  >  28       so they are never on the same side
+  next to 20:  28 - 20 = 8 = T
+
+  SubsetSum w T   ⇔   Partition (partitionWeight w T)

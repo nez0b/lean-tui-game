@@ -1,6 +1,6 @@
 title: x ≤ y means: here is the gap
 paint: goal = ⊢; good = ha hb; star = refine obtain; accent = x y z
-=== x ≤ y is a ∃ in disguise: some c fits between them, with y = x + c. A proof is that c, plus a check.
+=== x ≤ y is a ∃ in disguise: some gap c with y = x + c. Here it is a. A proof is that gap, plus a check.
    x   ████████
 
    y   ████████▒▒▒▒            y = x + a

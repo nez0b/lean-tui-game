@@ -1,0 +1,63 @@
+title: A program that carries its own bill
+paint: star = ✓; accent = ticks; good = ≤
+=== Each comparison costs one tick. Inserting into the empty list compares nothing.
+  insertionSort [3, 1, 4, 2]      sorts the tail first
+
+  insert  into         result          ticks
+  2       []           [2]             none
+  4       [2]          [2, 4]          ✓
+
+
+
+
+  insert 4 [2]:   is 4 ≤ 2 ?  no   ✓
+                  end of list, put it here
+=== 1 is small, so it goes to the front after a single comparison.
+  insertionSort [3, 1, 4, 2]      sorts the tail first
+
+  insert  into         result          ticks
+  2       []           [2]             none
+  4       [2]          [2, 4]          ✓
+  1       [2, 4]       [1, 2, 4]       ✓
+
+
+
+  insert 1 [2, 4]:   is 1 ≤ 2 ?  yes  ✓
+                     put it here, stop looking
+=== 3 has to walk past 1 and 2. That is three comparisons, as many as there are elements in the list.
+  insertionSort [3, 1, 4, 2]      sorts the tail first
+
+  insert  into         result          ticks
+  2       []           [2]             none
+  4       [2]          [2, 4]          ✓
+  1       [2, 4]       [1, 2, 4]       ✓
+  3       [1, 2, 4]    [1, 2, 3, 4]    ✓ ✓ ✓
+
+
+  insert 3 [1, 2, 4]:   is 3 ≤ 1 ?  no   ✓
+                        is 3 ≤ 2 ?  no   ✓
+                        is 3 ≤ 4 ?  yes  ✓
+=== One insertion costs at most the length of the list. This input is lucky, and ends one tick below the worst case.
+  insertionSort [3, 1, 4, 2]      sorts the tail first
+
+  insert  into         result          ticks      at most
+  2       []           [2]             none         0
+  4       [2]          [2, 4]          ✓            1
+  1       [2, 4]       [1, 2, 4]       ✓            2
+  3       [1, 2, 4]    [1, 2, 3, 4]    ✓ ✓ ✓        3
+  ───────────────────────────────────────────────────────
+  total                                5            6
+=== Adding up the worst cases gives the recurrence, and the recurrence stays below n². Here that is 6 ≤ 16.
+  insertionSort [3, 1, 4, 2]      sorts the tail first
+
+  insert  into         result          ticks      at most
+  2       []           [2]             none         0
+  4       [2]          [2, 4]          ✓            1
+  1       [2, 4]       [1, 2, 4]       ✓            2
+  3       [1, 2, 4]    [1, 2, 3, 4]    ✓ ✓ ✓        3
+  ───────────────────────────────────────────────────────
+  total                                5            6
+
+  0 + 1 + 2 + ... + (n - 1)   ≤   n * n
+
+  (insertionSort xs).time  ≤  xs.length * xs.length

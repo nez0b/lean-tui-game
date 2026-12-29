@@ -1,0 +1,52 @@
+title: There is always a free colour
+paint: accent = 1; accent2 = 2; warn = 3; good = 4 free; star = v
+=== No vertex here has more than 3 neighbours. We claim that 4 colours are enough.
+  every degree ≤ D = 3                colours   1  2  3  4
+     a           b
+    (?) ─────── (?)
+     │           │
+     │           │
+    (?) ─────── (?) ─────── (?)
+     c           v           d
+=== Colour one vertex at a time. Four are done, and no edge between them has two equal ends. Now it is v's turn.
+  every degree ≤ D = 3                colours   1  2  3  4
+     a           b
+    (3) ─────── (1)
+     │           │
+     │           │
+    (2) ─────── (?) ─────── (3)
+     c           v           d
+
+  S = {a, b, c, d}  is done,  v is next
+=== List the colours that the neighbours of v use. This is the worst case: three neighbours, three different colours.
+  every degree ≤ D = 3                colours   1  2  3  4
+     a           b
+    (3) ─────── (1)                   b takes   1
+     │           │                    c takes      2
+     │           │                    d takes         3
+    (2) ─────── (?) ─────── (3)       free               4
+     c           v           d
+
+  S = {a, b, c, d}  is done,  v is next
+=== One colour is left. Give it to v. The old edges are still fine, and so are the new ones.
+  every degree ≤ D = 3                colours   1  2  3  4
+     a           b
+    (3) ─────── (1)                   b takes   1
+     │           │                    c takes      2
+     │           │                    d takes         3
+    (2) ─────── (4) ─────── (3)       free               4
+     c           v           d
+
+  S = {a, b, c, d, v}  is done
+=== The count works in every graph: at most D colours are taken, and there are D + 1.
+  every degree ≤ D = 3                colours   1  2  3  4
+     a           b
+    (3) ─────── (1)                   b takes   1
+     │           │                    c takes      2
+     │           │                    d takes         3
+    (2) ─────── (4) ─────── (3)       free               4
+     c           v           d
+
+  S = {a, b, c, d, v}  is done
+
+  colours used around v   ≤   neighbours of v   ≤   D   <   D + 1

@@ -1,0 +1,61 @@
+title: Words that are far apart
+paint: good = c ✓ 00000; accent2 = c' 11111; star = r ▲; bad = ✗ ?
+=== Two codewords that differ in all five places. On the way from one to the other you change one symbol at a time.
+  00000      10000      11000      11100      11110      11111
+    ● ──────── ○ ──────── ○ ──────── ○ ──────── ○ ──────── ●
+    c                                                      c'
+
+  C = {00000, 11111}      d = 5
+=== Draw a ball of radius 2 around each. Because d is 5, the balls do not meet.
+  00000      10000      11000      11100      11110      11111
+    ● ──────── ○ ──────── ○ ──────── ○ ──────── ○ ──────── ●
+    c                                                      c'
+
+  ◀────── distance ≤ 2 ──────▶    ◀────── distance ≤ 2 ──────▶
+
+  d = 2 t + 1  with  t = 2
+=== One symbol arrives wrong. The word r is still close to c, and far from c'.
+  00000      10000      11000      11100      11110      11111
+    ● ──────── ○ ──────── ○ ──────── ○ ──────── ○ ──────── ●
+    c                                                      c'
+               ▲ r
+  ◀────── distance ≤ 2 ──────▶    ◀────── distance ≤ 2 ──────▶
+
+  d = 2 t + 1  with  t = 2
+
+  1 error    distance to c: 1    to c': 4    decode gives c   ✓
+=== Two errors. Still inside the ball around c, so the nearest codeword is the right one.
+  00000      10000      11000      11100      11110      11111
+    ● ──────── ○ ──────── ○ ──────── ○ ──────── ○ ──────── ●
+    c                                                      c'
+                          ▲ r
+  ◀────── distance ≤ 2 ──────▶    ◀────── distance ≤ 2 ──────▶
+
+  d = 2 t + 1  with  t = 2
+
+  2 errors   distance to c: 2    to c': 3    decode gives c   ✓
+=== Three errors carry r into the other ball. The decoder now makes a mistake, and it cannot notice.
+  00000      10000      11000      11100      11110      11111
+    ● ──────── ○ ──────── ○ ──────── ○ ──────── ○ ──────── ●
+    c                                                      c'
+                                     ▲ r
+  ◀────── distance ≤ 2 ──────▶    ◀────── distance ≤ 2 ──────▶
+
+  d = 2 t + 1  with  t = 2
+
+  3 errors   distance to c: 3    to c': 2    decode gives c'  ✗
+
+  up to 4 errors, r is not a codeword: you know something is wrong
+=== Losing symbols is easier to repair, because you know where the holes are. One symbol that is left tells c from c'.
+  00000      10000      11000      11100      11110      11111
+    ● ──────── ○ ──────── ○ ──────── ○ ──────── ○ ──────── ●
+    c                                                      c'
+
+  ◀────── distance ≤ 2 ──────▶    ◀────── distance ≤ 2 ──────▶
+
+  d = 2 t + 1  with  t = 2
+
+  4 lost     ? ? 0 ? ?                  fits c = 00000 only
+                                        decode gives c   ✓
+
+  d = 5:   detect 4 errors,  correct 2 errors,  fill in 4 losses

@@ -1,0 +1,46 @@
+title: Reading a word in two sittings
+paint: good = yes; dim = no; accent = I; accent2 = O; star = w₁ w₂
+=== The machine starts in state no. Each letter moves it to the next state.
+  endsWithI      state = was the last letter an I ?
+
+  word           O        I        I        O        I
+
+  state    no
+=== After O, I, I it is in state yes, because the last letter it read was an I.
+  endsWithI      state = was the last letter an I ?
+
+  word           O        I        I        O        I
+
+  state    no  ──▶  no  ──▶  yes ──▶  yes
+=== Stop for lunch. You may forget the letters. The state is all the machine would have remembered.
+  endsWithI      state = was the last letter an I ?
+
+  word           O        I        I        O        I
+
+  state    no  ──▶  no  ──▶  yes ──▶  yes
+                                      ▲
+           w₁ = O I I             stop here, keep only the state
+=== Continue from that state, and you end where one long reading would end. This is run_append.
+  endsWithI      state = was the last letter an I ?
+
+  word           O        I        I        O        I
+
+  state    no  ──▶  no  ──▶  yes ──▶  yes ──▶  no  ──▶  yes
+                                      ▲
+           w₁ = O I I                    w₂ = O I
+
+  run M q (w₁ ++ w₂)  =  run M (run M q w₁) w₂
+=== Split off the last letter. From either state, reading I leads to yes. The rest of the correctness proof is bookkeeping.
+  endsWithI      state = was the last letter an I ?
+
+  word           O        I        I        O        I
+
+  state    no  ──▶  no  ──▶  yes ──▶  yes ──▶  no  ──▶  yes
+                                      ▲
+           w₁ = O I I                    w₂ = O I
+
+  run M q (w₁ ++ w₂)  =  run M (run M q w₁) w₂
+
+  the last letter is I :    no  ──I──▶ yes
+                            yes ──I──▶ yes
+  so the state before it does not matter

@@ -1,0 +1,62 @@
+title: A gadget that checks a clause
+paint: accent = 0; good = 1 ✓ ⇔; warn = 2; bad = ✗; goal = ground
+=== One clause becomes a triangle. Each corner hangs on one variable, and every variable hangs on the ground.
+                      (?)  ground
+         ┌─────────────┼─────────────┐
+        (?) x₀        (?) x₁        (?) x₂
+         │             │             │
+        (?) ───────── (?) ───────── (?)
+         └───────────────────────────┘
+
+
+  clause ⟨x₀, x₁, x₂⟩:  the three values must not all be equal
+=== The ground takes colour 0. So each variable must be 1 or 2, and we read these as true and false.
+                      (0)  ground
+         ┌─────────────┼─────────────┐
+        (1) x₀        (1) x₁        (2) x₂
+         │  true       │  true       │  false
+        (?) ───────── (?) ───────── (?)
+         └───────────────────────────┘
+
+
+  0 = ground,   1 = true,   2 = false
+=== Two values differ, so the triangle can be coloured: every edge has two different ends.
+                      (0)  ground
+         ┌─────────────┼─────────────┐
+        (1) x₀        (1) x₁        (2) x₂
+         │  true       │  true       │  false
+        (0) ───────── (2) ───────── (1)
+         └───────────────────────────┘
+
+
+  0 = ground,   1 = true,   2 = false
+
+  clauseNodeColor true true false  =  0, 2, 1   ✓
+=== Now all three are true. Every corner must avoid colour 1, and that leaves two colours for three corners.
+                      (0)  ground
+         ┌─────────────┼─────────────┐
+        (1) x₀        (1) x₁        (1) x₂
+         │  true       │  true       │  true
+        (?) ───────── (?) ───────── (?)
+         └───────────────────────────┘
+
+
+  0 = ground,   1 = true,   2 = false
+
+  each corner ≠ 1,  so only 0 and 2 are left
+  three corners, all different, two colours   ✗
+=== So the triangle can be coloured exactly when the clause is happy. Do this for every clause at once.
+                      (0)  ground
+         ┌─────────────┼─────────────┐
+        (1) x₀        (1) x₁        (1) x₂
+         │  true       │  true       │  true
+        (?) ───────── (?) ───────── (?)
+         └───────────────────────────┘
+
+
+  0 = ground,   1 = true,   2 = false
+
+  each corner ≠ 1,  so only 0 and 2 are left
+  three corners, all different, two colours   ✗
+
+  IsSatisfiable f   ⇔   Is3Colorable (ReductionGraph f)

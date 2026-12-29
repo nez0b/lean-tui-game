@@ -1,0 +1,77 @@
+title: Only the bits on the path can matter
+paint: good = [x₀] [x₁] ╚═══════╗ ╚═══╗ ║ answer; accent = x₀ x₁; accent2 = x₂
+=== A decision tree. Each node asks for one bit, and the answer sends you left (0) or right (1).
+  f x = if x₀ then x₁ else x₂               x₀ x₁ x₂
+
+                    x₀?
+            ┌───────┘ └───────┐
+          0 │                 │ 1
+           x₂?               x₁?
+       ┌───┘ └───┐       ┌───┘ └───┐
+     0 │         │ 1   0 │         │ 1
+       0         1       0         1
+=== Take an input that starts 1 1. You pay for each look. The first look shows x₀ = 1, so go right.
+  f x = if x₀ then x₁ else x₂               x₀ x₁ x₂
+                                            1  ·  ·
+                   [x₀]
+            ┌───────┘ └───────┐
+          0 │                 │ 1
+           x₂?               x₁?
+       ┌───┘ └───┐       ┌───┘ └───┐
+     0 │         │ 1   0 │         │ 1
+       0         1       0         1
+
+  questions asked: 1
+=== Now the tree asks for x₁. The whole left half of the tree has become irrelevant.
+  f x = if x₀ then x₁ else x₂               x₀ x₁ x₂
+                                            1  1  ·
+                   [x₀]
+            ┌───────┘ ╚═══════╗
+          0 │                 ║ 1
+           x₂?              [x₁]
+       ┌───┘ └───┐       ┌───┘ └───┐
+     0 │         │ 1   0 │         │ 1
+       0         1       0         1
+
+  questions asked: 2
+=== x₁ = 1, and this leaf says 1. Two questions were enough on this input.
+  f x = if x₀ then x₁ else x₂               x₀ x₁ x₂
+                                            1  1  ·
+                   [x₀]
+            ┌───────┘ ╚═══════╗
+          0 │                 ║ 1
+           x₂?              [x₁]
+       ┌───┘ └───┐       ┌───┘ ╚═══╗
+     0 │         │ 1   0 │         ║ 1
+       0         1       0         1 ◀ answer
+
+  questions asked: 2          pathLength t x = 2
+=== Nobody looked at x₂. Whatever it is, the tree takes the same path and gives the same answer.
+  f x = if x₀ then x₁ else x₂               x₀ x₁ x₂
+                                            1  1  0 or 1
+                   [x₀]
+            ┌───────┘ ╚═══════╗
+          0 │                 ║ 1
+           x₂?              [x₁]
+       ┌───┘ └───┐       ┌───┘ ╚═══╗
+     0 │         │ 1   0 │         ║ 1
+       0         1       0         1 ◀ answer
+
+  questions asked: 2          pathLength t x = 2
+
+  The path never met x₂, so flipping x₂ leaves the answer alone.
+=== So every sensitive bit is on the path. Take the worst input, and you get s(f) ≤ D(f).
+  f x = if x₀ then x₁ else x₂               x₀ x₁ x₂
+                                            1  1  0 or 1
+                   [x₀]
+            ┌───────┘ ╚═══════╗
+          0 │                 ║ 1
+           x₂?              [x₁]
+       ┌───┘ └───┐       ┌───┘ ╚═══╗
+     0 │         │ 1   0 │         ║ 1
+       0         1       0         1 ◀ answer
+
+  questions asked: 2          pathLength t x = 2
+
+  sensitive bits of x  ⊆  bits on the path of x
+  sensitivityAt f x    ≤  pathLength t x   ≤  depth t

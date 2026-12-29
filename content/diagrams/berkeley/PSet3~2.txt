@@ -1,0 +1,34 @@
+title: From walks to components
+paint: accent = a b c; accent2 = d e; star = f; good = ⇔ ⇐ ⇒
+=== A graph with six vertices. Which of them belong together?
+   a ─── b ─── c        d ─── e        f
+   │           │
+   └───────────┘
+=== One walk is enough to show that c can be reached from a. To show that d cannot, you must rule out all walks.
+   a ─── b ─── c        d ─── e        f
+   │           │
+   └───────────┘
+
+   Reachable a c     by  .cons h₁ (.cons h₂ .nil)
+   ¬ Reachable a d
+=== Reachable is reflexive, symmetric and transitive, so it cuts the vertices into classes. compOf names the class.
+   a ─── b ─── c        d ─── e        f
+   │           │
+   └───────────┘
+
+   compOf a             compOf d      compOf f
+   = compOf b           = compOf e
+   = compOf c
+=== Same class means reachable, in both directions. One is Quotient.sound and the other is Quotient.exact.
+   a ─── b ─── c        d ─── e        f
+   │           │
+   └───────────┘
+
+   compOf a             compOf d      compOf f
+   = compOf b           = compOf e
+   = compOf c
+
+   compOf a = compOf b   ⇔   Reachable a b
+
+   ⇐  Quotient.sound
+   ⇒  Quotient.exact

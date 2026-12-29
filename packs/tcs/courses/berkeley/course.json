@@ -1,0 +1,735 @@
+{
+  "id": "berkeley",
+  "order": 1,
+  "title": "Berkeley CS 294-268: Lean for TCS",
+  "description": "Logic, automata, query complexity, graphs, codes, RSA and reductions: a graduate TCS course, proved line by line.",
+  "welcome": "A graduate course from Berkeley, in eleven planets: eight lectures and three problem sets.\n\nIt starts with `2 + 5 = 7` and ends with a proof that 3-colouring is at least as hard as not-all-equal SAT. In between you prove that automata are correct, that a decision tree must ask about every sensitive bit, that greedy colouring works, that codes correct errors, and that RSA gives the message back.\n\nThe mathematics is familiar ground. The new skill is saying it so precisely that nothing is left to say. Start with Lec1, even if it looks easy. The habits come from there.",
+  "conclusion": "You have proved, with every step checked:\n\n- two automata accept exactly the words they should\n- s(f) ≤ D(f) ≤ n for every Boolean function f, with equality for AND\n- D + 1 colours are enough for a graph of maximum degree D\n- two connected vertices are joined by a walk with fewer edges than there are vertices\n- codes of distance d detect d - 1 errors, fill in d - 1 erasures, and obey the Hamming and Singleton bounds\n- insertion sort sorts, with at most n² comparisons\n- RSA decryption undoes encryption, for every message, modulo n\n- Subset Sum reduces to Partition, and not-all-equal SAT reduces to 3-colouring\n\nWhat is worth trying next, from here:\n\n1. Put Huang's theorem on top of Lecture 4: sensitivity and degree are polynomially related. The combinatorial core is in Mathlib's Archive.\n2. Prove Brooks' theorem, which saves one colour. It is much harder than the bound you proved.\n3. Give the reductions of Lecture 8 a running time. That needs a model of computation, and people are still building good ones in Lean.\n4. Take a lemma from a paper of yours. Start with the statement. Most of the work, and most of the surprises, are there.",
+  "units": [
+    {
+      "id": "Lec1",
+      "title": "Lecture 1: First proofs",
+      "exercises": [
+        {
+          "name": "first_proofs",
+          "title": "Say it, then prove it",
+          "hint": "`rfl` closes `2 + 5 = 7`. For the second, look at the type of `Nat.add_lt_add_left` and feed it `h` and `a`. For the third, `intro` twice.",
+          "moreHint": "In order: `rfl`, then `exact Nat.add_lt_add_left h a`, then `intro hp hq` followed by `exact hp`."
+        },
+        {
+          "name": "generic_functions",
+          "title": "One function, many types",
+          "hint": "For `sumSeq`, the sum up to `d + 1` is the sum up to `d`, plus one more term.",
+          "moreHint": "`genericAdd` is `a + b`, `square` is `x * x`, and the last case of `sumSeq` is `sumSeq f d + f (d + 1)`."
+        },
+        {
+          "name": "your_own_types",
+          "title": "Types of your own",
+          "hint": "A value of a structure gives up its fields with a dot: `r.width`. For the theorem, `cases d` makes seven goals, one per day.",
+          "moreHint": "`r.width * r.height`, then `2 * (r.width + r.height)`, then the two missing days. The theorem is `cases d <;> rfl`: split into seven cases and compute each one."
+        },
+        {
+          "name": "chaining_facts",
+          "title": "Chaining facts",
+          "hint": "`rw [h1]` replaces `a` by `b` in the goal. `apply h_imp` turns the goal `q` into the goal `p`.",
+          "moreHint": "First: `rw [h1]` then `exact h2`. Second: `apply h_imp` then `exact h_p`. Third: the missing step is `exact hpq hp`."
+        },
+        {
+          "name": "two_cases",
+          "title": "Zero or not",
+          "hint": "In the `zero` case choose `left`. In the `succ` case choose `right`; the goal `k + 1 ≠ 0` means `k + 1 = 0 → False`, so `intro h` first.",
+          "moreHint": "Zero case: `left`, `rfl`. Successor case: `right`, `intro h`, `cases h`, because no constructor makes `k + 1` equal to `0`. For the pair: `constructor`, then `· exact hp` and `· exact hq`."
+        },
+        {
+          "name": "zero_plus",
+          "title": "Why 0 + n = n needs a proof",
+          "hint": "In the step case, `Nat.add_succ` moves the `+ 1` to the outside. After that, the left side contains the induction hypothesis.",
+          "moreHint": "Base case: `rfl`. Step case: `rw [Nat.add_succ, ih]`."
+        },
+        {
+          "name": "sum_of_squares",
+          "title": "The sum of squares",
+          "boss": true,
+          "hint": "Use `induction n with`. In the step case, `simp [sumSeq, square]` unfolds one step of the sum. What is left is algebra plus the induction hypothesis.",
+          "moreHint": "Base case: `rfl`. Step case: `simp [sumSeq, square]`, then `ring_nf` to multiply everything out, then `linarith`, which finds the induction hypothesis on its own."
+        },
+        {
+          "name": "open_skies",
+          "title": "Two famous sentences",
+          "optional": true,
+          "ungraded": true,
+          "noContract": true,
+          "hint": "Nobody expects a proof here. The point is how little it takes to state these exactly.",
+          "moreHint": "Fermat's Last Theorem was proved by Andrew Wiles in 1994, with a final repair by Wiles and Richard Taylor. The Collatz conjecture is open. Leave both as `sorry` and fly on."
+        }
+      ]
+    },
+    {
+      "id": "Lec2",
+      "title": "Lecture 2: Tactics at work",
+      "exercises": [
+        {
+          "name": "implications",
+          "title": "A proof is a function",
+          "hint": "A proof of `A → B` takes a proof of `A` and returns a proof of `B`. So use a hypothesis `hAB : A → B` by applying it: `hAB hA`.",
+          "moreHint": "`imp_1` is `intro hA _hB` then `exact hA`. `imp_2` is `intro hA hAB` then `exact hAB hA`. `imp_3` is `intro hABC hAB hA` then `exact hABC hA (hAB hA)`."
+        },
+        {
+          "name": "and_iff",
+          "title": "Two halves",
+          "hint": "`constructor` splits both `∧` and `↔` into two goals. To use `h : A ↔ B` from right to left, write `h.mpr`.",
+          "moreHint": "`proving_iff`: `constructor`, then in each half `intro h` and `exact h`. `using_iff`: `exact hAB.mpr hB`. `proving_and`: `constructor`, then `exact hA` and `exact hAB hA`. `using_and`: `left`, then `exact h.1`."
+        },
+        {
+          "name": "either_or",
+          "title": "One or the other",
+          "hint": "To use `h : A ∨ B`, split it with `cases h with | inl hA => ... | inr hB => ...`. You must succeed in both cases.",
+          "moreHint": "`using_or`: in case `inl hA` do `right; exact hA`, in case `inr hB` do `left; exact hB`. `complex`: the forward direction splits on `h`; one case has `hA`, the other has `hAB.1`. Backward: `left; exact hA`."
+        },
+        {
+          "name": "negation",
+          "title": "Not means \"leads to False\"",
+          "hint": "`¬A` is `A → False`, so a goal `¬X` accepts `intro`, and a hypothesis `hnotA : ¬A` can be applied to a proof of `A`.",
+          "moreHint": "First: `intro hnotA hAB` then `exact hnotA hAB.1`. Second: `intro hAB hnotB hA` then `exact hnotB (hAB hA)`."
+        },
+        {
+          "name": "autopilots",
+          "title": "Three autopilots",
+          "hint": "Pick by shape: subtraction on `Nat` wants `omega`, inequalities over `ℚ` want `linarith`, an identity with products wants `ring`.",
+          "moreHint": "In order: `omega`, `linarith`, `ring`, and `omega` again for the last one."
+        },
+        {
+          "name": "calc_chains",
+          "title": "Show your working",
+          "hint": "Each line of a `calc` needs its own small reason. Lines that only rearrange are `by ring`. Lines that plug in a hypothesis are `by rw [...]`.",
+          "moreHint": "For the square: `by ring`, `by rw [h1, h2]`, `by ring`. For `r = -7`: `by ring`, `by rw [h2]`, `by rw [h1]`, `by ring`."
+        },
+        {
+          "name": "yesterday_tomorrow",
+          "title": "Yesterday of tomorrow",
+          "hint": "Seven days, seven cases. `<;>` runs the next tactic on all of them. For the last one, `intro h` and look at what `h` claims.",
+          "moreHint": "`cases d <;> rfl` proves the first two. For the third, `intro h` then `cases h`: different constructors are never equal, so no case is left."
+        },
+        {
+          "name": "mirror_mirror",
+          "title": "Through the looking glass",
+          "boss": true,
+          "hint": "Induct on the tree. The `node` case hands you two induction hypotheses, one for each subtree. Unfold with `dsimp [mirror]` first.",
+          "moreHint": "`induction t with`, then `| empty => rfl`, then `| node n l r ih_l ih_r =>` with `dsimp [mirror]` and `rw [ih_l, ih_r]`."
+        }
+      ]
+    },
+    {
+      "id": "PSet1",
+      "title": "Problem Set 1: Numbers and lists",
+      "exercises": [
+        {
+          "name": "warm_up",
+          "title": "Warm-up",
+          "hint": "One tactic closes each of the first three: something that computes, something that simplifies, something that rewrites with `h`.",
+          "moreHint": "`rfl`, then `simp`, then `rw [h]`. For the last one the missing step is `exact hpq hp`."
+        },
+        {
+          "name": "arrows_and_pairs",
+          "title": "Arrows and pairs",
+          "hint": "For `imp_trans`, `intro hp`, then work backwards: to get `r` apply `h2`, to get `q` apply `h1`.",
+          "moreHint": "`imp_trans`: `intro hp`, then `exact h2 (h1 hp)`. `and_intro`: `constructor`, `· exact hp`, `· exact hq`. `and_left`: `exact h.1`. `or_left`: `left`, `exact hp`."
+        },
+        {
+          "name": "cases_and_negation",
+          "title": "Every way it could be true",
+          "hint": "`or_elim` splits on `h`: in one case you have `p` and use `hp`, in the other you have `q` and use `hq`. In `my_not_not_intro`, remember that `¬¬p` is `(p → False) → False`.",
+          "moreHint": "`or_elim`: `cases h with | inl hp' => exact hp hp' | inr hq' => exact hq hq'`. `iff_intro`: `constructor`, `· exact h1`, `· exact h2`. `my_not_not_intro`: `intro hp hnp`, then `exact hnp hp`."
+        },
+        {
+          "name": "sums_by_name",
+          "title": "Lemmas by name",
+          "hint": "`simp [lemma]` adds a lemma to the simplifier for one call. For the sum, unfold the definition.",
+          "moreHint": "`simp [Nat.add_assoc]`, `simp [Nat.add_comm]`, `simp`, and `simp [sumFirstN]`."
+        },
+        {
+          "name": "gauss_sum",
+          "title": "The sum young Gauss knew",
+          "hint": "Three reasons are missing. The first unfolds one step of `sumFirstN`, the second uses the induction hypothesis `ih'`, the third is distributivity read from right to left.",
+          "moreHint": "`simp [sumFirstN]`, then `simp [ih']`, then `simp [Nat.mul_add]`."
+        },
+        {
+          "name": "list_lengths",
+          "title": "Length survives",
+          "hint": "Both go by induction on `L`. Unfold the functions with `simp [myLen, ...]` and hand `simp` the induction hypothesis too.",
+          "moreHint": "`len_append`: `simp [myLen]`, then `simp [myLen, ih, Nat.add_assoc, Nat.add_comm]`. `len_map`: `simp [myLen, myMap]`, then `simp [myLen, myMap, ih]`."
+        },
+        {
+          "name": "peel_apart",
+          "title": "Zero or a successor",
+          "hint": "This needs `cases`, not `induction`. To prove `∃ k, P k`, give the witness and the proof as a pair: `⟨k, ...⟩`.",
+          "moreHint": "Numbers: `left; rfl` for zero, then `right` and `exact ⟨k, rfl⟩`. Lists: `left; rfl` for nil, then `right`, `exact ⟨x, xs, rfl⟩`."
+        },
+        {
+          "name": "reversal",
+          "title": "Reversal",
+          "boss": true,
+          "hint": "Induct on `L` both times. In `rev_append` the step needs associativity of `++`. In `len_rev` it needs `len_append`, which you proved in \"Length survives\".",
+          "moreHint": "`rev_append`: `simp [myRev]`, then `simp [myRev, ih, List.append_assoc]`. `len_rev`: `simp [myRev, myLen]`, then `simp [myRev, myLen, len_append, ih, Nat.add_comm]`.",
+          "deps": [
+            "PSet1/list_lengths"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Lec3",
+      "title": "Lecture 3: Logic and automata",
+      "exercises": [
+        {
+          "name": "pick_a_tool",
+          "title": "The right tool",
+          "hint": "`Nat.mul_add` is exactly the first claim. The second needs two rewrites: swap `a` and `b`, then move the brackets. The third is an identity, the fourth is an inequality with hypotheses.",
+          "moreHint": "`rw [Nat.mul_add]`; then `rw [Nat.add_comm a b]` and `rw [Nat.add_assoc]`; then `ring`; then `linarith`."
+        },
+        {
+          "name": "sigma_sum",
+          "title": "Sigma notation",
+          "hint": "`Finset.sum_range_succ` splits off the last term of the sum. Do that first, then the induction hypothesis fits.",
+          "moreHint": "`rw [Finset.sum_range_succ, Nat.add_mul, ih]`, then `ring`."
+        },
+        {
+          "name": "leaves_and_nodes",
+          "title": "One more leaf than nodes",
+          "hint": "`simp [leaves, internals]` settles a single leaf. In the node case also pass `ih1` and `ih2`; what remains is arithmetic.",
+          "moreHint": "Leaf: `simp [leaves, internals]`. Node: `simp [leaves, internals, ih1, ih2]`, then `ring`."
+        },
+        {
+          "name": "there_is_for_all",
+          "title": "There is, for all",
+          "hint": "Prove `∃` by naming the witness. Use `h : ∃ x, P x` by taking it apart: `obtain ⟨x, hx⟩ := h`. Use `h : ∀ n, P n` by applying it to a number.",
+          "moreHint": "`exact ⟨4, rfl⟩`. Then `obtain ⟨x, hx⟩ := h` and `exact ⟨x, hPQ x hx⟩`. Then `specialize h 12` and `exact h`, or just `exact h 12`."
+        },
+        {
+          "name": "yes_or_no",
+          "title": "Yes or no",
+          "hint": "`by_cases h : x = 0` gives two goals: one where `h : x = 0`, one where `h : ¬x = 0`. In each, pick the matching side.",
+          "moreHint": "Both of the first two: `by_cases h : ...`, then `· left; exact h`, then `· right; exact h`. For the last: `cases h with`, `| inl hP => contradiction`, `| inr hQ => exact hQ`."
+        },
+        {
+          "name": "exactly_one",
+          "title": "Exactly one",
+          "hint": "`∃!` unpacks into three parts: a witness, a proof that it works, and a proof that anything else that works equals it.",
+          "moreHint": "`refine ⟨0, rfl, ?_⟩`, `intro y hy`, `exact hy`. For the run: the same with witness `run M q w`."
+        },
+        {
+          "name": "build_a_machine",
+          "title": "Build a machine",
+          "boss": true,
+          "unofficial": true,
+          "hint": "Ask what the machine must remember. For `endsWithI`: the last letter. For `evenIs`: the parity so far. For `noDoubleI`: nothing special, \"I just saw an I\", or \"it is already ruined\".",
+          "moreHint": "`endsWithI`: `O` goes to `false`, `I` to `true`, accept `st`. `evenIs`: `O` keeps `st`, `I` gives `!st`, accept `!st`. `noDoubleI`: from `calm`, `I` goes to `alert`; from `alert`, `O` goes to `calm` and `I` to `ruined`; `ruined` stays `ruined`; accept everything but `ruined`."
+        }
+      ]
+    },
+    {
+      "id": "Lec4",
+      "title": "Lecture 4: Decision trees and sensitivity",
+      "exercises": [
+        {
+          "name": "four_functions",
+          "title": "Four functions on bits",
+          "hint": "All four compare `hammingWeight x` with a number. A claim such as `hammingWeight x = n` turns into a `Bool` on its own, because Lean can decide it.",
+          "moreHint": "`hammingWeight x ≥ 1`, then `hammingWeight x = n`, then `hammingWeight x % 2 = 1`, then `hammingWeight x > n / 2`."
+        },
+        {
+          "name": "plant_a_tree",
+          "title": "Plant a tree",
+          "hint": "Left is 0, right is 1. For parity, the two subtrees both ask about bit 1, but give opposite answers. For majority, after two equal bits you are done.",
+          "moreHint": "`PARITY2`: `.node 0 (.node 1 (.leaf false) (.leaf true)) (.node 1 (.leaf true) (.leaf false))`. `MAJ3`: `.node 0 (.node 1 (.leaf false) (.node 2 (.leaf false) (.leaf true))) (.node 1 (.node 2 (.leaf false) (.leaf true)) (.leaf true))`."
+        },
+        {
+          "name": "path_within_depth",
+          "title": "No path beats the depth",
+          "hint": "After `simp [h]` the goal is an \"or\": the path is at most the left depth, or at most the right depth. Which subtree did this input visit?",
+          "moreHint": "If `h : x i`, the walk went right: `simp [h]`, `right`, `exact ih_r`. Otherwise: `simp [h]`, `left`, `exact ih_l`."
+        },
+        {
+          "name": "one_question_one_flip",
+          "title": "One question, one flip",
+          "unofficial": true,
+          "hint": "Take a flip `j` that `f` notices. If `j = i`, it is the inserted element. If not, bit `i` is unchanged, so `f` agrees with `g` at both points and `g` notices the flip too.",
+          "moreHint": "`flipBit_other`: `simp [flipBit, h]`. In the subset proof: `hfg _ (flipBit_other x hji)` for `hflip`, then `simp at hj ⊢`, `right`, `rw [← hfg x rfl, ← hflip]`, `exact hj`. In the `calc`: `Finset.card_le_card (flips_subset i x hfg)`, then `Finset.card_insert_le _ _`."
+        },
+        {
+          "name": "sensitivity_on_a_path",
+          "title": "Every sensitive bit gets asked",
+          "boss": true,
+          "unofficial": true,
+          "hint": "In each case show `hfg : ∀ y, y i = x i → f y = r.eval y` (or `l.eval y`), feed it to `sensitivityAt_step`, and combine with the induction hypothesis using `omega`.",
+          "moreHint": "`intro y hy` then `simp [h_comp y, DecisionTree.eval, hy, hxi]` proves `hfg`. Next `have ih := ih_r (f := r.eval) (fun _ => rfl)` and `have step := sensitivityAt_step i x hfg`. Finish with `simp [hxi]` and `omega`. The left case is the same with `l` and `ih_l`.",
+          "deps": [
+            "Lec4/one_question_one_flip"
+          ]
+        },
+        {
+          "name": "sensitivity_vs_depth",
+          "title": "Sensitivity against depth",
+          "hint": "`sensitivity f` is a maximum over all inputs. `Finset.sup_le` says: to bound a maximum, bound every member.",
+          "moreHint": "`unfold sensitivity`, `apply Finset.sup_le`, `intro x _`, then the two reasons in the chain are `sensitivityAt_le_pathLength h_comp x` and `pathLength_le_depth t x`.",
+          "deps": [
+            "Lec4/path_within_depth",
+            "Lec4/sensitivity_on_a_path"
+          ]
+        },
+        {
+          "name": "ask_everything",
+          "title": "Ask about everything",
+          "unofficial": true,
+          "hint": "The depth proof is one `simp` with the definitions and `ih`. In the step of `fullTree_eval`, split on the value of `x i` and use `key` for that value.",
+          "moreHint": "Depth: `simp [fullTree, DecisionTree.depth, ih, Nat.add_comm]`. In the `false` case: `simp only [fullTree, DecisionTree.eval, hx, ih, key false hx]` then `rfl`. The `true` case is the same with `key true hx`. Last: `intro x` and `simp [fullTree_eval]`."
+        },
+        {
+          "name": "never_more_than_n",
+          "title": "Never more than n",
+          "unofficial": true,
+          "hint": "`D(f)` is the smallest number in a set, so exhibiting one member bounds it: that is `Nat.sInf_le`. The member comes from the full tree.",
+          "moreHint": "First: `apply Nat.sInf_le`, `refine ⟨fullTree f (List.finRange n) (fun _ => false), fullTree_computes f, ?_⟩`, `simp [fullTree_depth]`. Second: `Finset.card_le_univ _`, then `Fintype.card_fin n`.",
+          "deps": [
+            "Lec4/ask_everything"
+          ]
+        },
+        {
+          "name": "the_best_tree",
+          "title": "The best tree",
+          "unofficial": true,
+          "hint": "`Nat.sInf_mem hne` says that the least element is in the set. Being in the set means there is a tree `t` with that depth. Take it apart with `obtain`.",
+          "moreHint": "`exact ⟨_, _, fullTree_computes f, rfl⟩` for `hne`. Then `obtain ⟨t, ht, hdepth⟩ := Nat.sInf_mem hne`, `unfold DecisionTreeComplexity`, `rw [← hdepth]`, `exact sensitivityLeDecisionTreeComplexity ht`.",
+          "deps": [
+            "Lec4/sensitivity_vs_depth",
+            "Lec4/ask_everything"
+          ]
+        },
+        {
+          "name": "and_needs_everything",
+          "title": "AND needs every bit",
+          "unofficial": true,
+          "hint": "At the all-ones input, AND is 1 and every single flip makes it 0. So all n bits are sensitive there. `Finset.le_sup` says one member is at most the maximum.",
+          "moreHint": "`simp [AND, hammingWeight]`; then `simp [sensitivityAt, and_all_true, and_one_flipped]`; then `exact Finset.le_sup (f := sensitivityAt (@AND n)) (Finset.mem_univ _)`. For the other half: `exact SensitivityTrivialUpperBound (@AND n)`. In the finale: `DecisionTreeTrivialUpperBound (@AND n)`, `sensitivityAnd`, `sensitivityLeDecisionTreeComplexity_V2 (@AND n)`.",
+          "deps": [
+            "Lec4/never_more_than_n",
+            "Lec4/the_best_tree"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PSet2",
+      "title": "Problem Set 2: Automata, proved correct",
+      "exercises": [
+        {
+          "name": "logic_warm_up",
+          "title": "Five quick ones",
+          "hint": "You have met every shape here in Lecture 3. `intro ⟨hP, hQ⟩` assumes a pair and takes it apart in one go.",
+          "moreHint": "`my_and_comm`: `constructor`, then twice `intro ⟨h1, h2⟩; exact ⟨h2, h1⟩`. `exists_five`: `exact ⟨5, rfl⟩`. `forall_elim`: `intro h; exact h y`. `my_unique_zero`: `exact ⟨0, rfl, fun y hy => hy⟩`. The last one: `by_cases h : n = 0`, then `left; exact h` and `right; exact h`."
+        },
+        {
+          "name": "running_words",
+          "title": "Reading in two sittings",
+          "hint": "Induct on the first word, for every start state at once. After one step the machine is in a new state, and `ih` must apply there.",
+          "moreHint": "`rfl`; `simp [run]`; then in `run_append`: `simp [run]` for `nil`, and `simp [run]` with `exact ih (M.step q a)` for `cons`; last `exact Iff.rfl`."
+        },
+        {
+          "name": "one_letter_at_a_time",
+          "title": "One letter at a time",
+          "hint": "The first two are true by computation. For the runs, unfold both `run` and `endsWithI`.",
+          "moreHint": "`rfl` for the two step facts, `simp [run, endsWithI]` for the two runs."
+        },
+        {
+          "name": "last_letter_decides",
+          "title": "The last letter decides",
+          "hint": "`run_append` splits the run in two. The second part is one letter long, and the machine forgets everything before it.",
+          "moreHint": "Both runs: `simp [run_append, run, endsWithI]`. For acceptance: `rw [accepts, h_start, endsWithI_run_ends_with_I]`, then `rfl`. The other one is the same with `endsWithI_run_ends_with_O`.",
+          "deps": [
+            "PSet2/running_words"
+          ]
+        },
+        {
+          "name": "in_or_out",
+          "title": "Specification and machine",
+          "hint": "Unfold and simplify. For the language facts unfold `endsWithI_lang` and `endsWithIWord`. For the machine facts unfold `accepts`, `run` and `endsWithI`.",
+          "moreHint": "First two: `simp [endsWithI_lang, endsWithIWord]`. Last three: `simp [accepts, run, endsWithI]`."
+        },
+        {
+          "name": "endsWithI_correct",
+          "title": "The machine is right",
+          "hint": "The skeleton splits on the first letter `a`, then on whether anything follows it. If something follows, both sides forget `a`, and `ih` finishes.",
+          "moreHint": "Empty and one-letter words: `simp [endsWithIWord, endsWithI, run]` or `simp [endsWithIWord, run]`. For `O :: b :: w'`: `simp [endsWithIWord]`, `simp [run]`, `exact ih`. For `I :: b :: w'`: `simp [endsWithIWord]`, `rw [← ih]`, `simp [endsWithI]`, `simp [run]`."
+        },
+        {
+          "name": "counting_ones",
+          "title": "Odd and even",
+          "hint": "The machine facts unfold `evenIs`; the language facts unfold `evenI_lang` and `countI`. An unknown `st : Bool` has only two values, so `cases st` helps.",
+          "moreHint": "Steps: `rfl` twice. `evenIs_two_I_same_state`: `cases st <;> simp [run, evenIs]`. The language facts: `simp [evenI_lang, countI]` each time."
+        },
+        {
+          "name": "evenIs_correct",
+          "title": "A stronger claim is easier",
+          "boss": true,
+          "hint": "Read one letter with `run_append` and `run_singleton`, then rewrite with `ih`, which you have specialised to the state after that letter.",
+          "moreHint": "Empty: `intro st; simp [run, countI, evenIs]`. Letter `O`: `rw [run_append, run_singleton, ih]`, `simp [evenIs, countI]`. Letter `I`: the same two lines, then `simp [Nat.add_comm, Nat.even_add_one]` and `simp [← Nat.not_even_iff_odd]`. End: `rw [h_gen]`, `simp [evenIs]`.",
+          "deps": [
+            "PSet2/running_words"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Lec5",
+      "title": "Lecture 5: Colouring and walks",
+      "exercises": [
+        {
+          "name": "make_a_graph",
+          "title": "Make a graph",
+          "unofficial": true,
+          "hint": "`x ≠ y` means `x = y → False`. For `symm` turn the inequality around with `h.symm`; for `loopless` you get `h : x ≠ x`, which is absurd.",
+          "moreHint": "`symm`: `intro x y h`, `exact h.symm`. `loopless`: `intro x h`, `exact h rfl`. Forward: `by_contra hne`, `exact h (Finset.mem_univ x) (Finset.mem_univ y) hne hxy`. Backward: `exact hne (h hxy)`."
+        },
+        {
+          "name": "a_free_colour",
+          "title": "There is a free colour",
+          "hint": "The colours used by neighbours form the finite set `forbidden`. It has at most `D` members and there are `D + 1` colours. If `col = c w` for a neighbour `w`, then `col` is forbidden.",
+          "moreHint": "`exact (Finset.card_image_le).trans hdeg`. Then `obtain ⟨col, _, hcol⟩ := Finset.exists_mem_notMem_of_card_lt_card hlt`, `refine ⟨col, ?_⟩`, `intro w hw hEq`, `apply hcol`, `rw [hEq]`, `exact Finset.mem_image.2 ⟨w, hw, rfl⟩`."
+        },
+        {
+          "name": "recolour_one_vertex",
+          "title": "Colour one more vertex",
+          "hint": "Four cases: which ends of the edge are `v`? Both is impossible. If one is, use `h_safe`. If neither is, use the old colouring `hc`.",
+          "moreHint": "Both: `exact (G.loopless y hxy).elim`. Only `x`: `apply h_safe`, `simp [neighbors, hxy]`. Only `y`: `apply Ne.symm`, `apply h_safe`, `simp [neighbors, G.symm hxy]`. Neither: `apply hc`, then `simp [hx, hxS]`, `simp [hy, hyS]`, `exact hxy`.",
+          "deps": [
+            "Lec5/a_free_colour"
+          ]
+        },
+        {
+          "name": "enough_colours",
+          "title": "D + 1 colours are enough",
+          "boss": true,
+          "hint": "For the empty set any colouring works. In the step, feed the colouring of `s` to `extend_proper` for the bigger set `insert a s`. Erasing `a` from it gives `s` back.",
+          "moreHint": "Empty: `exact ⟨fun _ => 0, by simp [ProperOn]⟩`. Step: `obtain ⟨c, hc⟩ := ih`, `have hErase : (insert a s).erase a = s := Finset.erase_insert ha`, `apply extend_proper D (insert a s) a (Finset.mem_insert_self a s) hdeg c`, `rw [hErase]`, `exact hc`.",
+          "deps": [
+            "Lec5/recolour_one_vertex"
+          ]
+        },
+        {
+          "name": "walks",
+          "title": "Walks",
+          "hint": "This is the length of an appended list all over again. Induct on the walk, unfold the definitions, use `ih`.",
+          "moreHint": "`length_append`: `simp [append, length]`, then `simp [append, length, ih, Nat.succ_add]`. `length_toList`: `simp [toList, length]`, then `simp [toList, length, ih]`."
+        },
+        {
+          "name": "cut_the_loop",
+          "title": "Cut the loop",
+          "hint": "Two cases. If `u` comes back later, drop everything before its second visit. If the repeat is further on, shorten the tail with `ih` and put the first edge back.",
+          "moreHint": "First case: `refine ⟨p_rest.dropTo u h_again, ?_⟩`, then `exact Nat.lt_succ_of_le (h_drop p_rest u h_again)`. Second case: `obtain ⟨q, hq⟩ := ih h_later`, then `exact ⟨cons h_adj q, Nat.succ_lt_succ hq⟩`."
+        },
+        {
+          "name": "short_walk",
+          "title": "Never longer than the map",
+          "hint": "If the walk is already short, use it. If not, it visits more vertices than there are, so there is a repeat. Cut the loop and apply `ih` to the shorter walk.",
+          "moreHint": "Short: `exact ⟨p, h_small⟩`. For `h_dup`: `intro h_nodup`, `have h1 := h_pigeon p.toList h_nodup`, `rw [length_toList] at h1`, `omega`. Then `obtain ⟨q, hq⟩ := exists_shorter_walk_of_dropTo h_drop p h_dup` and `exact ih q.length (by omega) q rfl`.",
+          "deps": [
+            "Lec5/cut_the_loop",
+            "Lec5/walks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Lec6",
+      "title": "Lecture 6: Error-correcting codes",
+      "exercises": [
+        {
+          "name": "distance_rules",
+          "title": "Distance behaves like distance",
+          "unofficial": true,
+          "hint": "For symmetry, the two filtered sets have the same members. For the triangle, suppose position `i` is in neither set on the right. Then `u i = v i` and `v i = w i`.",
+          "moreHint": "Symmetry: `congr 1`, `ext i`, `simp [ne_comm]`. In `hsub`, after the prefilled lines: `by_contra hno`, `push_neg at hno`, `exact hi (hno.1.trans hno.2)`. To finish: `exact (Finset.card_le_card hsub).trans (Finset.card_union_le _ _)`."
+        },
+        {
+          "name": "two_words",
+          "title": "Say it n times",
+          "unofficial": true,
+          "hint": "The code has two words, so `u` and `v` leave four cases. In two of them `u = v`, against `huv`. The other two are `h01` and `h10`.",
+          "moreHint": "`h01` and `h10`: `simp [hammingDist]`. For `u ≠ v`: `intro h_eq`, `have := congr_fun h_eq ⟨0, by omega⟩`, `simp at this`. The other cases: `exact h01.ge`, `exact h10.ge`, `exact absurd rfl huv`."
+        },
+        {
+          "name": "detect_errors",
+          "title": "Something is wrong here",
+          "unofficial": true,
+          "hint": "Suppose `r ∈ C`. It is not `c`, since their distance is at least 1. So the code puts them at least `d` apart, and `h_few` says otherwise.",
+          "moreHint": "`intro hr`. For `hne`: `intro h`, `rw [h, hammingDist_self] at h_errors`, `omega`. Then `have h_far := h_minDist c hc r hr hne` and `omega`."
+        },
+        {
+          "name": "balls_apart",
+          "title": "Balls that do not touch",
+          "hint": "If `w` is in both balls, then going from `u` to `v` through `w` costs at most `t + t`. That is less than `2 * t + 1`.",
+          "moreHint": "`have h_tri := hammingDist_triangle u w v`, `have h_ge := h_dist u hu v hv huv`, `rw [hammingDist_comm] at hwv`, `omega`."
+        },
+        {
+          "name": "correct_errors",
+          "title": "Only one word is close",
+          "hint": "Go from `c` to `c'` through `r`. The first leg is at most `t`, the whole trip is at least `2 * t + 1`.",
+          "moreHint": "`intro c' hc' hne`, `have h_tri := hammingDist_triangle c r c'`, `have h_ge := h_dist c hc c' hc' (Ne.symm hne)`, `have h_sym := hammingDist_comm r c'`, `omega`."
+        },
+        {
+          "name": "nearest_word",
+          "title": "The decoder is right",
+          "unofficial": true,
+          "hint": "In both facts about `decode`, rewrite with `heq` and take one half of `choose_spec`. For the last one, assume `c' ≠ c` and compare `h_far` with `h_near`.",
+          "moreHint": "`rw [← heq]`, `exact (C.exists_min_image (fun c => hammingDist c r) hne).choose_spec.1`, and `.2` for the second. Last: `by_contra hne`, `have h_far := error_correction C t h_dist c r hc h_errors c' (decode_mem C r c' h) hne`, `have h_near := decode_closest C r c' h c hc`, `omega`.",
+          "deps": [
+            "Lec6/correct_errors"
+          ]
+        },
+        {
+          "name": "erasures",
+          "title": "Lost, not wrong",
+          "hint": "For `h_sub`, take a position where `c` and `c'` differ. If the symbol there survived, both words must equal it. For the end, compare the distance with the number of lost positions.",
+          "moreHint": "Case by case: `exact h`, `exact h`, `rw [h] at h'`, `exact absurd h' (by simp)`, and last `exact absurd (Option.some.inj (h.symm.trans h')) hi`. Then `have h_ge := h_dist c hc c' hc' (Ne.symm hne)`, `have h_pos := hammingDist_pos.mpr (Ne.symm hne)`, `omega`."
+        },
+        {
+          "name": "one_pattern",
+          "title": "Count one pattern of errors",
+          "unofficial": true,
+          "hint": "At a position in `s`, any symbol except `u j` will do. That leaves `q - 1`. At a position outside `s`, only `u j` itself will do. That leaves 1.",
+          "moreHint": "In `hpi`: `by_cases hj : j ∈ s <;> simp [hj, eq_comm]`. In the calc step: `by_cases hj : j ∈ s <;> simp [hj, Finset.card_erase_of_mem]`. The last step: `simp`."
+        },
+        {
+          "name": "shell_and_ball",
+          "title": "Shells make a ball",
+          "unofficial": true,
+          "hint": "`hmaps` needs that the set of differing positions has `i` members, which is what `hv` says. The shell is a sum of equal numbers. The ball is a sum of shells.",
+          "moreHint": "`exact ⟨Finset.subset_univ _, (Finset.mem_filter.1 hv).2⟩`. Then `rw [Finset.sum_congr rfl hfib]`, `simp`. Then `ext v`, `simp`. Then `apply Finset.sum_congr rfl`, `intro i _`, `exact hammingShell_card u i`.",
+          "deps": [
+            "Lec6/one_pattern"
+          ]
+        },
+        {
+          "name": "sphere_packing",
+          "title": "The Hamming bound",
+          "boss": true,
+          "hint": "Follow the chain in the comment. Step 2 is the size of one ball. Step 3 is the size of a union of disjoint sets. Step 4 says that a part is no bigger than the whole.",
+          "moreHint": "`simp [Finset.sum_const, smul_eq_mul]`. Then `apply Finset.sum_congr rfl`, `intro c _`, `exact (hammingBall_card c t).symm`. Then `rw [Finset.card_biUnion]`, `intro a ha b hb hab`, `exact h_disj a ha b hb hab`. Then `exact Finset.card_le_card (Finset.subset_univ _)`. Then `rw [Finset.card_univ]`, `simp [Codeword]`.",
+          "deps": [
+            "Lec6/balls_apart",
+            "Lec6/shell_and_ball"
+          ]
+        },
+        {
+          "name": "cut_the_tail",
+          "title": "Cut the tail",
+          "noContract": true,
+          "hint": "`h_agree` says that the words agree on every position before `n - d + 1`. So a position where they differ comes later. There are only `d - 1` of those.",
+          "moreHint": "`by_contra h_lt`, `push_neg at h_lt`, `exact hmem (h_agree ⟨i, by omega⟩)`. Then `(Finset.card_le_card h_sub).trans h_high_card.le`, and `omega`."
+        },
+        {
+          "name": "singleton_bound",
+          "title": "The Singleton bound",
+          "hint": "`project` is injective on the code, by the last mission. An injective map cannot fit a big set into a small one.",
+          "moreHint": "`intro u hu v hv h_feq`, `by_contra h_neq`, `exact project_ne_of_large_dist d hd hdn u v (h_minDist u hu v hv h_neq) h_neq h_feq`. Then `exact Finset.card_le_card_of_injOn f (fun _ _ => Finset.mem_univ _) h_inj`.",
+          "deps": [
+            "Lec6/cut_the_tail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PSet3",
+      "title": "Problem Set 3: Colourings and connectivity",
+      "exercises": [
+        {
+          "name": "colouring_facts",
+          "title": "Two facts about colourings",
+          "hint": "`h : G.ProperOn S k c` is a function: give it `x ∈ S`, `y ∈ S` and an edge, and it returns `c x ≠ c y`.",
+          "moreHint": "`exact Ne.symm (h hx hy hadj)`. Then `intro x y hxS hyS hxy` and `exact h (hST hxS) (hST hyS) hxy`."
+        },
+        {
+          "name": "pigeonhole",
+          "title": "No room for repeats",
+          "hint": "Turn the list into a finite set. With no repeats, the set has as many members as the list has entries, and no set of vertices is bigger than all of `V`.",
+          "moreHint": "`hcard` is `Finset.card_le_univ l.toFinset`. `hlen` is `(List.toFinset_card_of_nodup hl).symm`. Then `rw [hlen]` and `exact hcard`."
+        },
+        {
+          "name": "dropping_is_shorter",
+          "title": "Dropping never lengthens",
+          "boss": true,
+          "hint": "Follow the definition of `dropTo`. If `x` is the first vertex, nothing is dropped. If not, `x` is in the tail, `ih` applies there, and the tail is one edge shorter.",
+          "moreHint": "If `u = x`: `subst h_eq`, `simp [dropTo, length]`. Otherwise: `cases hx' with | inl h0 => exact (h_eq h0.symm).elim | inr ht => exact ht` gives `h_rest`; then `have ih' := ih h_rest` and `simpa [dropTo, h_eq, length] using le_trans ih' (Nat.le_succ _)`."
+        },
+        {
+          "name": "reachable",
+          "title": "You can get there from here",
+          "hint": "`Reachable u v` holds as soon as you can show one walk: `⟨walk⟩`. For symmetry, walk back along the tail, then cross the first edge the other way.",
+          "moreHint": "`exact ⟨Walk.nil⟩`. `intro ⟨p⟩ ⟨q⟩`, `exact ⟨p.append q⟩`. For symmetry: `exact ⟨Walk.nil⟩`, then `obtain ⟨q⟩ := ih` and `exact ⟨q.append (Walk.cons (G.symm h_adj) Walk.nil)⟩`."
+        },
+        {
+          "name": "components",
+          "title": "Connected components",
+          "hint": "An `Equivalence` is a triple of proofs, and you have all three. For the last two, `Quotient.sound` goes from related to equal, `Quotient.exact` goes back.",
+          "moreHint": "`exact ⟨reachable_refl, reachable_symm, reachable_trans⟩`, then `exact Quotient.sound h`, then `exact Quotient.exact h`.",
+          "deps": [
+            "PSet3/reachable"
+          ]
+        },
+        {
+          "name": "debts_paid",
+          "title": "Debts paid",
+          "hint": "Apply the two theorems from Lecture 5 to the two facts you have now proved.",
+          "moreHint": "`exact exists_shorter_walk_of_dropTo length_dropTo_le p`. Then `exact exists_short_walk_of_dropTo (fun _ h => nodup_length_le_card h) length_dropTo_le p_orig`.",
+          "deps": [
+            "Lec5/short_walk",
+            "PSet3/pigeonhole",
+            "PSet3/dropping_is_shorter"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Lec7",
+      "title": "Lecture 7: Counting steps, and RSA",
+      "exercises": [
+        {
+          "name": "programs_that_count",
+          "title": "Programs that count",
+          "unofficial": true,
+          "hint": "Split on the test with `by_cases h : x ≤ y`. In each case `simp` can run the program once it knows `h`.",
+          "moreHint": "`by_cases h : x ≤ y`, then `simp [max2, h]` and `simp [max2, h, le_of_not_ge h]`. For the time, `simp [max2, h]` in both cases."
+        },
+        {
+          "name": "median_of_three",
+          "title": "The middle one",
+          "hint": "Each `by_cases` in the proof answers one question that the program asks. Once all answers on a path are known, `simp` can run it.",
+          "moreHint": "`simp [h1, h2]`, `simp [h1, h2, h3]`. In the last branch turn the failed tests around: `have hba : b ≤ a := le_of_not_ge h1`, `have hcb : c ≤ b := le_of_not_ge h3`, `simp [h1, h2, h3, hba, hcb]`. For the time: the same splits with `simp [median3, h1, h2, h3]`."
+        },
+        {
+          "name": "sort_with_a_clock",
+          "title": "Sort with a clock",
+          "hint": "If `x` does not go in front of `y`, insert it into `ys` and put `y` back in front. In the proofs, split on `x ≤ y` and give `simp` the induction hypothesis.",
+          "moreHint": "`let zs ← insert x ys` and `return y :: zs`. Then `simp [insert, hxy]` and `simp [insert, hxy, ih]`. For the sort: `simp [insertionSort, ih, List.insertionSort_cons, ret_insert]`."
+        },
+        {
+          "name": "sorted_and_complete",
+          "title": "Sorted, and nothing lost",
+          "hint": "Swap our sort for Mathlib's with `rw [ret_insertionSort]`. Then each claim is a theorem in the list.",
+          "moreHint": "After the `rw`: `exact List.length_insertionSort _ xs`, `exact List.perm_insertionSort (· ≤ ·) xs`, `exact List.pairwise_insertionSort (· ≤ ·) xs`. Last: `exact ⟨insertionSort_sorted xs, insertionSort_perm xs⟩`.",
+          "deps": [
+            "Lec7/sort_with_a_clock"
+          ]
+        },
+        {
+          "name": "quadratic_time",
+          "title": "At most n squared",
+          "hint": "One insert: induct on the list and split on `x ≤ y`. The whole sort: the last insert costs at most the length of the tail. The recurrence: `nlinarith` can do the algebra.",
+          "moreHint": "`simp [insert, hxy]`, then `simp [insert, hxy]` and `omega`. For the sort: `have hins := time_insert_le x ⟪insertionSort xs⟫`, `rw [length_ret_insertionSort] at hins`. For the square: `simp only [timeInsertionSortRec]`, `nlinarith`. Last: `exact le_trans (time_insertionSort_le_rec xs) (timeInsertionSortRec_le_sq xs.length)`.",
+          "deps": [
+            "Lec7/sort_with_a_clock",
+            "Lec7/sorted_and_complete"
+          ]
+        },
+        {
+          "name": "fermat_engine",
+          "title": "Back to where you started",
+          "hint": "Split the exponent with `heq`. Then `ih` removes everything but one factor `x`, which joins the rest to make `x ^ p`.",
+          "moreHint": "`rw [heq, pow_add, ih, mul_comm, ← pow_succ, hp1]` and `exact ZMod.pow_card x`."
+        },
+        {
+          "name": "both_primes",
+          "title": "One prime, then the other",
+          "hint": "`rsa_core` needs an exponent of the form 1 + c · (p - 1). For p, group `k * (q - 1)` as `c`. For q, the exponent already has the right form.",
+          "moreHint": "`rw [Nat.cast_pow, h]`, `exact rsa_core p c (m : ZMod p)`. For `h'`: `rw [h_ed]`, `ring`, and then `exact rsa_zmod_of_factor p m (e * d) (k * (q - 1)) h'`. For q: `exact rsa_zmod_of_factor q m (e * d) (k * (p - 1)) h_ed`.",
+          "deps": [
+            "Lec7/fermat_engine"
+          ]
+        },
+        {
+          "name": "glue_the_halves",
+          "title": "Glue the halves",
+          "hint": "The Chinese remainder map is injective, so it is enough to compare images. An image is a pair, and you know both halves.",
+          "moreHint": "`apply (ZMod.chineseRemainder hpq).injective`, `simp only [map_natCast]`, `ext <;> assumption`. Then `have h' := rsa_crt hpq hp' hq'`, `rw [Nat.cast_pow] at h'`, `exact h'`."
+        },
+        {
+          "name": "rsa_works",
+          "title": "The message comes back",
+          "boss": true,
+          "hint": "Get the claim modulo `p` and modulo `q` from `sec.h_ed`. If `p` divided `q`, it would be 1 or `q`, and it is neither. Then glue.",
+          "moreHint": "`have hp_eq := rsa_zmod_p (m := m) sec.h_ed`, `have hq_eq := rsa_zmod_q (m := m) sec.h_ed`. In `hpq_coprime`: `rcases sec.hq.eq_one_or_self_of_dvd sec.p h_dvd with h | h`, `exact sec.hp.ne_one h`, `exact sec.hpq_neq h`. Then `push_cast at hp_eq hq_eq` and `exact rsa_crt_pow hpq_coprime hp_eq hq_eq`.",
+          "deps": [
+            "Lec7/both_primes",
+            "Lec7/glue_the_halves"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Lec8",
+      "title": "Lecture 8: Reductions",
+      "exercises": [
+        {
+          "name": "add_two_items",
+          "title": "Two extra items",
+          "hint": "The new half is `S` with the first extra item. Unfold the weights and `omega` can do the arithmetic, once it knows the sum over `S` is `T`.",
+          "moreHint": "`hLHS`, after the prefilled rewrite: `simp only [partitionWeight]`, `rw [hS]`, `omega`. `hTotal`: `simp only [Fintype.sum_sum_type, Fintype.sum_bool, partitionWeight]`, `omega`. End: `have hadd := Finset.sum_add_sum_compl S' (partitionWeight w T)`, `rw [hTotal] at hadd`, `omega`."
+        },
+        {
+          "name": "read_the_halves",
+          "title": "And back again",
+          "unofficial": true,
+          "hint": "In each case `hEq` becomes a plain equation. If only the first extra item is in `S`, the old items in `S` weigh `T`. If only the second is, the other old items do. In the remaining cases `T` is 0.",
+          "moreHint": "Case by case: `exact ⟨∅, by simp; omega⟩`, `exact ⟨SU, by omega⟩`, `exact ⟨Finset.univ \\ SU, by omega⟩`, `exact ⟨∅, by simp; omega⟩`."
+        },
+        {
+          "name": "no_bound_needed",
+          "title": "The bound you can drop",
+          "unofficial": true,
+          "hint": "A subset never weighs more than everything. For the second fact, look at the side that holds the item of weight `W + T`: it weighs at least that much.",
+          "moreHint": "First: `exact ⟨SubsetSumToPartitionCompleteness w T h, SubsetSumToPartitionSoundness w T h⟩`. `rw [← hS]`, `exact Finset.sum_le_sum_of_subset (Finset.subset_univ S)`. For the two cases: `omega`. Last: `exact SubsetSumToPartitionCompleteness w T (target_le_total w T hs) hs`, and the same with `Soundness` and `partition_target_le`.",
+          "deps": [
+            "Lec8/add_two_items",
+            "Lec8/read_the_halves"
+          ]
+        },
+        {
+          "name": "not_all_equal",
+          "title": "Not all equal",
+          "unofficial": true,
+          "hint": "To satisfy the formula, make variable 0 true and look at what each clause still needs. For the others, unfold the definitions with `simp`.",
+          "moreHint": "`exact ⟨![true, false, false, false, false], rfl⟩`. Then `simp [SatisfiesNAE3, SatisfiesClause] at h`. Then `simp [SatisfiesClause]`. Then `have h : SatisfiesClause (fun v => !assign v) = SatisfiesClause assign := funext (flip_clause assign)` and `simp only [SatisfiesNAE3, h]`."
+        },
+        {
+          "name": "small_enough_to_check",
+          "title": "Small enough to check",
+          "unofficial": true,
+          "hint": "All four statements are about finitely many cases, and nothing in them is left open. That is what `decide` is for.",
+          "moreHint": "`decide`, four times. If a statement had variables before the colon, `decide` could not see them. Here every variable comes after a `∀`."
+        },
+        {
+          "name": "colour_the_graph",
+          "title": "From values to colours",
+          "unofficial": true,
+          "hint": "Look at what kind of edge it is. Ground to variable: try both values. Variable to corner: use `hlegs`. Corner to corner: the clause is satisfied, so its values are not all equal.",
+          "moreHint": "`cases assign v <;> simp`. The legs: `exact hlegs.1.symm`, `exact hlegs.2.1.symm`, `exact hlegs.2.2.symm`. Two corners: `apply corners_differ _ _ _ _ i j hij`, `intro ⟨h01, h12⟩`, `simp [SatisfiesClause, h01, h12] at hNAE`.",
+          "deps": [
+            "Lec8/small_enough_to_check"
+          ]
+        },
+        {
+          "name": "read_the_colours",
+          "title": "From colours to values",
+          "boss": true,
+          "unofficial": true,
+          "hint": "Equal values mean equal colours: if `u` has the colour for true, so has `v`, and if not, only one colour is left for both. Then all three corners avoid the same colour.",
+          "moreHint": "`have hiff := decide_eq_decide.mp h`, `by_cases hu : col (.varNode u) = col .groundNode + 1`, `rw [hu, hiff.mp hu]`, `exact one_colour_left _ _ _ (hVG u) hu (hVG v) (fun hv => hu (hiff.mpr hv))`. End: `rw [← hsame _ _ hall.1] at h1`, `rw [← hsame _ _ hall.2] at h2`, `exact no_room _ _ _ _ (hCC c hc 0 1 (by decide)) (hCC c hc 0 2 (by decide)) (hCC c hc 1 2 (by decide)) h0 h1 h2`.",
+          "deps": [
+            "Lec8/small_enough_to_check",
+            "Lec8/colour_the_graph"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+title: Cut the loop
+paint: star = x; good = u v; dim = a b
+=== A walk from u to v. It makes 6 stops, and the graph has only 5 vertices.
+  u ───▶ x ───▶ a ───▶ b ───▶ x ───▶ v      5 edges, 6 stops
+
+
+  V = {u, x, a, b, v}  has 5 vertices
+=== So it must stop somewhere twice. Here it is x.
+  u ───▶ x ───▶ a ───▶ b ───▶ x ───▶ v      5 edges, 6 stops
+         ▲                    ▲
+         └─── same place ─────┘
+  V = {u, x, a, b, v}  has 5 vertices
+=== Go to the first x, and look at the rest of the walk. dropTo throws away everything before the next x.
+  u ───▶ x ───▶ a ───▶ b ───▶ x ───▶ v      5 edges, 6 stops
+         ▲                    ▲
+         └─── same place ─────┘
+  V = {u, x, a, b, v}  has 5 vertices
+
+  tail.dropTo x               x ───▶ v      the rest, from x on
+=== Glue the two ends together. The loop through a and b is gone, and the walk is shorter.
+  u ───▶ x ───▶ a ───▶ b ───▶ x ───▶ v      5 edges, 6 stops
+         ▲                    ▲
+         └─── same place ─────┘
+  V = {u, x, a, b, v}  has 5 vertices
+
+  tail.dropTo x               x ───▶ v      the rest, from x on
+
+  u ───▶ x ────────────────────────▶ v      2 edges, 3 stops
+=== Repeat until no stop comes twice. This ends, because every cut makes the walk shorter.
+  u ───▶ x ───▶ a ───▶ b ───▶ x ───▶ v      5 edges, 6 stops
+         ▲                    ▲
+         └─── same place ─────┘
+  V = {u, x, a, b, v}  has 5 vertices
+
+  tail.dropTo x               x ───▶ v      the rest, from x on
+
+  u ───▶ x ────────────────────────▶ v      2 edges, 3 stops
+
+  no repeats  ⇒  at most 5 stops  ⇒  at most 4 edges
+
+  in general:  p.length < Fintype.card V
