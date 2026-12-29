@@ -41,7 +41,7 @@
     `reduction_without_bound` (mission `no_bound_needed`) proves the opposite.
 - **Statements that differ a little from the course:** Lecture 1's `Rectangle` uses natural numbers.
   Lecture 5's theorems on walks take two facts as hypotheses, and `PSet3/debts_paid` proves both.
-- **Left out:** `hammingWeight` (Lecture 6); `insert_perm`, `insert_sorted`, `length_ret_insert`
+- **Left out:** `hammingWeight` and the size of the repetition code (Lecture 6); `insert_perm`, `insert_sorted`, `length_ret_insert`
   (Lecture 7); `SATtoColor` (Lecture 8).
 - Fermat and Collatz are the only `sorry`s in the reference answers. That mission is an open problem and gives no stars.
 
