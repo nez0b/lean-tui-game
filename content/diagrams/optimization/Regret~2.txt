@@ -1,0 +1,22 @@
+title: Average regret goes to zero
+paint: good = ██ ████ ████████ ███████████████ ████████████████████████; dim = ░░░ ░░░░░░ ░░░░░░░░░░░░ ░░░░░░░░░░░░░░░░░░░░░░░░; accent = regret/T; goal = D·G/√T
+=== Losses ±x on [-1, 1], signs at random, step D/(G√T). Dark: the worst average regret in 200 runs. Light: the bound.
+   dark: worst regret/T seen     light: D·G/√T with D = 2, G = 1
+
+   T = 4     ████████████████████████ 0.500
+             ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ 1.000
+   T = 16    ███████████████ 0.312
+             ░░░░░░░░░░░░░░░░░░░░░░░░ 0.500
+=== Four times the rounds, half the bound. The runs stay below it, as the theorem says they must.
+   dark: worst regret/T seen     light: D·G/√T with D = 2, G = 1
+
+   T = 4     ████████████████████████ 0.500
+             ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ 1.000
+   T = 16    ███████████████ 0.312
+             ░░░░░░░░░░░░░░░░░░░░░░░░ 0.500
+   T = 64    ████████ 0.156
+             ░░░░░░░░░░░░ 0.250
+   T = 256   ████ 0.077
+             ░░░░░░ 0.125
+   T = 1024  ██ 0.039
+             ░░░ 0.062

@@ -1,0 +1,66 @@
+title: Squeezed between a tangent and a parabola
+paint: accent = ••• •••• ••••• •••••• ••••••• ••••••••••••••• ••••······ ·••••• ·•••• ···••••••• ··•••••• •••× •••••×× ••••× ·•••••××××××××××××××; warn = ××× ×××× ××××× ××××××; good = x⁺ •●•• ···•●•••••; goal = ◆ ·•••••×××××◆××××××××; dim = ···· ······· ········
+=== A convex function, plotted from its formula. The chord between two points of the graph is never below it.
+  •••
+    •○••··
+     x ••••······
+          ••••  ········
+             ••••      ········    chord
+                ••••          ·······
+                   •••••            ········
+                       •••••               ········
+                           ••••••                 ······· ••••••
+                                •••••••             •••••○•
+                                      •••••••••••••••    y
+
+
+  f(x) = 0.15x² + 0.7 ln cosh x,  curvature between 0.3 and L = 1
+  f (a•x + b•y) ≤ a * f x + b * f y
+=== Slide the two points together and the chord becomes the tangent at x. It stays below the whole graph.
+  •••
+   ·••••
+      ·••••
+          •••• x
+             •●••
+                ••••
+                   •••••
+                      ·•••••
+                         ··••••••                         ••••••
+                    tangent  ···•••••••             •••••••
+                                ····  •••••••••••••••
+                                   ····
+
+  f(x) = 0.15x² + 0.7 ln cosh x,  curvature between 0.3 and L = 1
+  first_order :  f x + ⟪∇f x, y - x⟫ ≤ f y
+=== If the slope changes at rate at most L, a parabola through x with curvature L stays above the graph.
+  •••×                                                       ×××
+   ·••••                                                   ×××
+      ·••••                                             ××××
+          •••• x                                     ××××
+             •●••                        parabola ××××
+                ••••×                         ×××××
+                   •••••××               ××××××
+                      ·•••••××××××××××××××
+                         ··••••••                         ••••••
+                    tangent  ···•••••••             •••••••
+                                ····  •••••••••••••••
+                                   ····
+
+  f(x) = 0.15x² + 0.7 ln cosh x,  curvature between 0.3 and L = 1
+  smooth_upper_bound :  f (x+d) ≤ f x + ⟪∇f x, d⟫ + L/2 * ‖d‖^2
+=== Step to the lowest point of the parabola, x⁺ = x - (1/L)∇f x. The graph is at least as low there.
+  •••×                                                       ×××
+   ·••••                                                   ×××
+      ·••••                                             ××××
+          •••• x                                     ××××
+             •●••    lowest point of the parabola ××××
+                ••••×                         ×××××
+                   •••••××               ××××××
+                      ·•••••×××××◆××××××××
+                         ··••••••                         ••••••
+                             ···•●•••••             •••••••
+                                ····  •••••••••••••••
+                                x⁺ ····
+
+  computed:  f x = 1.79,  parabola ◆ = 0.89,  f x⁺ = 0.34
+  descent_lemma, with η = 1/L

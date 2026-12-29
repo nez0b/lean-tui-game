@@ -292,8 +292,8 @@ func (s *mission) tacticHere() string {
 
 // outside opens the file in the player's own editor.
 func (s *mission) outside(a *App) tea.Cmd {
-	if !s.save(a) {
-		return s.reread(a)
+	if cmd, ok := s.settle(a, s.reread); !ok {
+		return cmd
 	}
 	if _, err := os.Stat(s.m.Path()); err != nil { // nothing was edited yet
 		if err := s.m.Write(s.text()); err != nil {
@@ -362,8 +362,8 @@ func (s *mission) check(a *App) tea.Cmd {
 	}
 	s.ed.Finish()
 	s.sync(a)
-	if !s.save(a) {
-		return s.reread(a)
+	if cmd, ok := s.settle(a, s.reread); !ok {
+		return cmd
 	}
 	a.St.Last = s.m.Key()
 	a.St.Record(s.m.Key()).Checks++

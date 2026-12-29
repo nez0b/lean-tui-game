@@ -318,8 +318,8 @@ func (s *labPage) Update(a *App, msg any) tea.Cmd {
 	case Key:
 		switch msg.Name {
 		case "ctrl+s":
-			if !s.save(a) {
-				return s.reread(a)
+			if cmd, ok := s.settle(a, s.reread); !ok {
+				return cmd
 			}
 			a.say("Saved.", art.Happy)
 			return nil
@@ -337,8 +337,8 @@ func (s *labPage) Update(a *App, msg any) tea.Cmd {
 			s.sync(a)
 			return nil
 		case "ctrl+e":
-			if !s.save(a) {
-				return s.reread(a)
+			if cmd, ok := s.settle(a, s.reread); !ok {
+				return cmd
 			}
 			cmd := outsideEditor(s.file.path, s.ed.Cursor().Line+1)
 			if cmd == nil {

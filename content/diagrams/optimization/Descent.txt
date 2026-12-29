@@ -1,0 +1,55 @@
+title: Downhill with step 1/L
+paint: dim = •• ••• •••• ••••• •••••• ••••••• •••••••• •••••••••; good = x₀ x₁ x₂ x₃ x₄ ••●•• •••●• ●••••••• •●•••; goal = ≤
+=== A smooth convex function, plotted from its formula, with the minimum at 0. You start at x₀ = 4.
+                                                          x₀ •••
+                                                         ••●••
+                                                     •••••
+                                                  ••••
+                                              •••••
+                                          •••••
+                                      •••••
+  ••                             ••••••
+   ••••••                    •••••
+        •••••••       ••••••••
+              •••••••••
+
+  f(x) = √(1+x²) - 1, L = 1        f(x₀) = 3.123
+=== One step x₁ = x₀ - (1/L)∇f x₀. The descent lemma promises a drop of at least ‖∇f x₀‖²/(2L).
+                                                          x₀ •••
+                                                         ••●••
+                                                     •••••
+                                               x₁ ••••
+                                              •••●•
+                                          •••••
+                                      •••••
+  ••                             ••••••
+   ••••••                    •••••
+        •••••••       ••••••••
+              •••••••••
+
+  f(x) = √(1+x²) - 1, L = 1        f(x₁) = 2.191
+  drop 0.932,  promised 0.471
+=== Three more steps, all computed. Values only go down. Far out the slope is nearly constant, so the steps are nearly equal.
+                                                          x₀ •••
+                                                         ••●••
+                                                     •••••
+                                               x₁ ••••
+                                              •••●•
+                                      x₂  •••••
+                                      •●•••
+  ••                         x₃  ••••••
+   ••••••            x₄      •●•••
+        •••••••       ●•••••••
+              •••••••••
+
+  f(x) = √(1+x²) - 1, L = 1        f(x₄) = 0.083
+=== The theorem compares f(x_T) with L‖x₀ - u‖²/(2T). Here u = 0, so the bound is 8/T. The run does much better.
+   T     f(x_T) - f(u)     L‖x₀ - u‖²/(2T)
+
+   1        2.191      ≤      8.000
+   2        1.308      ≤      4.000
+   3        0.546      ≤      2.667
+   4        0.083      ≤      2.000
+   5        0.001      ≤      1.600
+
+   gd_rate : f (x T) - f u ≤ L * ‖x 0 - u‖^2 / (2 * T)

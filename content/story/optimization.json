@@ -1,0 +1,83 @@
+{
+  "course": "optimization",
+  "galaxy": {
+    "name": "The Gradient Expanse",
+    "tagline": "Regret, descent, and the value of a game",
+    "palette": "rose"
+  },
+  "opening": [
+    "QED: This is the edge of my chart, Captain. From here on the theorems have names, and people still cite them.",
+    "QED: You know this mathematics. What is new is that nobody out here will accept \"it is easy to see\".",
+    "QED: Five planets. Each one is a chain of small lemmas with a real theorem at the end. Nothing important is assumed.",
+    "LOG: Step size set to 1/L."
+  ],
+  "ending": [
+    "QED: Zinkevich's regret bound, two rates for gradient descent, von Neumann's minimax theorem, mirror descent. All checked. By me, which is to say thoroughly.",
+    "QED: You began by filling in a number where it said `sorry`. Look at the last thing you proved.",
+    "QED: One system is still uncharted: entropy as the mirror map, and Hedge. You have the boss theorem it needs. What is missing is Pinsker.",
+    "LOG: End of chart. Captain has the helm."
+  ],
+  "units": {
+    "Convexity": {
+      "title": "Convexity and Smoothness",
+      "planet": "Epigraph",
+      "biome": "ocean",
+      "arrive": [
+        "QED: Two facts run this whole galaxy. A convex function lies above its tangents. A smooth one lies below a parabola.",
+        "QED: The first is a limit of chords. The second is an estimate along a line. You will prove both, not quote them."
+      ],
+      "clear": [
+        "QED: The descent lemma, from a Lipschitz gradient and nothing else. Keep it close. Both rates on Downhill are built on it."
+      ]
+    },
+    "Regret": {
+      "title": "Online Gradient Descent",
+      "planet": "Hindsight",
+      "biome": "storm",
+      "arrive": [
+        "QED: Here somebody else picks the loss, after seeing where you stand. You move, you pay, you never get the round back.",
+        "QED: The trick is to stop asking about one round. Expand a square, sum it up, and let the neighbours cancel."
+      ],
+      "clear": [
+        "QED: Regret at most D times G times the root of T, against an opponent who hates you. Average it and it goes to zero.",
+        "QED: You also proved that the algorithm can run at all. Many papers skip that line."
+      ]
+    },
+    "Descent": {
+      "title": "Rates of Descent",
+      "planet": "Downhill",
+      "biome": "lava",
+      "arrive": [
+        "QED: Same algorithm, but now the ground holds still. One function, and it is smooth. You should do better than root T.",
+        "QED: Watch the potential. Each step has to pay for its gap out of a budget that is never refilled."
+      ],
+      "clear": [
+        "QED: One over T for convex, exponential for strongly convex. In both cases the step was 1/L and the proof was bookkeeping."
+      ]
+    },
+    "Minimax": {
+      "title": "Games and Minimax",
+      "planet": "Saddle",
+      "biome": "crystal",
+      "arrive": [
+        "QED: Two players, one matrix. Whoever moves second has the edge. Von Neumann says that with mixed strategies the edge is worth nothing.",
+        "QED: The usual proof uses a fixed point or a separating hyperplane. You will let one player learn, and take averages."
+      ],
+      "clear": [
+        "QED: A theorem about games, proved by an algorithm that only knows how to walk downhill. I find that very satisfying. I have a register for it."
+      ]
+    },
+    "Mirror": {
+      "title": "Mirror Descent",
+      "planet": "Speculum",
+      "biome": "ice",
+      "arrive": [
+        "QED: No inner product down there. A gradient is a linear map, not an arrow, so you cannot subtract it from a point.",
+        "QED: So you ask a better question: which point is cheap for the loss and still near where you stand? You choose what near means."
+      ],
+      "clear": [
+        "QED: And with half the squared norm as the mirror, you are back at projected gradient descent. The first algorithm was this one all along."
+      ]
+    }
+  }
+}

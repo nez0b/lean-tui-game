@@ -1,0 +1,38 @@
+title: A budget you can spend only once
+paint: good = ████████████████████████████████████████████████; accent = budget spent; goal = ≥
+=== Same run as before, u = 0. Think of (L/2)‖x₀ - u‖² as money in the bank.
+   budget (L/2)‖x₀ - u‖² = 8.00,  one block = 1/6
+
+   t = 0  ████████████████████████████████████████████████  8.00
+=== The first step ends above f(u). It has to pay for that gap by moving closer to u.
+   budget (L/2)‖x₀ - u‖² = 8.00,  one block = 1/6
+
+   t = 0  ████████████████████████████████████████████████  8.00
+   t = 1  ████████████████████████████░░░░░░░░░░░░░░░░░░░░  4.59
+
+   step 1:  spent 3.41   ≥   f(x₁) - f(u) = 2.19
+=== Every step pays at least its gap. The total spent is at most 8, so the gaps add up to at most 8.
+   budget (L/2)‖x₀ - u‖² = 8.00,  one block = 1/6
+
+   t = 0  ████████████████████████████████████████████████  8.00
+   t = 1  ████████████████████████████░░░░░░░░░░░░░░░░░░░░  4.59
+   t = 2  █████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  2.16
+   t = 3  ████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.69
+   t = 4  █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.09
+
+   step 1:  spent 3.41   ≥   f(x₁) - f(u) = 2.19
+   step 2:  spent 2.43   ≥   f(x₂) - f(u) = 1.31
+   step 3:  spent 1.47   ≥   f(x₃) - f(u) = 0.55
+   step 4:  spent 0.61   ≥   f(x₄) - f(u) = 0.08
+=== The last gap is the smallest, because values decrease. So T · (last gap) ≤ 8.
+   budget (L/2)‖x₀ - u‖² = 8.00,  one block = 1/6
+
+   t = 0  ████████████████████████████████████████████████  8.00
+   t = 1  ████████████████████████████░░░░░░░░░░░░░░░░░░░░  4.59
+   t = 2  █████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  2.16
+   t = 3  ████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.69
+   t = 4  █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.09
+
+   T * (f (x T) - f u)  ≤  ∑ gaps  ≤  (L/2) * ‖x 0 - u‖^2
+
+   f (x T) - f u  ≤  L * ‖x 0 - u‖^2 / (2 * T)

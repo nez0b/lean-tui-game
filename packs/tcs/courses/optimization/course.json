@@ -3,9 +3,81 @@
   "order": 2,
   "title": "Online Learning & Optimization",
   "description": "Regret bounds, descent rates, minimax and mirror descent, proved from scratch.",
-  "welcome": "",
-  "conclusion": "",
+  "welcome": "Online learning and continuous optimization, from the definition of convexity to von Neumann's minimax theorem.\n\nEach planet is a chain of small lemmas that ends in a theorem you have probably cited. The mathematics is familiar. The new part is saying it so precisely that a machine agrees.\n\nStart with Convexity. Its boss, the descent lemma, carries the rates later on.",
+  "conclusion": "You have proved, down to the axioms:\n\n- the descent lemma, from a Lipschitz gradient\n- regret D·G·√T for projected online gradient descent, and what it means for the average iterate\n- the 1/T rate for smooth convex functions, and the exponential rate for strongly convex ones\n- von Neumann's minimax theorem, by letting gradient descent play the game\n- the regret bound of mirror descent in an arbitrary norm, with gradient descent as a special case\n\nThe natural next step is entropy. Take ψ(p) = Σ pᵢ log pᵢ on the simplex with the ℓ₁ norm. The mirror step then has a closed form, multiply by exp(-η gᵢ) and normalize, and the algorithm is Hedge. Your boss theorem already covers it, once you show two things: that entropy is 1-strongly convex in ℓ₁, which is Pinsker's inequality, and that the multiplicative update is the minimizer. The bound becomes √(T log n) up to a constant, instead of a power of n.\n\nAfter that: subgradients in place of gradients, step sizes that do not know T in advance, and acceleration. All of them start from lemmas you now own.",
   "units": [
+    {
+      "id": "Convexity",
+      "title": "Convexity and smoothness",
+      "exercises": [
+        {
+          "name": "norm_expand",
+          "title": "The square of a difference",
+          "hint": "Look at the goal after the first line: it is an inner product of two differences. Which lemma splits a difference on the left? On the right?",
+          "moreHint": "`rw [inner_sub_left, inner_sub_right, inner_sub_right]` opens the brackets. Then `rw [real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq, real_inner_comm a b]` and `ring`."
+        },
+        {
+          "name": "telescope",
+          "title": "Telescoping sums",
+          "hint": "In the second case, peel the last term off the sum with `sum_range_succ`, then rewrite with the induction hypothesis.",
+          "moreHint": "`zero`: `simp`. `succ n ih`: `rw [sum_range_succ, ih]` and then `ring`."
+        },
+        {
+          "name": "convex_chord",
+          "title": "Below the chord",
+          "hint": "`hf.2` is the convexity inequality. Feed it `hx`, `hy` and the facts that `1 - t` and `t` are nonnegative and add to one.",
+          "moreHint": "`have h := hf.2 hx hy (sub_nonneg.2 h1) h0 (by ring)`, then `rw [e]`, `simp only [smul_eq_mul] at h` and `linarith`."
+        },
+        {
+          "name": "line_derivative",
+          "title": "Restrict to a line",
+          "hint": "For `h1`, build the function in steps: the identity, times the constant vector `d`, plus the constant `x`. The last line is the chain rule.",
+          "moreHint": "`h1`: `simpa using ((hasDerivAt_id t).smul_const d).const_add x`. Then `exact hf.hasFDerivAt.comp_hasDerivAt t h1`."
+        },
+        {
+          "name": "first_order",
+          "title": "The tangent lies below",
+          "hint": "You need `f (x + t • (y - x)) - f x ≤ t * (f y - f x)`. That is `convex_chord`, with `ht.1 : 0 < t` and `ht.2 : t < 1`.",
+          "moreHint": "`have h := convex_chord hf hx hy ht.1.le ht.2.le` and `linarith`. For the gradient form: `rw [inner_gradient_left hd]` and `exact first_order_fderiv hf hx hy hd`.",
+          "deps": [
+            "Convexity/convex_chord",
+            "Convexity/line_derivative"
+          ]
+        },
+        {
+          "name": "jensen_average",
+          "title": "Jensen for an average",
+          "hint": "`hf.map_sum_le` is Jensen's inequality for any weights. Here every weight is `1 / T`.",
+          "moreHint": "`exact hf.map_sum_le (fun t _ => by positivity) (by simp [hT']) (fun t _ => hx t)`"
+        },
+        {
+          "name": "strong_lower_bound",
+          "title": "Strong convexity",
+          "hint": "`hf.2` gives the strong convexity inequality for weights `1 - t` and `t`, just as in `convex_chord`. Rewrite its left side with `e`.",
+          "moreHint": "`have h := hf.2 hx hy (sub_nonneg.2 ht.2.le) ht.1.le (by ring)`, `rw [e, norm_sub_rev x y] at h`, `simp only [smul_eq_mul] at h`, `linarith`. Gradient form: `rw [inner_gradient_left hd]` and `exact strong_lower_fderiv hf hx hy hd`.",
+          "deps": [
+            "Convexity/line_derivative"
+          ]
+        },
+        {
+          "name": "gradient_gap",
+          "title": "Gradients that move slowly",
+          "hint": "The first step is Cauchy-Schwarz. The second is the hypothesis `hL` for the points `x + t • d` and `x`; `gcongr` lets you change one factor of a product.",
+          "moreHint": "First step: `real_inner_le_norm _ _`. Second: `by gcongr; exact hL _ _`. Third: `by rw [add_sub_cancel_left, norm_smul, Real.norm_of_nonneg ht]; ring`."
+        },
+        {
+          "name": "descent_lemma",
+          "title": "The descent lemma",
+          "hint": "In `hanti`, the derivative at `t` is exactly the quantity that `gradient_gap` bounds. For the final result, use the first theorem with `d = -(η • ∇ f x)`.",
+          "moreHint": "Inside `hanti`: `linarith [gradient_gap hL x d ht.1.le]`. Then `have h := hanti (left_mem_Icc.2 zero_le_one) (right_mem_Icc.2 zero_le_one) zero_le_one`, `simp [φ] at h`, `linarith`. For the lemma: `have h := smooth_upper_bound hd hL x (-(η • ∇ f x))`, then the `rw` with the facts listed in the comment, then `linarith`.",
+          "boss": true,
+          "deps": [
+            "Convexity/line_derivative",
+            "Convexity/gradient_gap"
+          ]
+        }
+      ]
+    },
     {
       "id": "Regret",
       "title": "Online gradient descent",
@@ -15,6 +87,331 @@
           "title": "One step of descent",
           "hint": "Start with `rw [h, norm_sub_sq_real (x - u) (η • g)]` and look at what the goal still contains.",
           "moreHint": "Pull η out with `inner_smul_right`, split `‖η • g‖` with `norm_smul`, turn `‖η‖ ^ 2` into `η ^ 2` using `Real.norm_eq_abs, mul_pow, sq_abs`, and swap the inner product with `real_inner_comm g (x - u)`. Then `field_simp` and `ring`."
+        },
+        {
+          "name": "ogd_regret",
+          "title": "Regret without a boundary",
+          "hint": "First sum: peel off the last round with `sum_range_succ`, use `ih`, and rewrite that round with `ogd_step`. Second: the dropped term is a square divided by something positive.",
+          "moreHint": "Step: `rw [sum_range_succ, sum_range_succ, ih, ogd_step (x n) u (g n) η hη, ← hx n]` and `ring`. Final bound: `have h : 0 ≤ ‖x T - u‖^2 / (2 * η) := by positivity`, then `rw [ogd_sum hη hx u T, sub_div]` and `linarith`.",
+          "deps": [
+            "Regret/ogd_step"
+          ]
+        },
+        {
+          "name": "nearest_exists",
+          "title": "A nearest point exists",
+          "hint": "Mathlib gives you a point `p` whose distance equals the infimum over `K`. An infimum is at most each of its members.",
+          "moreHint": "`obtain ⟨p, hp, h⟩ := exists_norm_eq_iInf_of_complete_convex hne hcl.isComplete hK y`, then `refine ⟨p, hp, fun w hw => ?_⟩`, `rw [h]`, `exact ciInf_le hbdd (⟨w, hw⟩ : K)`."
+        },
+        {
+          "name": "nearest_closer",
+          "title": "Projecting never hurts",
+          "hint": "For the first gap, `heq` is the left side of an \"if and only if\". For the second, combine `e`, `h` and the fact that a square is nonnegative.",
+          "moreHint": "First: `exact (norm_eq_iInf_iff_real_inner_le_zero hK hp.1).1 heq w hw`. Second: `have h := nearest_angle hK hp hu`, then `linarith [sq_nonneg ‖y - p‖]`."
+        },
+        {
+          "name": "projected_regret",
+          "title": "Regret with a boundary",
+          "hint": "Rewrite the left side of `step` with `ogd_step`. The two sides then differ only in `‖(x t - η • g t) - u‖` against `‖x (t+1) - u‖`.",
+          "moreHint": "`rw [ogd_step (x t) u (g t) η hη, sub_div]`, `gcongr`, `exact nearest_closer hK (hx t) hu`. At the end: `have hT : 0 ≤ ‖x T - u‖^2 / (2 * η) := by positivity` and `linarith`.",
+          "deps": [
+            "Convexity/telescope",
+            "Regret/ogd_step",
+            "Regret/nearest_closer"
+          ]
+        },
+        {
+          "name": "run_exists",
+          "title": "The algorithm really runs",
+          "hint": "`choose proj hproj using ...` turns \"for every y there is a nearest point\" into a function `proj`. For the sequence, use `Nat.rec`.",
+          "moreHint": "`choose proj hproj using nearest_exists ⟨x₀, h₀⟩ hcl hK`, then `exact ⟨fun t => Nat.rec x₀ (fun t xt => proj (xt - η • g t xt)) t, rfl, fun t => hproj _⟩`.",
+          "deps": [
+            "Regret/nearest_exists"
+          ]
+        },
+        {
+          "name": "tuned_regret",
+          "title": "Tuning the step size",
+          "hint": "The first step is `projected_regret`. In the second, `gcongr` leaves one goal about the distance and one about the gradients. The third needs `step_size`.",
+          "moreHint": "First: `exact projected_regret hK hη hx hu T`. Second: `gcongr`, then `exact hdiam _ h₀ _ hu` and `exact hg _`. Third: `rw [sum_const, card_range, nsmul_eq_mul]` and `exact step_size hD hG hT`.",
+          "deps": [
+            "Regret/projected_regret"
+          ]
+        },
+        {
+          "name": "linearize_loss",
+          "title": "Convex losses become linear",
+          "hint": "`first_order hf hx hu hd` is nearly the goal. Only the sign of `u - x` is wrong.",
+          "moreHint": "`have h := first_order hf hx hu hd`, `rw [← neg_sub x u, inner_neg_right] at h`, `linarith`.",
+          "deps": [
+            "Convexity/first_order"
+          ]
+        },
+        {
+          "name": "pogd_regret",
+          "title": "Projected online gradient descent",
+          "hint": "First show that every `x t` lies in `K`. Then bound each round with `linearize_loss`, and the sum of linear losses with `tuned_regret`.",
+          "moreHint": "`have hmem := run_stays h₀ hx`. Then a `calc` with two steps: `sum_le_sum fun t _ => linearize_loss (hf t) (hmem t) hu (hd t _ (hmem t))` and `tuned_regret hK hD hG hdiam (fun t => hg t _ (hmem t)) h₀ T hx hu`.",
+          "boss": true,
+          "deps": [
+            "Regret/run_exists",
+            "Regret/tuned_regret",
+            "Regret/linearize_loss"
+          ]
+        },
+        {
+          "name": "online_to_batch",
+          "title": "From regret to optimization",
+          "hint": "Jensen bounds `f` at the average by the average of the values. Then split the sum of differences with `sum_sub_distrib`.",
+          "moreHint": "First: `have h := jensen_average hf hx hT`, then `rw [sum_sub_distrib, sum_const, card_range, nsmul_eq_mul, mul_sub, hc]` and `linarith`. Second: `(online_to_batch hf hmem u hT).trans`, then `gcongr` with the boss.",
+          "deps": [
+            "Convexity/jensen_average",
+            "Regret/run_exists",
+            "Regret/pogd_regret"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Descent",
+      "title": "Rates of descent",
+      "exercises": [
+        {
+          "name": "sufficient_decrease",
+          "title": "Guaranteed progress",
+          "hint": "Use the descent lemma with `η := 1 / L`, then rewrite the constant with `e`.",
+          "moreHint": "`have h := descent_lemma hd hL x (1 / L)`, then `rwa [e] at h`.",
+          "deps": [
+            "Convexity/descent_lemma"
+          ]
+        },
+        {
+          "name": "values_decrease",
+          "title": "Downhill all the way",
+          "hint": "`antitone_nat_of_succ_le` reduces the goal to one step. For one step, use `sufficient_decrease` and note that the drop is nonnegative.",
+          "moreHint": "`apply antitone_nat_of_succ_le`, `intro t`, `have h := sufficient_decrease hLpos hd hL (x t)`, `rw [← hx t] at h`, `have h2 : 0 ≤ 1 / (2 * L) * ‖∇ f (x t)‖^2 := by positivity`, `linarith`.",
+          "deps": [
+            "Descent/sufficient_decrease"
+          ]
+        },
+        {
+          "name": "potential_step",
+          "title": "One step of the potential",
+          "hint": "You need three facts about `x`: the drop from `sufficient_decrease`, the bound from `linearize_loss`, and the identity `ogd_step` with step `1 / L`.",
+          "moreHint": "`have h1 := sufficient_decrease hLpos hd hL x`, `have h2 := linearize_loss hf (Set.mem_univ x) (Set.mem_univ u) (hd x)`, `have h3 := ogd_step x u (∇ f x) (1 / L) (by positivity)`, `rw [e1, e2] at h3`, `linarith`.",
+          "deps": [
+            "Regret/ogd_step",
+            "Regret/linearize_loss",
+            "Descent/sufficient_decrease"
+          ]
+        },
+        {
+          "name": "gd_rate",
+          "title": "The 1/T rate",
+          "hint": "Bound each term of a sum of `T` equal copies: `f (x T) ≤ f (x (t+1))` because values decrease, and `potential_step` bounds the rest. Then telescope.",
+          "moreHint": "In `h`: `have h1 := potential_step hLpos hf hd hL (x t) u`, `rw [← hx t] at h1`, `have h2 := values_decrease hLpos hd hL hx (mem_range.1 ht)`, `simp only at h2`, `linarith`. At the end: `have h3 : 0 ≤ L / 2 * ‖x T - u‖^2 := by positivity`, `rw [le_div_iff₀ (by positivity)]`, `linarith`.",
+          "boss": true,
+          "deps": [
+            "Convexity/telescope",
+            "Descent/values_decrease",
+            "Descent/potential_step"
+          ]
+        },
+        {
+          "name": "gradient_dominates",
+          "title": "Big gap, big gradient",
+          "hint": "Everything follows from two facts: the parabola bound at `x` towards `u`, and `h2` saying a square is nonnegative. `nlinarith` can combine them.",
+          "moreHint": "`have h := strong_lower_bound hf (Set.mem_univ x) (Set.mem_univ u) (hd x)`, then `rw [norm_add_sq_real, inner_smul_right, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs] at h2`, then `nlinarith`.",
+          "deps": [
+            "Convexity/strong_lower_bound"
+          ]
+        },
+        {
+          "name": "mu_le_L",
+          "title": "The condition number",
+          "hint": "Both bounds speak about `f y`: one from below, one from above. Chain them, then cancel `‖y - x‖^2`, which is positive.",
+          "moreHint": "`have h1 := strong_lower_bound hf (Set.mem_univ x) (Set.mem_univ y) (hd x)`, `have h2 := smooth_upper_bound hd hL x (y - x)`, `rw [add_sub_cancel] at h2`, then `have h4 : μ / 2 ≤ L / 2 := le_of_mul_le_mul_right (by linarith) h3` and `linarith`.",
+          "deps": [
+            "Convexity/strong_lower_bound",
+            "Convexity/descent_lemma"
+          ]
+        },
+        {
+          "name": "contraction",
+          "title": "Every step shrinks the gap",
+          "hint": "`sufficient_decrease` gives a drop of `1/(2L) ‖∇f x‖²`. `gradient_dominates` bounds that drop from below by a multiple of the gap.",
+          "moreHint": "`have h1 := sufficient_decrease hLpos hd hL x`, `have h2 := gradient_dominates hμ hf hd x u`, `have h3 : 1 / (2 * L) * (2 * μ * (f x - f u)) ≤ 1 / (2 * L) * ‖∇ f x‖^2 := by gcongr`, `rw [e] at h3`, `linarith`.",
+          "deps": [
+            "Descent/sufficient_decrease",
+            "Descent/gradient_dominates"
+          ]
+        },
+        {
+          "name": "linear_rate",
+          "title": "Exponential convergence",
+          "hint": "Induct on `T`. In the step, `contraction` at `x n` gives one factor and the induction hypothesis the other `n`.",
+          "moreHint": "`induction T with`; `zero`: `simp`; `succ n ih`: `rw [hx n]`, then a `calc` with the steps `contraction hμ hLpos hf hd hL (x n) u`, `by gcongr` (it uses `hc` and `ih`), and `by ring`.",
+          "boss": true,
+          "deps": [
+            "Descent/mu_le_L",
+            "Descent/contraction"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Minimax",
+      "title": "Games and the minimax theorem",
+      "exercises": [
+        {
+          "name": "weak_duality",
+          "title": "Weak duality",
+          "hint": "Both hypotheses can speak about the same number, `p ⬝ᵥ A *ᵥ q`.",
+          "moreHint": "`exact (hq p hpΔ).trans (hp q hqΔ)`, or `linarith [hq p hpΔ, hp q hqΔ]`.",
+          "credit": "Statement idea: K. Abdel Sadek and M. Bedaywi, CS 294-268 final project (Apache-2.0). Different proof."
+        },
+        {
+          "name": "simplex_ready",
+          "title": "The simplex is a legal playground",
+          "hint": "For closed and convex, use the Mathlib facts about `stdSimplex`. For the coordinate bound, `p² ≤ p` when `0 ≤ p ≤ 1`. For the diameter, use the triangle inequality.",
+          "moreHint": "`(isClosed_stdSimplex ι).preimage (PiLp.continuous_ofLp 2 _)`; `convex_stdSimplex ℝ ι hx hy ha hb hab`; `nlinarith [h.1, h.2]`; `linarith [norm_sub_le x y, simplexE_norm hx, simplexE_norm hy]`."
+        },
+        {
+          "name": "best_response",
+          "title": "Best responses exist",
+          "hint": "A continuous function on a nonempty compact set attains its maximum.",
+          "moreHint": "`exact (isCompact_stdSimplex κ).exists_isMaxOn hne hc.continuousOn`"
+        },
+        {
+          "name": "loss_vector",
+          "title": "The payoff as a loss",
+          "hint": "Unfolding both sides gives the same finite sum, and `simp` knows how. For the bound, a continuous function on a compact set is bounded.",
+          "moreHint": "First: `simp [EuclideanSpace.inner_eq_star_dotProduct]`. Second: `obtain ⟨C, hC⟩ := (isCompact_stdSimplex κ).exists_bound_of_continuousOn hc.continuousOn`, then `exact ⟨max C 1, by positivity, fun q hq => (hC q hq).trans (le_max_left _ _)⟩`."
+        },
+        {
+          "name": "no_regret_play",
+          "title": "Learning to play",
+          "hint": "The run `x` is already built. Its regret is bounded by `tuned_regret`, with `D = 2` and gradients `A (best (x t))`.",
+          "moreHint": "`exact tuned_regret simplexE_convex two_pos hG (fun y hy z hz => simplexE_diam hy hz) (fun t => hbound _ (hmem _)) h0 T hx hu`",
+          "deps": [
+            "Regret/run_exists",
+            "Regret/tuned_regret",
+            "Minimax/simplex_ready",
+            "Minimax/best_response",
+            "Minimax/loss_vector"
+          ]
+        },
+        {
+          "name": "average_play",
+          "title": "Averages of play",
+          "hint": "`average` unfolds to `(1 / T) • ∑ ...`. The first theorem is `Convex.sum_mem`; the second pulls the factor and the sum out of a dot product.",
+          "moreHint": "First: `exact (convex_stdSimplex ℝ ι).sum_mem (fun t _ => by positivity) (by simp [hT']) (fun t _ => hp t)`. Second: `rw [average, smul_dotProduct, sum_dotProduct, smul_eq_mul]`."
+        },
+        {
+          "name": "eps_saddle",
+          "title": "Almost a saddle point",
+          "hint": "`hbest` compares column's rounds, `hreg` compares row's rounds. Add them up over the rounds, then divide by `T`.",
+          "moreHint": "`h1`: `exact sum_le_sum fun t _ => hbest t q' hq'`. `h2`: `have h := hreg p' hp'`, `rw [sum_sub_distrib] at h`, `linarith`. Last gap: `rw [payoff_average_left, payoff_average_right, ← e]`, `gcongr`, `linarith`.",
+          "credit": "Averaging a no-regret run, as in K. Abdel Sadek and M. Bedaywi, CS 294-268 final project (Apache-2.0), who use Hedge. Here the learner is projected gradient descent.",
+          "deps": [
+            "Minimax/no_regret_play",
+            "Minimax/average_play"
+          ]
+        },
+        {
+          "name": "von_neumann",
+          "title": "Von Neumann's minimax theorem",
+          "hint": "`le_of_tendsto_of_tendsto'` passes an inequality that holds for every `n` to the limit. The two limits you need are `hleft` and `hright`.",
+          "moreHint": "In `hsaddle`: `exact le_of_tendsto_of_tendsto' (hleft q') (hright p') (fun n => h (φ n) p' hp' q' hq')`. At the end: `exact ⟨z.1 ⬝ᵥ A *ᵥ z.2, z.1, hz.1, z.2, hz.2, fun q' hq' => hsaddle _ hz.1 _ hq', fun p' hp' => hsaddle _ hp' _ hz.2⟩`.",
+          "boss": true,
+          "deps": [
+            "Minimax/eps_saddle"
+          ]
+        },
+        {
+          "name": "maxmin_eq_minmax",
+          "title": "Max-min equals min-max",
+          "hint": "One direction is weak duality, written with `ciSup_le` and `le_ciInf`. The other goes through the value `v`.",
+          "moreHint": "First: `exact ciSup_le fun q => le_ciInf fun p => (ciInf_le (below q) p).trans (le_ciSup (above p) q)`. The four steps: `ciInf_le belowMax ⟨p, hp⟩`, `ciSup_le fun q' => hpv q' q'.2`, `le_ciInf fun p' => hqv p' p'.2`, `le_ciSup aboveMin ⟨q, hq⟩`.",
+          "deps": [
+            "Minimax/von_neumann"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Mirror",
+      "title": "Mirror descent",
+      "exercises": [
+        {
+          "name": "bregman_nonneg",
+          "title": "The gap above the tangent",
+          "hint": "Unfold `bregman`. The first claim is then a computation, the second is the first-order condition rearranged.",
+          "moreHint": "First: `simp [bregman]`. Second: `have h := first_order_fderiv hψ hx hy hd`, `unfold bregman`, `linarith`.",
+          "deps": [
+            "Convexity/first_order"
+          ]
+        },
+        {
+          "name": "three_point",
+          "title": "The three-point identity",
+          "hint": "After unfolding, everything is a sum of values of `ψ` and values of two linear maps. Split the linear maps over differences.",
+          "moreHint": "`simp only [bregman, map_sub, ContinuousLinearMap.sub_apply]` and then `ring`."
+        },
+        {
+          "name": "bregman_strong",
+          "title": "A ruler with a guarantee",
+          "hint": "This is `strong_lower_fderiv` with the terms moved to the other side.",
+          "moreHint": "`have h := strong_lower_fderiv hψ hx hy hd`, `unfold bregman`, `linarith`.",
+          "deps": [
+            "Convexity/strong_lower_bound"
+          ]
+        },
+        {
+          "name": "mirror_optimality",
+          "title": "What a minimizer knows",
+          "hint": "A minimum on a set is a local minimum on it. At such a point the derivative is nonnegative in every direction that points into the set.",
+          "moreHint": "`have hloc : IsLocalMinOn (fun w => η * g w + bregman ψ w x) K x' := IsMinOn.localize fun w hw => hmin w hw`, then `exact hloc.hasFDerivWithinAt_nonneg hderiv.hasFDerivWithinAt (sub_mem_posTangentConeAt_of_segment_subset (hK.segment_subset hx' hu))`."
+        },
+        {
+          "name": "mirror_step",
+          "title": "One mirror step",
+          "hint": "`h1` is the optimality inequality after `three_point`. The missing piece is `η * g (x - x')`: bound it with the dual norm, then with `young`.",
+          "moreHint": "`have h1 := mirror_optimality hψ.1 h hd' hu`, `rw [three_point] at h1`, `have h2 := bregman_strong hψ hx h.1 hd`, `have h5 := mul_le_mul_of_nonneg_left h3 hη.le`, `rw [h4]`, `linarith`.",
+          "deps": [
+            "Mirror/three_point",
+            "Mirror/bregman_strong",
+            "Mirror/mirror_optimality"
+          ]
+        },
+        {
+          "name": "mirror_regret",
+          "title": "Mirror descent",
+          "hint": "For the linear bound, sum `mirror_step` over the rounds and telescope the divergences. For losses, `first_order_fderiv` turns each round into a linear one.",
+          "moreHint": "`hs`: `exact sum_le_sum fun t _ => mirror_step hm hψ hη (hmem t) hu (hstep t) (hd t) (hd (t+1))`. `hT`: `exact bregman_nonneg (hψ.convexOn fun r => by positivity) (hmem T) hu (hd T)`. Then `linarith`. For losses: `refine le_trans (sum_le_sum fun t _ => ?_) (mirror_linear_regret hm hψ hη h₀ hstep hd hu T)`, `have h := first_order_fderiv (hf t) (hmem t) hu (hfd t)`, `rw [← neg_sub (x t) u, map_neg] at h`, `linarith`.",
+          "boss": true,
+          "deps": [
+            "Convexity/telescope",
+            "Convexity/first_order",
+            "Mirror/bregman_nonneg",
+            "Mirror/mirror_step"
+          ]
+        },
+        {
+          "name": "gd_is_mirror",
+          "title": "Back where you started",
+          "hint": "`key` says that the mirror objective is half a squared distance plus a constant. Constants, halves and squares do not change who is smallest.",
+          "moreHint": "`simp only [key, add_le_add_iff_right]`, then `refine and_congr_right fun _ => forall₂_congr fun w _ => ?_`, then `rw [div_le_div_iff_of_pos_right two_pos, sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)]`."
+        },
+        {
+          "name": "ogd_from_mirror",
+          "title": "The first bound, again",
+          "hint": "`gd_is_mirror` is an \"if and only if\". Its right-to-left direction, `.2`, turns `hx t` into a mirror step. Then apply the boss with `m = 1`.",
+          "moreHint": "`hstep`: `exact (gd_is_mirror K η (g t) (x t) (x (t + 1))).2 (hx t)`. `h`: `exact mirror_linear_regret one_pos (half_sq_strong hK) hη h₀ hstep (fun t => hd (x t)) hu T`.",
+          "deps": [
+            "Mirror/mirror_regret",
+            "Mirror/gd_is_mirror"
+          ]
         }
       ]
     }

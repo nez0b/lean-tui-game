@@ -1,0 +1,64 @@
+title: Distance measured by a curve
+paint: accent = •• ••• ••••• •••••• •••••••• ••••••••• •••••••••••••••••••• ••••••··· ••••••·· ••••••· ••••••••••••••••••••··; dim = ······· ··············; good = x y ·••••●••••••••••••••• ••••••••● •••••●•• •●•••··; goal = ┃ D(y,x); warn = ····○········· ••••••○···
+=== A mirror map: ψ(x) = x ln x, plotted from its formula. It is convex, and very steep near 0.
+                                                             •••
+                                                         •••••
+                                                    ••••••
+                                               ••••••
+                                          ••••••
+                                     ••••••
+                              ••••••••
+  ••                  •••••••••
+   ••••••••••••••••••••
+
+
+=== Take the tangent at x = 0.2. By the first-order condition it lies below ψ.
+                                                             •••
+                                                         •••••
+                                                    ••••••
+                                               ••••••
+                                          ••••••
+                                     ••••••
+                              ••••••••
+  ••                  •••••••••
+  ·••••●•••••••••••••••
+       x     ··············
+                          ··············
+=== The divergence D(y, x) is the height of ψ above that tangent at y. Here y is one unit away from x.
+                                                             •••
+                                                         •••••
+                                                    ••••••
+                                               ••••••
+                                          ••••••
+                                     ••••••
+                              ••••••••
+  ••                  ••••••••● y
+  ·••••●•••••••••••••••       ┃ D(y,x)
+       x     ··············   ┃
+                          ····○·········
+
+   x = 0.2,  y = 1.2:    D(y, x) = 1.15      (y - x)²/2 = 0.50
+=== One unit again, but far from 0, where ψ is flatter. The same move now costs far less. The ruler depends on the place.
+                                                          y  •••
+                                                         •●•••··
+                                                    ••••••○···
+                                               ••••••···  D(y,x)
+                                          ••••••··
+                                     ••••••·
+                              •••••●••
+  ••                  •••••••••    x
+   ••••••••••••••••••••··
+            ·······
+      ·······
+
+   x = 1.4,  y = 2.4:    D(y, x) = 0.29      (y - x)²/2 = 0.50
+=== Swap the roles and the number changes. A divergence is not a distance, and the proofs never need it to be one.
+
+   D(1.2, 0.2) = 1.15           D(0.2, 1.2) = 0.64
+
+   What the proofs do need:
+
+      0 ≤ D(y, x)                                  bregman_nonneg
+      (m/2) * ‖y - x‖^2 ≤ D(y, x)                  bregman_strong
+      (ψ'(x') - ψ'(x)) (u - x')
+          = D(u, x) - D(u, x') - D(x', x)          three_point

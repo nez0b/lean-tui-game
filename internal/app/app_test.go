@@ -270,6 +270,15 @@ func TestFilesOnDisk(t *testing.T) {
 			t.Errorf("our version is gone: %v", kept)
 		}
 	})
+	t.Run("check takes outside edits", func(t *testing.T) {
+		d, s := open(t)
+		outside(t, s.m.Path(), theirs)
+		d.press("ctrl+s")
+		d.want("reward")
+		if s.text() != theirs {
+			t.Error("the old text was checked")
+		}
+	})
 	t.Run("check does not overwrite", func(t *testing.T) {
 		d, s := open(t)
 		d.write("exact id")

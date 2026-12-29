@@ -48,6 +48,16 @@ func (b *bench) save(a *App) bool {
 	return true
 }
 
+// settle makes the editor and the file agree, taking over what another program
+// wrote. It returns false if the player has to decide something first.
+func (b *bench) settle(a *App, reread func(a *App) tea.Cmd) (tea.Cmd, bool) {
+	if b.save(a) {
+		return nil, true
+	}
+	cmd := reread(a)
+	return cmd, !b.conflict && b.save(a)
+}
+
 func (b *bench) unsaved() bool { return b.ed.Version() != b.written }
 
 // autosave saves a moment after the last edit.

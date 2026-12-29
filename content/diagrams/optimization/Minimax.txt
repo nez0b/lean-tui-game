@@ -1,0 +1,62 @@
+title: Why the two guarantees meet
+paint: accent = • •• ••• •••• ••••• •••••• •••••··; dim = · ·· ··· ···· ····· ······ ·······; goal = ◆ v •••◆•·· ••◆•
+=== Row pays column A = [3 0; -1 2]. Row plays row 1 with probability p. One line for each answer of the column player.
+    3                          ··
+                            ····
+      ·                   ···
+      ······           ···
+           ······   ····
+    1           ·······
+               ····   ······
+             ···           ······
+          ···                   ·
+       ····
+   -1 ··
+      0      p: row 1       1
+
+      column 1:  4p - 1          column 2:  2 - 2p
+=== Column answers with whatever is worse for row: the upper of the two lines.
+    3                          ••
+                            ••••
+      •                   •••
+      ••••••           •••
+           ••••••   ••••
+    1           •••••··
+               ····   ······
+             ···           ······
+          ···                   ·
+       ····
+   -1 ··
+      0      p: row 1       1
+
+      worst case for p:   max (4p - 1) (2 - 2p)
+=== Row picks the lowest point of that V. At p = 1/2 row never pays more than 1.
+    3                          ••
+                            ••••
+      •                   •••
+      ••••••           •••
+           ••••••   ••••
+    1           •••◆•··
+               ····   ······
+             ···           ······
+          ···                   ·
+       ····
+   -1 ··
+      0      p: row 1       1
+
+      min over p of the worst case:   v = 1 ◆
+=== Now column's side. Row answers with the lower line, and column picks the highest point of the roof. Same height: 1.
+    3                          ••                              ···
+                            ••••                            ····
+      •                   •••          ·                ·····
+      ••••••           •••             ····          ····
+           ••••••   ••••                   ····  ·····
+    1           •••◆•··                       ••◆•
+               ····   ······               ••••  •••••
+             ···           ······      ••••          ••••
+          ···                   ·      •                •••••
+       ····                                                 ••••
+   -1 ··                                                       •••
+      0      p: row 1       1        0     q: column 1     1
+
+      min max = 1 ◆                   max min = 1 ◆

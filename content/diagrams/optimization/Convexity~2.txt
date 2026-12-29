@@ -1,0 +1,16 @@
+title: Telescoping: neighbours cancel
+paint: good = a₀ a₄; bad = a₁ a₂ a₃; accent = telescope
+=== Four differences in a row. Each one starts where the one before it stopped.
+   (a₀ - a₁)   +   (a₁ - a₂)   +   (a₂ - a₃)   +   (a₃ - a₄)
+
+    a₀ ──▶ a₁       a₁ ──▶ a₂       a₂ ──▶ a₃       a₃ ──▶ a₄
+=== So every inner term appears twice, once with each sign, and disappears.
+   (a₀ - a₁)   +   (a₁ - a₂)   +   (a₂ - a₃)   +   (a₃ - a₄)
+          └─────────┘     └─────────┘     └─────────┘
+            cancel          cancel          cancel
+=== Only the two ends survive. In a rate proof, aₜ is a squared distance and the last term is thrown away.
+   (a₀ - a₁)   +   (a₁ - a₂)   +   (a₂ - a₃)   +   (a₃ - a₄)
+
+   =   a₀                                              -  a₄
+
+   telescope a 4 :  ∑ t ∈ range 4, (a t - a (t + 1)) = a 0 - a 4

@@ -1,0 +1,63 @@
+title: Step, then walk back to the set
+paint: good = ● x₀ x₁ x₂; warn = ○ y; star = ★ u; accent = K; dim = ·· ···· ····· ·······
+=== You must play inside K. This round you play x₀. The rival u is one fixed point, and you do not know which.
+  K = [0,10] × [0,4]
+  ┌─────────────────────────────────────────┐
+  │                                         │
+  │                                         │
+  │                 x₀ ●                    │
+  │                                         │
+  │                                         │
+  │                                         │
+  │                                ★ u      │
+  │                                         │
+  │                                         │
+  └─────────────────────────────────────────┘
+
+   ‖x₀ - u‖ = 3.61
+=== The gradient step y = x₀ - η•g₀ ignores the walls and leaves K.
+  K = [0,10] × [0,4]                    ·· ○ y
+  ┌─────────────────────────────────────────┐
+  │                           ·······       │
+  │                       ·····             │
+  │                 x₀ ● ··                 │
+  │                                         │
+  │                                         │
+  │                                         │
+  │                                ★ u      │
+  │                                         │
+  │                                         │
+  └─────────────────────────────────────────┘
+
+   ‖y - u‖ = 4.47
+=== Go to the nearest point of K. That is closer to u than y was, wherever in K the rival may be.
+  K = [0,10] × [0,4]                    ·· ○ y
+  ┌─────────────────────────────────────────┐
+  │                           ·······   x₁ ●│
+  │                       ·····             │
+  │                 x₀ ● ··                 │
+  │                                         │
+  │                                         │
+  │                                         │
+  │                                ★ u      │
+  │                                         │
+  │                                         │
+  └─────────────────────────────────────────┘
+
+   ‖x₁ - u‖ = 3.61  ≤  ‖y - u‖ = 4.47
+   nearest_closer hK hp hu : ‖p - u‖ ≤ ‖y - u‖
+=== Next round, new gradient. This step stays inside, so nothing is projected. Positions here are computed, not sketched.
+  K = [0,10] × [0,4]
+  ┌─────────────────────────────────────────┐
+  │                                     x₁ ●│
+  │                                   ····  │
+  │                                ····     │
+  │                             ····        │
+  │                          ····           │
+  │                     x₂ ●                │
+  │                                ★ u      │
+  │                                         │
+  │                                         │
+  └─────────────────────────────────────────┘
+
+   ‖x₂ - u‖ = 2.06

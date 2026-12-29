@@ -1,0 +1,45 @@
+title: A step without subtraction
+paint: dim = · ·· ··· ·········; warn = × ×× ××× ×××× ×××××××××× ××××××××××× ××××××××××××××××× ××××········· ·········×××××××××××××; accent = • ••• •••• ••••• •••••• •••••········· ••••••••· •••••••··· ••••••······; goal = ◆ ×•••••••••◆•••••••••••••
+=== You are at x = 1 and the loss has slope 0.8 after scaling by η. On its own it says: go left as far as you can.
+  ψ(x) = x ln x
+
+                                                           ···
+                                                   ·········
+                                           ·········
+                                   ·········
+                           ·········
+                   ·········
+           ·········
+   ·········
+  ··
+  0                          x = 1
+   ·  η g(w) = 0.8 w
+=== Moving away from x costs D(w, x), here with ψ(x) = x ln x. That cost is 0 at x and grows on both sides.
+  ψ(x) = x ln x
+
+                                                           ···
+                                                   ·········
+                                           ·········
+  ×                                ·········
+  ×××                      ·········
+    ××××           ·········                                ××
+       ××××·········                               ××××××××××
+   ·········×××××××××××××         ×××××××××××××××××
+  ··                    ×××××××××××
+  0                          x = 1
+   ·  η g(w) = 0.8 w        ×  D(w, 1)
+=== Add the two and take the lowest point. That is the mirror step. No gradient was ever subtracted from a point.
+  ψ(x) = x ln x                                            •••
+                                                       •••••
+                                                  ••••••   ···
+                                              •••••·········
+                                        ••••••······
+  •                               •••••••···
+  ••••                     ••••••••·
+    ×•••••••••◆•••••••••••••                                ××
+       ××××·········                               ××××××××××
+   ·········×××××××××××××         ×××××××××××××××××
+  ··                    ×××××××××××
+  0           w              x = 1
+   •  η g(w) + D(w, 1)      ◆  the new point
+   computed:  w = e^(-0.8) = 0.45     with ψ = x²/2 it would be 0.20
