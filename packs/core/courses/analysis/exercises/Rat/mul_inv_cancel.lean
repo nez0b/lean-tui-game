@@ -1,0 +1,15 @@
+import Rat.distrib
+
+namespace Analysis
+open MyRat
+
+/- Multiplicative inverse: every nonzero `x` satisfies `x * x⁻¹ = 1`.
+
+The inverse of a fraction has a closed form only when its numerator is
+nonzero, so first show that a nonzero rational has a nonzero numerator. The
+closed form involves the sign and the absolute value of the numerator; one
+integer fact relates those back to the numerator itself. -/
+theorem MyRat.mul_inv_cancel (x : MyRat) (hx : x ≠ 0) : x * x⁻¹ = 1 := by
+  sorry
+
+end Analysis

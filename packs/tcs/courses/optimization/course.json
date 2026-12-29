@@ -1,0 +1,22 @@
+{
+  "id": "optimization",
+  "order": 2,
+  "title": "Online Learning & Optimization",
+  "description": "Regret bounds, descent rates, minimax and mirror descent, proved from scratch.",
+  "welcome": "",
+  "conclusion": "",
+  "units": [
+    {
+      "id": "Regret",
+      "title": "Online gradient descent",
+      "exercises": [
+        {
+          "name": "ogd_step",
+          "title": "One step of descent",
+          "hint": "Start with `rw [h, norm_sub_sq_real (x - u) (η • g)]` and look at what the goal still contains.",
+          "moreHint": "Pull η out with `inner_smul_right`, split `‖η • g‖` with `norm_smul`, turn `‖η‖ ^ 2` into `η ^ 2` using `Real.norm_eq_abs, mul_pow, sq_abs`, and swap the inner product with `real_inner_comm g (x - u)`. Then `field_simp` and `ring`."
+        }
+      ]
+    }
+  ]
+}

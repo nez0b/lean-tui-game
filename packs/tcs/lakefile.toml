@@ -1,0 +1,25 @@
+name = "voyageTcs"
+version = "0.1.0"
+defaultTargets = ["Voyage", "Berkeley", "Optimization"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.28.0"
+
+# Import preludes and definitions shared by several missions.
+[[lean_lib]]
+name = "Voyage"
+globs = ["Voyage.+"]
+
+# Reference solutions are ordinary modules, so later missions can import
+# earlier results. The learner-facing templates live next to them.
+[[lean_lib]]
+name = "Berkeley"
+srcDir = "courses/berkeley/solutions"
+globs = []  # one entry per unit that exists, e.g. "Lec1.+"
+
+[[lean_lib]]
+name = "Optimization"
+srcDir = "courses/optimization/solutions"
+globs = ["Regret.+"]  # one entry per unit that exists

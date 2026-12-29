@@ -1,0 +1,23 @@
+{
+  "course": "intro",
+  "galaxy": {"name": "The Kernel Spiral", "tagline": "Where every flight begins", "palette": "cyan"},
+  "opening": [
+    "QED: Systems up. I am QED, your co-pilot. I check proofs. I do not get tired, and I do not take your word for it.",
+    "QED: Out past the last galaxy are results nobody aboard has proved with their own hands. We are going there.",
+    "QED: First, though, you learn to fly. One small moon at a time."
+  ],
+  "ending": [
+    "QED: Kernel Spiral, fully charted. You arrived typing `sorry`. You are leaving with proofs.",
+    "LOG: Course set for the next galaxy."
+  ],
+  "units": {
+    "10_tactics": {
+      "title": "Tactics", "planet": "Tactica", "biome": "ocean",
+      "arrive": [
+        "QED: Until now you wrote proofs whole. Down there, you build them one move at a time.",
+        "QED: Watch the goal panel. It always shows what is in your bag and what is left to prove."
+      ],
+      "clear": ["QED: You moved, the goal moved. That is the whole game, Captain."]
+    }
+  }
+}

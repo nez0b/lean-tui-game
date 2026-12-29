@@ -1,0 +1,11 @@
+# Lean build output and Mathlib (about 7 GB, refetched by scripts/setup.sh)
+packs/*/.lake/
+# Your answers and progress: private to this machine
+packs/*/workspace/
+/save/
+# Local builds and tools
+/bin/
+/.tools/
+*.test
+*.prof
+.DS_Store
