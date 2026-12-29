@@ -17,11 +17,11 @@ import (
 
 // Task is what the checker needs to know about a mission.
 type Task struct {
-	Source         string  // the player's file
-	Tests          string  // behaviour checks such as #guard
-	Contracts      string  // generated checks that the theorem statements are unchanged
-	ExpectedOutput *string // for programs: exactly what they must print
-	Template       string  // the original file, whose own axioms are allowed
+	Source         string   // the player's file
+	Tests          string   // behaviour checks such as #guard
+	Contracts      string   // generated checks that the theorem statements are unchanged
+	ExpectedOutput *string  // for programs: exactly what they must print
+	Axioms         []string // full names of axioms the course itself supplies
 }
 
 type Outcome int
@@ -51,10 +51,7 @@ type Result struct {
 	Took             time.Duration
 }
 
-var (
-	axiomLine = regexp.MustCompile(`(?s)depends on axioms: \[([^\]]*)\]`)
-	axiomDecl = regexp.MustCompile(`(?m)^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable|unsafe)\s+)*axiom\s+(\S+)`)
-)
+var axiomLine = regexp.MustCompile(`(?s)depends on axioms: \[([^\]]*)\]`)
 
 var standardAxioms = []string{"propext", "Classical.choice", "Quot.sound"}
 
@@ -124,16 +121,11 @@ func (e *Env) Check(ctx context.Context, t Task) Result {
 	return finish(res)
 }
 
-// smuggled lists axioms that neither Lean nor the mission's template provides.
+// smuggled lists axioms that neither Lean nor the course provides.
 func (t Task) smuggled(used []string) []string {
-	allowed := slices.Clone(standardAxioms)
-	for _, m := range axiomDecl.FindAllStringSubmatch(t.Template, -1) {
-		allowed = append(allowed, m[1])
-	}
 	var bad []string
 	for _, a := range used {
-		ok := slices.ContainsFunc(allowed, func(s string) bool { return a == s || strings.HasSuffix(a, "."+s) })
-		if !ok && !slices.Contains(bad, a) {
+		if !slices.Contains(standardAxioms, a) && !slices.Contains(t.Axioms, a) && !slices.Contains(bad, a) {
 			bad = append(bad, a)
 		}
 	}

@@ -69,7 +69,7 @@ func TestCheckOutcomes(t *testing.T) {
 		{"changed statement", Task{Source: "theorem t (p : Prop) (h : p ∧ p) : p := h.1", Contracts: contract}, OffTask},
 		{"deleted theorem", Task{Source: "", Contracts: contract}, OffTask},
 		{"own axiom", Task{Source: "axiom cheat (p : Prop) : p\ntheorem t (p : Prop) (_ : p) : p := cheat p", Contracts: contract}, Smuggled},
-		{"supplied axiom", Task{Source: "axiom cheat (p : Prop) : p\ntheorem t (p : Prop) (_ : p) : p := cheat p", Template: "axiom cheat (p : Prop) : p", Contracts: contract}, Passed},
+		{"supplied axiom", Task{Source: "axiom cheat (p : Prop) : p\ntheorem t (p : Prop) (_ : p) : p := cheat p", Axioms: []string{"cheat"}, Contracts: contract}, Passed},
 		{"native_decide", Task{Source: "theorem t : 10 < 20 := by native_decide", Contracts: "#print axioms t"}, Smuggled},
 		{"failed test", Task{Source: "def two := 3", Tests: "#guard two == 2"}, OffTask},
 		{"program", Task{Source: "def main : IO Unit := IO.println \"hello\"", ExpectedOutput: &hello}, Passed},
