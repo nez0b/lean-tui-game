@@ -433,3 +433,6 @@ func (s *Server) translate(m message) Event {
 	}
 	return nil
 }
+
+// PID is the server's process, which leads its own process group.
+func (s *Server) PID() int { return s.cmd.Process.Pid }
