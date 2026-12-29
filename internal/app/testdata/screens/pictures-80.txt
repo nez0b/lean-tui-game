@@ -1,0 +1,24 @@
+ ✦ … › The Kernel Spiral › intro and exa…  Lv 10 ██████▋       ★ 189  ▲ 24 days
+╭─ Lesson ─────────────────────────────────────────────────── Lesson ─ Goal ───╮
+│ Tactics 1: intro and exact                                                 ┃ │
+│ ─╭─ Pictures ─────────────────────────────────────────────────────────────╮┃ │
+│  │  intro and exact, one move at a time                                   ││ │
+│ I│  intro h moves the part before the arrow into your bag and names it    ││ │
+│ h│  h.                                                                    ││ │
+│ y│                                                                        ││ │
+│  │               YOUR BAG                      TO PROVE                   ││ │
+╰──│              ┌──────────────┐   intro h   ┌──────────────┐             │──╯
+╭─ │              │   h : P      │ ◀────────── │  ⊢ P         │             │──╮
+│ 2│              │              │             │              │             │ ┃│
+│ 2│              └──────────────┘             └──────────────┘             │ ┃│
+│ 2│                                                                        │ ┃│
+│ 3│                                                                        │ ┃│
+│ 3│                                                                        │ ┃│
+│ 3│                                                                        │ ┃│
+│ 3│                                                                        │ ┃│
+│ 3│                     ◀  ○ ● ○   ○ ○ ○   ○ ○ ○ ○   ▶                     │ ││
+│ 3╰────────────────────────────────────────────────────────────────────────╯ ││
+│ 36 -- and `hp : P`, what can you feed to `g` to obtain a proof of `R`?      ││
+╰──────────────────────────────────────────────────────────────────────────────╯
+ ◉ ◉  3 sorries to replace. ctrl+n jumps from one to the next.
+  ←→ Step   esc Close

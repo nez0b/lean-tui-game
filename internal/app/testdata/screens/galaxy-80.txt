@@ -1,0 +1,24 @@
+ ✦ Home › Star map                         Lv 10 ███████▌      ★ 192  ▲ 24 days
+                    ┏        ▄▄▄▄▄▄▄▄▄  ┓  ▄▄▄▄▄▄▄▄         ∙         ·
+              ∙·         ▄▀▀▀▀▀▀▀▀▀▀⡠⠤⠄⠤⠤⠠⠤⠄▀▀▀▀▀▀▀▀▀▀▄▄
+   ▄▄▄▄▄▄▄▄      ⣀⠄⠤⠒⠐⠒⠂▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀ ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀⠒⠒⠂⠒⠤⠠⣀      ▄▄▄▄▄▄▄▄▄
+ ▄▀▀▀▀▀▀▀▀▀▀▀▀▄▄⠉     ▀▀▀▀▀▀▀▀⢀▀▀▀▀▀⢀⡀▀   ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▄   ⠁ ▄▀▀▀▀▀▀▀▀▀▀▀▀▀▄
+ ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▄   ▀▀▀▀▀▀▀▀⢸▀▀▀▀▀ ⠈⠑⠢⣀  ∙ ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  ▄▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▄   ▀▀▀▀▀▀▀▀⡃         ⠑⠢⡀      ▀▀▀▀▀▀▀▀    ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+     ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀           ⠂    ·      ⠈⠑                 ▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+          ▀▀▀▀▀▀▀▀  ┗Natural Number Game┛Berkeley CS 294-268   ▀▀▀▀▀▀▀▀▀
+                           ▄▄6%▄▄               · ▄▄▄▄▄▄▄  ·             ·
+   Introduction to        ▀▀▀▀▀▀▀▀▀▀▄        · ▄▀▀▀▀▀▀▀▀▀▀    Online Learning &
+       Lean 4              ▀▀▀▀▀▀▀▀▀▀▄         ▀▀▀▀▀▀▀▀▀▀     · Optimization  ·
+      charted ✓                ▀▀▀▀▀▀    ·     ▀▀▀▀▀▀▀                ∙
+
+           ·            Abstract Algebra   Real Analysis from…    ·  ∙·    ·
+                  ··   ∙                            ·                  ✦
+╭─ The Counting Void ──────────────────────────────────────────────────────────╮
+│ Natural Number Game   Arithmetic, rebuilt from nothing                       │
+│ Build ℕ from scratch and prove its basic theory: 78 levels across 9 worlds.  │
+│                                                                              │
+│ ██▋                                      5/78  ★ 13/234                      │
+│ 9 planets on the main route.                                                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+  ↑↓←→ Choose   ⏎ Fly there   F6 Guide   esc Home   ^P Go to   ? Help

@@ -1,0 +1,50 @@
+ ✦ Home › Star map › The Kernel Spiral › intro and exact › Tactic cards                                                                                            Lv 10 ██████▋       ★ 189  ▲ 24 days
+╭─ Cards ────────────────╮╭─ intro ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Goal moves           ┃ ││ Take what stands before the arrow and put it in your bag.                                                                                                                  │
+│  ○ intro             ┃ ││                                                                                                                                                                            │
+│  ○ exact             ┃ ││ When the goal starts with ∀ or has the form P → Q. It is the "let n be given" and "assume P" of a paper proof.                                                             │
+│  ○ apply             ┃ ││                                                                                                                                                        ⊢ ∀ n, P n → Q n    │
+│  ○ refine / exists   ┃ ││ ▲ If nothing stands before the arrow, Lean says there are no additional binders. Count your names.                                                         │ intro n hn    │
+│  ○ exfalso           ┃ ││ ▲ ¬P means P → False, so intro h works on it too, and the goal becomes False.                                                                              ▼               │
+│  ○ show              ┃ ││ ▲ Pick the names yourself. A name Lean invents is marked with a dagger, and you cannot type it.                                                        n : Nat             │
+│  ○ symm              ┃ ││                                                                                                                                                        hn : P n            │
+│  ○ funext            ┃ ││                                                                                                                                                        ⊢ Q n               │
+│  ○ by_contra         ┃ ││                                                                                                                                                                            │
+│  ○ ext               ┃ ││                                                                                                                                                                            │
+│ Bag moves            ┃ ││                                                                                                                                                                            │
+│  ○ have              ┃ ││ See also exact  apply  have                                                                                                                                                │
+│  ○ assumption        ┃ │╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+│  ○ contradiction     ┃ │╭─ Step 1 of 3 ──────────────────────────────────────────────────────────────╮╭─ Before ───────────────────────────────────╮   ╭─ After ─────────────────────────────────────╮
+│  ○ specialize        ┃ ││   example (P Q : Nat → Prop) (h : ∀ n, P n → Q n) : ∀ n, P n → Q n := by   ││ P Q : Nat → Prop                           │   │ P Q : Nat → Prop                            │
+│  ○ set               ┃ ││ ▶   intro n                                                                ││ h : ∀ (n : Nat), P n → Q n                 │   │ h : ∀ (n : Nat), P n → Q n                  │
+│ Cases and splits     ┃ ││     intro hn                                                               ││ ⊢ ∀ (n : Nat), P n → Q n                   │   │ n : Nat                                     │
+│  ○ constructor       ┃ ││     exact h n hn                                                           ││                                            │   │ ⊢ P n → Q n                                 │
+│  ○ left / right      ┃ ││                                                                            ││                                            │   │                                             │
+│  ○ cases             ┃ ││                                                                            ││                                            │   │                                             │
+│  ○ obtain / rcases   ┃ ││                                                                            ││                                            │   │                                             │
+│  ○ by_cases          ┃ ││                                                                            ││                                            │   │                                             │
+│  ○ induction         ┃ ││                                                                            ││                                            │   │                                             │
+│  ○ match             ┃ ││                                                                            ││                                            │   │                                             │
+│  ○ <;> / repeat      ┃ ││                                                                            ││                                            │   │                                             │
+│ Rewriting            ┃ ││                                                                            ││                                            │   │                                             │
+│  ○ rfl               ┃ ││                                                                            ││                                            │   │                                             │
+│  ○ rw                ┃ ││                                                                            ││                                            │   │                                             │
+│  ○ simp              ┃ ││                                                                            ││                                            │   │                                             │
+│  ○ unfold            ┃ ││                                                                            ││                                            │▶▶▶│                                             │
+│  ○ congr             ┃ ││                                                                            ││                                            │   │                                             │
+│  ○ calc              ┃ ││                                                                            ││                                            │   │                                             │
+│  ○ simpa             ┃ ││                                                                            ││                                            │   │                                             │
+│  ○ push_neg          ┃ ││                                                                            ││                                            │   │                                             │
+│  ○ push_cast         ┃ ││                                                                            ││                                            │   │                                             │
+│ Arithmetic           ┃ ││                                                                            ││                                            │   │                                             │
+│  ○ omega             ┃ ││                                                                            ││                                            │   │                                             │
+│  ○ ring              ┃ ││                                                                            ││                                            │   │                                             │
+│  ○ linarith          ┃ ││                                                                            ││                                            │   │                                             │
+│  ○ nlinarith         ┃ ││                                                                            ││                                            │   │                                             │
+│  ○ positivity        ┃ ││                                                                            ││                                            │   │                                             │
+│  ○ gcongr            │ ││                                                                            ││                                            │   │                                             │
+│  ○ norm_num          │ ││                                                                            ││                                            │   │                                             │
+│  ○ field_simp        │ ││                                                                            ││                                            │   │                                             │
+│  ○ abel              │ ││                                                                            │╰────────────────────────────────────────────╯   ╰─────────────────────────────────────────────╯
+╰────────────────────────╯╰────────────────────────────────────────────────────────────────────────────╯ ▶ intro n
+  ↑↓ Choose card   ⏎ Play the example   esc Back   ^P Go to   ? Help

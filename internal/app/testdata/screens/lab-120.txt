@@ -1,0 +1,36 @@
+ ✦ Home › Lab                                                                      Lv 10 ██████▋       ★ 189  ▲ 24 days
+                                 ∙                 ∙∙
+∙                 ╭─ Lab ────────────────────────────────────────────────────────────────────────────╮✦
+   ·              │  State your own theorems here. Pages stay on disk between visits, and Lean       │
+                · │  shows live goals as you type.                                                   │
+                  │                                                                                  │·
+              ·   │  + New page with Mathlib                                                         │
+          ✦       │  + New page, plain Lean                                                          │      ·   ∙
+       ·         ✦│                                                                                  │
+                  │                                                                                  │          ∙
+          ·       │                                                                                  │
+                  │                                                                                  │          ∙      ✦
+               ·  │                                                                                  │
+                  │                                                                                  │
+                  │                                                                                  │
+                  │                                                                                  │                 ✦
+                  │                                                                                  │
+                  │                                                                                  │           ·
+                  │                                                                                  │
+                  │                                                                                  │
+       ∙          │                                                                                  │
+        ∙         │                                                                                  │      ·
+                  │                                                                                  │
+                  │                                                                                  │             ·  ·
+                  │                                                                                  │
+                  │                                                                                  │
+           ∙      │                                                                                  │
+  ∙     ·         │                                                                                  │
+·         ·       │                                                                                  │                ✦
+                  │                                                                                  │
+   ·      ·∙      │                                                                                  │               ∙
+                  │                                                                                  │
+                  │                                                                                  │       ✦
+                  ╰──────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                              ∙
+  ↑↓ Choose   ⏎ Open   r Rename   d Delete   esc Back   ^P Go to   ? Help

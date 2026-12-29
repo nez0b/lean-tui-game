@@ -1,0 +1,29 @@
+#!/bin/bash
+# Get everything ready to play. Safe to run again: finished steps are quick.
+#   scripts/setup.sh           both course packs
+#   scripts/setup.sh core      only the courses without Mathlib (small download)
+set -euo pipefail
+cd "$(dirname "$0")/.."
+what=${1:-all}
+need() { command -v "$1" >/dev/null || { echo "$1 is missing. Install it with: $2" >&2; exit 1; }; }
+need go "brew install go"
+need lake "brew install elan-init   (or see https://lean-lang.org/install)"
+
+echo "== The game"
+go build -o bin/voyage ./cmd/voyage
+
+echo "== Courses without Mathlib ($(cat packs/core/lean-toolchain))"
+(cd packs/core && lake build)
+
+if [ "$what" != core ]; then
+  if [ ! -d packs/tcs/.lake/packages/mathlib ]; then
+    free=$(df -Pk . | awk 'NR==2 {print int($4 / 1048576)}')
+    echo "== Mathlib comes next: about 8 GB on disk ($free GB are free)."
+    [ "$free" -ge 12 ] || { echo "Not enough room. Play the first four galaxies for now." >&2; exit 1; }
+  fi
+  echo "== Courses with Mathlib ($(cat packs/tcs/lean-toolchain))"
+  (cd packs/tcs && lake exe cache get && lake build)
+fi
+
+echo
+echo "Ready. Start the game with:  $PWD/bin/voyage"

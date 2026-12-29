@@ -1,0 +1,24 @@
+ ✦ … › The Kernel Spiral › intro and exa…  Lv 10 ██████▋       ★ 189  ▲ 24 days
+╭─ Lesson ─────────────────────────────────────────────────── Lesson ─ Goal ───╮
+│ Tactics 1: intro and exact                                                 ┃ │
+│ ────────────────────────────────                                           ┃ │
+│                                                                            │ │
+│ In the previous module, you wrote proofs as expressions (e.g., fun h =>    │ │
+│ h). Tactic mode is an alternative: instead of building the proof term      │ │
+│ yourself, you give step-by-step instructions and Lean builds it for you.   │ │
+│         ╭─ Take a hint? ───────────────────────────────────────────╮       │ │
+╰─────────│                                                          │─────────╯
+╭─ Editor │  With a hint this attempt earns two stars at most. You   │─────────╮
+│ 27 -- In│  can start over later and win back the third.            │        ┃│
+│ 28 theor│                                                          │        ┃│
+│ 29   sor│                                                          │        ┃│
+│ 30      │                Show the hint      Not yet                │        ┃│
+│ 31 -- In╰──────────────────────────────────────────────────────────╯        ┃│
+│ 32 theorem use_second (P Q : Prop) : P → Q → Q := by                        ┃│
+│ 33   sorry                                                                  ┃│
+│ 34                                                                          ││
+│ 35 -- Name the three assumptions in order. If `f : P → Q`, `g : Q → R`,     ││
+│ 36 -- and `hp : P`, what can you feed to `g` to obtain a proof of `R`?      ││
+╰──────────────────────────────────────────────────────────────────────────────╯
+ ◉ ◉  3 sorries to replace. ctrl+n jumps from one to the next.
+  ←→ Choose   ⏎ OK   esc Not yet

@@ -8,4 +8,6 @@
 | CS 294-268 final projects | ideas credited in individual missions | github.com/ucb-lean-course-sp26/final-projects `fbb5be4` | Apache-2.0 (`final-projects/LICENSE`) |
 | Lean 4 Unicode abbreviations | `internal/editor/abbreviations.json` | github.com/leanprover/vscode-lean4 `ae9dcd7` | Apache-2.0 (`lean4-unicode-input/LICENSE`) |
 
+Full commit ids are in `packs/upstream.txt`; `scripts/sync-upstream` compares them with today.
+
 Mathlib (Apache-2.0) is downloaded by `scripts/setup.sh` and not included here.

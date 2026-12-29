@@ -1,0 +1,36 @@
+ ✦ Home › Star map › The Kernel Spiral › intro and exact › Codex                   Lv 10 ██████▋       ★ 189  ▲ 24 days
+╭─ Contents ───────────────────╮╭─ Picture ────────────────────────────────────────────────────────────────────────────╮
+│ Introduction to Lean 4     ┃ ││ intro and exact, one move at a time                                                  │
+│   First Contact            ┃ ││ The goal is a promise: "give me a P and I will hand back a P". Nothing is in your    │
+│   Basic Values             ┃ ││ bag yet.                                                                             │
+│   Definitions              ┃ ││                                                                                      │
+│   Functions                ┃ ││                      YOUR BAG                      TO PROVE                          │
+│   Control Flow             ┃ ││                     ┌──────────────┐             ┌──────────────┐                    │
+│   Structures               ┃ ││                     │              │             │  ⊢ P → P     │                    │
+│   Inductive Types          ┃ ││                     │   (empty)    │             │              │                    │
+│   Recursion                ┃ ││                     └──────────────┘             └──────────────┘                    │
+│   Proving Facts            ┃ ││                                                                                      │
+│   Propositions             ┃ ││                                                                                      │
+│   Tactics                  ┃ ││                                                                                      │
+│   Induction                ┃ ││                                                                                      │
+│   Type Classes             │ ││                            ◀  ● ○ ○   ○ ○ ○   ○ ○ ○ ○   ▶                            │
+│   Quiz: Library Catalog    │ │╰──────────────────────────────────────────────────────────────────────────────────────╯
+│   Do Notation              │ │╭─ Tactics ────────────────────────────────────────────────────────────────────────────╮
+│   IO                       │ ││ Tactics 1: intro and exact                                                         ┃ │
+│   Implicit Arguments       │ ││ ────────────────────────────────                                                   ┃ │
+│   Arrays                   │ ││                                                                                    ┃ │
+│   Namespaces               │ ││ In the previous module, you wrote proofs as expressions (e.g., fun h => h).        │ │
+│   Quiz: Practical Lean     │ ││ Tactic mode is an alternative: instead of building the proof term yourself, you    │ │
+│   Existential Proofs       │ ││ give step-by-step instructions and Lean builds it for you.                         │ │
+│   Cases and Have           │ ││                                                                                    │ │
+│   Calculation Chains       │ ││ Enter tactic mode with by:                                                         │ │
+│   Classical Logic          │ ││                                                                                    │ │
+│   Nat Proofs               │ ││ ▎ theorem repeat_assumption (P : Prop) : P → P := by                               │ │
+│   List Proofs              │ ││ ▎   intro h    -- introduces hypothesis `h : P`                                    │ │
+│   Final Quiz               │ ││ ▎   exact h    -- closes the goal with `h`                                         │ │
+│ Natural Number Game        │ ││                                                                                    │ │
+│   Tutorial World           │ ││ Follow the proof state in this example:                                            │ │
+│   Addition World           │ ││ • Before intro h, the goal is P → P.                                               │ │
+│   Multiplication World     │ ││ • After intro h, you have an assumption h : P, and the goal is P.                  │ │
+╰──────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────────────╯
+  ↑↓ Scroll   ←→ Step the picture   n Next page   tab Contents   esc Back   ^P Go to   ? Help

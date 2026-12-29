@@ -534,8 +534,20 @@ func TestMouse(t *testing.T) {
 
 var sizes = [][2]int{{80, 24}, {120, 36}, {200, 50}, {MinW, MinH}}
 
-// Every mission, guide, picture and card can be opened at any size.
+// Every mission, guide, picture and card can be opened at any size. The work is
+// dealt out to several players at once.
 func TestEverythingOpens(t *testing.T) {
+	const players = 8
+	for p := range players {
+		t.Run("", func(t *testing.T) {
+			t.Parallel()
+			openAll(t, func(i int) bool { return i%players == p })
+		})
+	}
+}
+
+// openAll visits the units and cards whose number is picked.
+func openAll(t *testing.T, mine func(i int) bool) {
 	d := start(t, nil).quiet()
 	d.a.St.Settings.NoLocks = true
 	draw := func(what string) {
@@ -550,24 +562,28 @@ func TestEverythingOpens(t *testing.T) {
 			d.a.Frame()
 		}
 	}
-	for _, m := range d.a.Cat.Missions() {
-		d.do(d.a.home(newMission(d.a, m)))
-		draw(m.Key())
-		d.press("f5", "f5")
-		draw(m.Key() + " goal")
-		if m.Hint != "" {
-			d.do(d.a.push(&hintBox{m: m, strength: 2}))
-			draw(m.Key() + " hint")
-		}
-		if m.Solution != "" {
-			d.do(d.a.push(&solution{m: m}))
-			draw(m.Key() + " solution")
-		}
-		d.do(d.a.push(newReward(d.a, m, game.Reward{Stars: 1, XP: 10, UnitDone: true, CourseDone: true, LevelBefore: 1, LevelAfter: 2, Opened: []*curriculum.Unit{m.Unit}})))
-		draw(m.Key() + " reward")
-	}
+	number := 0
 	for _, c := range d.a.Cat.Courses {
 		for i, u := range c.Units {
+			if number++; !mine(number) {
+				continue
+			}
+			for _, m := range u.Missions {
+				d.do(d.a.home(newMission(d.a, m)))
+				draw(m.Key())
+				d.press("f5", "f5")
+				draw(m.Key() + " goal")
+				if m.Hint != "" {
+					d.do(d.a.push(&hintBox{m: m, strength: 2}))
+					draw(m.Key() + " hint")
+				}
+				if m.Solution != "" {
+					d.do(d.a.push(&solution{m: m}))
+					draw(m.Key() + " solution")
+				}
+				d.do(d.a.push(newReward(d.a, m, game.Reward{Stars: 1, XP: 10, UnitDone: true, CourseDone: true, LevelBefore: 1, LevelAfter: 2, Opened: []*curriculum.Unit{u}})))
+				draw(m.Key() + " reward")
+			}
 			d.do(d.a.home(newCodex(d.a, u)))
 			draw(u.Key() + " guide")
 			s := newSystem(d.a, c, nil)
@@ -589,9 +605,11 @@ func TestEverythingOpens(t *testing.T) {
 			}
 		}
 	}
-	for _, c := range d.a.Lib.Cards {
-		d.do(d.a.home(newCards(d.a, c.ID)))
-		draw(c.ID)
+	for i, c := range d.a.Lib.Cards {
+		if mine(i) {
+			d.do(d.a.home(newCards(d.a, c.ID)))
+			draw(c.ID)
+		}
 	}
 }
 

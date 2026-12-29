@@ -1,0 +1,24 @@
+ ✦ … › The Kernel Spiral › intro and exa…  Lv 10 ██████▋       ★ 189  ▲ 24 days
+╭─ Lesson ─────────────────────────────────────────────────── Lesson ─ Goal ───╮
+│ Tactics 1: intro and exact                                                 ┃ │
+│ ────────────────────────────────                                           ┃ │
+│                                                                            │ │
+│ In the previous module, you wrote proofs as expressions (e.g., fun h =>    │ │
+│ h). Tactic mode is an alternative: instead of building the proof term      │ │
+│ ╭─ Hint ───────────────────────────────────────────────────────────────────╮ │
+│ │                                                                          │ │
+╰─│  intro moves one or more hypotheses from the goal into your context.     │─╯
+╭─│  exact closes the goal with a term of the right type. Start with         │─╮
+│ │  intro, end with exact.                                                  │┃│
+│ │                                                                          │┃│
+│ │                                                                          │┃│
+│ │                               Back to work                               │┃│
+│ ╰──────────────────────────────────────────────────────────────────────────╯┃│
+│ 32 theorem use_second (P Q : Prop) : P → Q → Q := by                        ┃│
+│ 33   sorry                                                                  ┃│
+│ 34                                                                          ││
+│ 35 -- Name the three assumptions in order. If `f : P → Q`, `g : Q → R`,     ││
+│ 36 -- and `hp : P`, what can you feed to `g` to obtain a proof of `R`?      ││
+╰──────────────────────────────────────────────────────────────────────────────╯
+ ◉ ◉  3 sorries to replace. ctrl+n jumps from one to the next.
+  ⏎ OK   esc Close

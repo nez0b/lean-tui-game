@@ -1,0 +1,36 @@
+ ✦ Home › Settings                                                                 Lv 10 ██████▋       ★ 189  ▲ 24 days
+                      ∙                          ✦                                    ∙                              ·
+                                                                                       ∙·
+              ∙                                                ∙      ∙                                          ·
+                                         ∙                      ✦    ·         ·   ∙             ·
+                  ╭─ Settings ───────────────────────────────────────────────────────────────────────╮   ·      ·
+                  │  Planet locks                                                           ◀ Off ▶  │
+                  │  On: finish most of a planet to open the next one.                               │
+         ∙        │                                                                                  │               ·
+                  │  Theme                                                           ◀ Deep Field ▶  │
+                  │  Colours of the whole ship.                                                      │       ✦      ✦
+                  │                                                                                  │∙
+           ∙      │  Motion                                                                ◀ Full ▶  │
+             ·    │  Reduced: scenery stands still and nothing flashes.                              │           ·
+                 ·│                                                                                  │
+   ·              │  Characters                                                            ◀ Full ▶  │
+                  │  Plain: simple ASCII frames and pictures. Lean's own symbols stay.               │
+  ·               │                                                                                  │·
+                  │  Story                                                              ◀ Skipped ▶  │
+                  │  The short scenes between planets.                                               │
+                  │                                                                                  │
+   ·              │  Story so far                                                        ◀ Replay ▶  │
+                  │  Forget which scenes were shown, so that they play again.                        │
+                  │                                                                                  │
+                  ╰──────────────────────────────────────────────────────────────────────────────────╯
+          ·                              ·                                                                        ·
+                                                      ·
+                                      ✦                                        ·
+                                 ·                             ·        ✦ ∙ ·       ·   ∙                ∙
+                                                                               ·       ·
+    ∙                             ∙    ∙
+                         ·                                                              ·                   ·
+                                                 ·                                                               ✦
+
+                                       ∙      ✦                                   ·         ∙
+  ↑↓ Choose   ⏎ Change   esc Back   ^P Go to   ? Help

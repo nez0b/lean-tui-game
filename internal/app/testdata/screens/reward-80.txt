@@ -1,0 +1,24 @@
+ ✦ … › The Kernel Spiral › intro and exa…  Lv 10 ██████▉       ★ 190  ▲ 24 days
+╭─ Goal ───────────────────────────────────────────────────── Lesson ─ Goal ───╮
+│ P : Prop                                                                   ┃ │
+│ ⊢ ╭─ Mission complete ───────────────────────────────────────────────────╮ │ │
+│   │                                                                      │ │ │
+│ ──│                 ▀▀▀▀▄ ▀▀▀▀▄ ▄▀▀▀▄ ▀▄  ▀▄▀▀▀▀▀▄▀▀▀▄                   │ │ │
+│ ● │                 ▀▀▄▄▀▀▀▀▄▄▀▀▀▀  ▀▀▀▀  ▀▀▀▀▄▄  ▀▀  ▀▄                 │ │ │
+│ Th│                 ▀▀▀▀▀ ▀▀▀▀▀ ▀▀  ▀▀▀▀ ▄▀▀▀▀▀▀▀ ▀▀ ▄▀▀                 │ │ │
+│ Wh│                 ▀▀    ▀▀  ▀▄ ▀▀▀▄▀  ▀▄▀ ▀▀▀▀▀▄▀▀▀▄▀                  │ │ │
+╰───│                                                                      │───╯
+╭─ E│                           intro and exact                            │───╮
+│ 27│                                                                      │  ┃│
+│ 28│                               ★   ☆   ☆                              │  ┃│
+│●29│                                +15 XP                                │  ┃│
+│ 30│                                                                      │  ┃│
+│ 31│   ● Planet Tactica is fully charted.                                 │  ┃│
+│ 32│   · Start over with ctrl+r, without help, to win all three stars.    │  ┃│
+│ 33│                                                                      │  ┃│
+│ 34│      Next mission      Stay here      Replay the proof      Map      │  ││
+│ 35╰──────────────────────────────────────────────────────────────────────╯  ││
+│ 36 -- and `hp : P`, what can you feed to `g` to obtain a proof of `R`?      ││
+╰──────────────────────────────────────────────────────────────────────────────╯
+ ^ ^  Lean accepts it. So do I.
+  ⏎ Go on   ←→ Choose   esc Stay

@@ -1,0 +1,24 @@
+ ✦ … › The Kernel Spiral › intro and exa…  Lv 10 ██████▋       ★ 189  ▲ 24 days
+╭─ Lesson ─────────────────────────────────────────────────── Lesson ─ Goal ───╮
+│ T╭─ Go to ────────────────────────────────────────────────────────────────╮┃ │
+│ ─│  ▶ induc                                                               │┃ │
+│  │ ────────────────────────────────────────────────────────────────────── ││ │
+│ I│  induction                                                      card   ││ │
+│ h│  Induction                                                     guide   ││ │
+│ y│  Inductive Types                                               guide   ││ │
+│  │  Induction with calc  nat2                                Nat Proofs   ││ │
+╰──│  Induction on Nat  induction1                              Induction   │──╯
+╭─ │  Induction on Lists  induction2                            Induction   │──╮
+│ 2│  Induction on Custom Operations  list2                   List Proofs   │ ┃│
+│ 2│  Enumerations  inductive1                            Inductive Types   │ ┃│
+│ 2│  Recursive Types  inductive3                         Inductive Types   │ ┃│
+│ 3│  Data-Carrying Constructors  inductive2              Inductive Types   │ ┃│
+│ 3│  Rearranging commutative products  comm_re…  Commutative Group World   │ ┃│
+│ 3│                                                                        │ ┃│
+│ 3│                                                                        │ ┃│
+│ 3│                                                                        │ ││
+│ 3│                                                                        │ ││
+│ 3│                                                                        │ ││
+╰──╰────────────────────────────────────────────────────────────────────────╯──╯
+ ◉ ◉  3 sorries to replace. ctrl+n jumps from one to the next.
+  ↑↓ Choose   ⏎ Open   esc Close

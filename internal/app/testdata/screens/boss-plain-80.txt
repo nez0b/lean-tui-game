@@ -1,0 +1,24 @@
+ ✦ … › Von Neumann's minimax theorem       Lv 10 ██████▉       ★ 190  ▲ 24 days
+ ◆ BOSS  ██████████████████████████  2 sorries left
+╭─ Lesson ─────────────────────────────────────────────────── Lesson ─ Goal ───╮
+│ Boss: von Neumann's minimax theorem                                        ┃ │
+│ ────────────────────────────────                                           │ │
+│                                                                            │ │
+│ Every finite matrix game has a value (1928). There are a number v and      │ │
+│ mixed strategies p and q such that                                         │ │
+│                                                                            │ │
+│ ▎ p  never pays more than v,  whatever column does                         │ │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Editor ─────────────────────────────────────────────────────────────────────╮
+│            by fun_prop                                                      ││
+│ 58     simpa using ((hc.tendsto z).comp hlim).add                           ││
+│ 59       (tendsto_one_div_add_atTop_nhds_zero_nat.comp hφ.tendsto_atTop)    ││
+│ 60   have hsaddle : ∀ p' ∈ stdSimplex ℝ ι, ∀ q' ∈ stdSimplex ℝ κ,           ││
+│ 61       z.1 ⬝ᵥ A *ᵥ q' ≤ p' ⬝ᵥ A *ᵥ z.2 := by                              ││
+│ 62     intro p' hp' q' hq'                                                  ││
+│ 63     sorry                                                                ││
+│ 64   sorry                                                                  ┃│
+│ 65                                                                          ┃│
+╰──────────────────────────────────────────────────────────────────────────────╯
+ ◉ ◉  This one ties the whole planet together.
+  ^S Check   F1 Hint   F2 Cards   F3 Replay   F4 Solution   ^P All commands

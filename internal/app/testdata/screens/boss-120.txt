@@ -1,0 +1,36 @@
+ ✦ Home › Star map › The Gradient Expanse › Von Neumann's minimax theorem          Lv 10 ██████▉       ★ 190  ▲ 24 days
+ ◆ BOSS  ████████████████████████████████████████  2 sorries left
+╭─ Lesson ───────────────────────────╮╭─ Editor ─────────────────────────────────────╮╭─ Goal ─────────────────────────╮
+│ Boss: von Neumann's minimax      ┃ ││ 50   have hleft : ∀ q', Tendsto (fun n =>   │││ ι κ : Type u_1                 │
+│ theorem                          ┃ ││          p (φ n) ⬝ᵥ A *ᵥ q') atTop (𝓝 (z.1  │││ A : Matrix ι κ ℝ               │
+│ ──────────────────────────────── ┃ ││          ⬝ᵥ A *ᵥ q')) := by                 │││ ⊢ ∃ v, ∃ p ∈ stdSimplex ℝ ι,   │
+│                                  ┃ ││ 51     intro q'                             │││     ∃ q ∈ stdSimplex ℝ κ, (∀   │
+│ Every finite matrix game has a   ┃ ││ 52     have hc : Continuous fun w : (ι →    │││     q' ∈ stdSimplex ℝ κ, p     │
+│ value (1928). There are a number ┃ ││            ℝ) × (κ → ℝ) => w.1 ⬝ᵥ A *ᵥ q'   │││     ⬝ᵥ A *ᵥ q' ≤ v) ∧ ∀ p' ∈   │
+│ v and mixed strategies p and q   ┃ ││            := by fun_prop                   │││     stdSimplex ℝ ι, v ≤ p'     │
+│ such that                        ┃ ││ 53     exact (hc.tendsto z).comp hlim       │││     ⬝ᵥ A *ᵥ q                  │
+│                                  ┃ ││ 54   have hright : ∀ p', Tendsto (fun n =>  │││                                │
+│ ▎ p  never pays more than v,     ┃ ││          p' ⬝ᵥ A *ᵥ q (φ n) + 1 / ((φ n :   │││                                │
+│ ▎   whatever column does         ┃ ││          ℝ) + 1)) atTop                     │││                                │
+│ ▎ q  never earns less than v,    ┃ ││ 55       (𝓝 (p' ⬝ᵥ A *ᵥ z.2)) := by         │││                                │
+│ ▎   whatever row does.           │ ││ 56     intro p'                             │││                                │
+│                                  │ ││ 57     have hc : Continuous fun w : (ι →    ┃││                                │
+│ You can already get within ε of  │ ││            ℝ) × (κ → ℝ) => p' ⬝ᵥ A *ᵥ w.2   ┃││                                │
+│ this, for every ε > 0. Now let ε │ ││            := by fun_prop                   ┃││                                │
+│ go to zero.                      │ ││ 58     simpa using ((hc.tendsto z).comp     ┃││                                │
+│                                  │ ││            hlim).add                        ┃││                                │
+│ ▎ ε = 1, 1/2, 1/3, ...           │ ││ 59       (tendsto_one_div_add_atTop_nhds_ze ┃││                                │
+│ ▎   gives pairs  (p 0, q 0),     │ ││              ro_nat.comp hφ.tendsto_atTop)  ┃││                                │
+│ ▎   (p 1, q 1), (p 2, q 2),      │ ││ 60   have hsaddle : ∀ p' ∈ stdSimplex ℝ ι,  ┃││                                │
+│ ▎   ...                          │ ││          ∀ q' ∈ stdSimplex ℝ κ,             ┃││                                │
+│                                  │ ││ 61       z.1 ⬝ᵥ A *ᵥ q' ≤ p' ⬝ᵥ A *ᵥ z.2    ┃││                                │
+│ The pairs live in a compact set, │ ││              := by                          ┃││                                │
+│ so a subsequence φ converges to  │ ││ 62     intro p' hp' q' hq'                  ┃││                                │
+│ a pair z that still consists of  │ ││ 63     sorry                                ┃││                                │
+│ mixed strategies. Payoffs are    │ ││ 64   sorry                                  ┃││                                │
+│ continuous, so in                │ ││ 65                                          ┃││                                │
+╰────────────────────────────────────╯╰──────────────────────────────────────────────╯╰────────────────────────────────╯
+ ╭──┴──╮
+ │ ◉ ◉ │  This one ties the whole planet together. Each sorry you close takes a piece off it.
+ ╰┬───┬╯
+  ^S Check   F1 Hint   F2 Cards   F3 Replay   F4 Solution   F5 Switch pane   F6 Guide   F7 Picture   ^P All commands

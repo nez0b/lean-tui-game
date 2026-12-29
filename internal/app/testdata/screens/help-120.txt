@@ -1,0 +1,36 @@
+ ✦ Home › Settings                                                                 Lv 10 ██████▋       ★ 189  ▲ 24 days
+                      ∙                          ✦                                    ∙                              ·
+                     ╭─ Help ─────────────────────────────────────────────────────────────────────╮
+              ∙      │ Everywhere                                                               ┃ │              ·
+                     │                                                                          ┃ │
+                  ╭─ │ Key               │ What it does                                         ┃ │──╮   ·      ·
+                  │  │ ──────────────────┼───────────────────────────────────────────────────── ┃ │  │
+                  │  │ ctrl+p            │ Go to any page, mission, guide or card by typing     ┃ │  │
+         ∙        │  │                   │ part of its name                                     ┃ │  │               ·
+                  │  │ arrows or h j k l │ Move. The mouse works on everything too              ┃ │  │
+                  │  │ enter, esc        │ Open, go back                                        ┃ │  │       ✦      ✦
+                  │  │ ctrl+q            │ Quit. Everything is saved                            ┃ │  │∙
+           ∙      │  │                                                                          ┃ │  │
+             ·    │  │ On a mission                                                             ┃ │  │           ·
+                 ·│  │                                                                          ┃ │  │
+   ·              │  │ Key        │ What it does                                                ┃ │  │
+                  │  │ ───────────┼──────────────────────────────────────────────────────────── ┃ │  │
+  ·               │  │ ctrl+s     │ Check your proof                                            │ │  │·
+                  │  │ ctrl+n     │ Jump to the next sorry                                      │ │  │
+                  │  │ F1, F4     │ Hint, solution. They cost stars; starting over wins them    │ │  │
+                  │  │            │ back                                                        │ │  │
+   ·              │  │ F2, F6, F7 │ Tactic cards, guide of this planet, its pictures            │ │  │
+                  │  │ F3         │ Replay your proof line by line                              │ │  │
+                  │  │ F5         │ Move between editor, lesson and goal                        │ │  │
+                  ╰──│ ctrl+e     │ Open the file in $VISUAL, $EDITOR or nvim                   │ │──╯
+          ·          │ ctrl+l     │ Show the whole file, with imports and the lesson            │ │               ·
+                     │ ctrl+r     │ Start over                                                  │ │
+                     │                                                                          │ │
+                     │ In the editor                                                            │ │      ∙
+                     │                                                                          │ │
+    ∙                │ Key              │ What it does                                          │ │
+                     │ ─────────────────┼────────────────────────────────────────────────────── │ │         ·
+                     │ \ and a name     │ Symbols: \to gives →. Put the cursor on a symbol to   │ │              ✦
+                     ╰────────────────────────────────────────────────────────────────────────────╯
+                                       ∙      ✦                                   ·         ∙
+  ↑↓ Scroll   esc Close

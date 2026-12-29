@@ -1,0 +1,24 @@
+ ✦ … › intro and exact › Replay            Lv 10 ██████▋       ★ 189  ▲ 24 days
+ intro and exact  The reference proof
+╭─ Step 2 of 2 ────────────────────────────────────────────────────────────────╮
+│   theorem self_implication (P : Prop) : P → P := by                        ┃ │
+│     intro h                                                                ┃ │
+│ ▶   exact h                                                                ┃ │
+│                                                                            │ │
+│   theorem use_second (P Q : Prop) : P → Q → Q := by                        │ │
+│     intro _hp                                                              │ │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Before ───────────────────────────╮   ╭─ After ─────────────────────────────╮
+│ P : Prop                           │   │         ∙ ★   ·  ✧    ·             │
+│ h : P                              │   │        +  ✧  ★     ✧           ★    │
+│ ⊢ P                                │   │      ✧   · + ✦ · ✧   ✧              │
+│                                    │   │          ·  ★ ★ ✦  + ✦ + +      ✧   │
+│                                    │   │    ✦      ·      ✓   ·    ✦ +    +  │
+│                                    │▶▶▶│  ∙  ★  ✦ ★ No goals left         ★  │
+│                                    │   │  ✦  ∙ ·     ★  ∙      ✧    ·  ✧     │
+│                                    │   │         ✦ + ∙         ∙ +    ✧ +    │
+│                                    │   │         ★             ✦             │
+│                                    │   │                 ✧ ✦     ✦           │
+╰────────────────────────────────────╯   ╰─────────────────────────────────────╯
+ ▶ exact h
+  ←→ Step   p Play or pause   home From the start   ^P Go to   ? Help

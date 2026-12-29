@@ -1,0 +1,50 @@
+ ✦ Home › Star map › The Kernel Spiral › Hello, Lean!                                                                                                                            Lv 1               ★ 0
+╭─ Lesson ───────────────────────────────────────────────────╮╭─ Editor ─────────────────────────────────────────────────────────────────────╮╭─ Goal ─────────────────────────────────────────────────╮
+│ Intro 1: Hello, Lean!                                      ││ 25 def greeting : String := sorry                                            ││ ◒ Lean is starting                                     │
+│ ────────────────────────────────                           ││ 26                                                                           ││                                                        │
+│                                                            ││                                                                              ││                                                        │
+│ Your first task is to give a name to a piece of text.      ││                                                                              ││                                                        │
+│ Here is a complete example:                                ││                                                                              ││                                                        │
+│                                                            ││                                                                              ││                                                        │
+│ ▎ def animal : String := "otter"                           ││                                                                              ││                                                        │
+│                                                            ││                                                                              ││                                                        │
+│ Read this as: define animal, with type String, to have     ││                                                                              ││                                                        │
+│ the value "otter". A String is text enclosed in double     ││                                                                              ││                                                        │
+│ quotes. The colon introduces the type; := introduces the   ││                                                                              ││                                                        │
+│ value.                                                     ││                                                                              ││                                                        │
+│                                                            ││                                                                              ││                                                        │
+│ The definition below has the same shape, but its value     ││                                                                              ││                                                        │
+│ is missing. sorry is a temporary placeholder. Lean warns   ││                                                                              ││                                                        │
+│ about it, and Leanlings keeps the exercise incomplete      ││                                                                              ││                                                        │
+│ until you fill it in. That warning is expected in an    ╭─ The Kernel Spiral ──────────────────────────────────────────────────────────────╮│                                                        │
+│ unfinished exercise.                                    │                                                                                  ││                                                        │
+│                                                         │        ▀▀          Systems up. I am QED, your co-pilot. I check proofs. I do     ││                                                        │
+│ TODO: Replace only sorry with the string "Hello, Lean!".│   ▄▀▀▀▀▀▀▀▀▀▀▄▄    not get tired, and I do not take your word for it.            ││                                                        │
+│ Keep the name greeting and its type String.             │   ▀▀▀▀▀▀▀▀▀▀▀▀▀                                                                  ││                                                        │
+│ Capitalization, the comma, the space, and the           │   ▀▀▀▀▀▀▀▀▀▀▀▀▀                                                                  ││                                                        │
+│ exclamation mark matter.                                │   ▀▀▀▀▀▀▀▀▀▀▀▀▀                                                                  ││                                                        │
+│                                                         │   ▄▄▀▀▀▀▀▀▀▀▄▄                                                                   ││                                                        │
+│ Press ctrl+s to check your work. To inspect a value in  │  ▀ ▀▀▀▀▀▀▀▀▀▀ ▀                                                                  ││                                                        │
+│ an editor, add #eval greeting below.                    │    ▀▀▀▀▀▀▀▀▀▀                                                                    ││                                                        │
+│                                                         │                                                                                  ││                                                        │
+│                                                         │                                                                                  ││                                                        │
+│                                                         │                                                                           1/3  ⏎ ││                                                        │
+│                                                         ╰──────────────────────────────────────────────────────────────────────────────────╯│                                                        │
+│                                                            ││                                                                              ││                                                        │
+│                                                            ││                                                                              ││                                                        │
+│                                                            ││                                                                              ││                                                        │
+│                                                            ││                                                                              ││                                                        │
+│                                                            ││                                                                              ││                                                        │
+│                                                            ││                                                                              ││                                                        │
+│                                                            ││                                                                              ││                                                        │
+│                                                            ││                                                                              ││                                                        │
+│                                                            ││                                                                              ││                                                        │
+│                                                            ││                                                                              ││                                                        │
+│                                                            ││                                                                              ││                                                        │
+│                                                            ││                                                                              ││                                                        │
+│                                                            ││                                                                              ││                                                        │
+╰────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────╯
+ ╭──┴──╮
+ │ ◉ ◉ │  One sorry to replace. The goal panel shows what it has to be.
+ ╰┬───┬╯
+  ⏎ Go on   esc Skip

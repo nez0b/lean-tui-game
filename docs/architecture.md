@@ -1,0 +1,73 @@
+# How it works
+
+```
+ keys, mouse, clock
+        │
+        ▼
+ ┌─ internal/app ───────────────────────────────┐      ┌─ internal/engine ─────────┐
+ │ App: a stack of screens                      │ text │ keeps one Lean server     │
+ │   title › galaxy › system › mission › popup  ├─────►│ alive, for the pack in use│
+ │ each screen: Update(message), Draw(canvas)   │◄─────┤ sends goals, errors and   │
+ └──┬──────────┬──────────┬──────────┬──────────┘ goals│ traces back as messages   │
+    │          │          │          │                 └──┬────────────────────────┘
+    ▼          ▼          ▼          ▼                    ▼
+  tui        editor      game      content             internal/lean
+  canvas,    buffer,     stars,    story, pictures,    server client, checker,
+  colours,   undo, \to,  locks,    cards, error        goal parser, tracer,
+  zones      colouring   save      notes (embedded)    memory guard
+                           ▲
+                           │
+                       curriculum ◄── packs/core, packs/tcs (manifest.json)
+```
+
+- **`cmd/voyage`** starts everything. `cmd/verify` runs the game's checker over the
+  courses, `cmd/contentlint` checks stories and pictures, `cmd/capture` records the
+  goals on the tactic cards, `cmd/gallery` draws the art on one page.
+- **A page** draws to a canvas of cells and registers clickable zones by name. The same
+  names serve the mouse, the key bar and the tests.
+- **Animation** is a function of the time, never of a counter, so tests can freeze it.
+
+## Checking an answer
+
+`internal/lean/check.go` follows the three phases of leanlings' own runner:
+
+```
+ 1  the file alone              errors?  a sorry left?
+ 2  file + hidden checks        are the statements unchanged? do the tests pass?
+                                which axioms does the proof rest on?
+ 3  programs only               run it and compare what it prints
+```
+
+It is stricter than leanlings in one point: a proof may only rest on Lean's three
+standard axioms, or on those the course itself postulates (the Number Game has six). So
+`axiom cheat : False` and `native_decide` do not pass.
+
+## Two versions of Lean
+
+`packs/core` uses Lean 4.30 without Mathlib, `packs/tcs` Lean 4.28 with it. The engine
+runs one server at a time and switches when you change galaxies. Loading Mathlib takes
+seconds, so the server starts when you highlight a mission on the map. Each Lean process
+has a memory limit and a time limit; a server that grows too big is restarted.
+
+## Your files
+
+A mission is copied to `packs/<pack>/workspace/` when it is first opened. `paper.go`
+remembers what was on disk at the last look. If only the disk changed, the game takes
+the new version; if both changed, it asks.
+
+## Tests
+
+```
+go vet ./... && go test -race ./...            about a minute; needs both packs built
+go test ./internal/app -run TestScreens        every page at 80, 120 and 200 columns,
+                                               against internal/app/testdata/screens
+go test ./internal/app -run TestScreens -update        accept the new look, then git diff
+scripts/terminal_test.sh /tmp/some-new-folder  the built game in a real terminal (tmux)
+scripts/shots.sh /tmp/shots                    pictures of every page, to look through
+go run ./cmd/verify [course[/unit]]            every template fails, every solution passes
+go run ./cmd/contentlint -complete             stories, pictures, cards, error notes
+go run ./cmd/capture -check                    cards still show what Lean says
+python3 scripts/tcs_pack.py contracts --check  statements of the Mathlib missions
+```
+
+Tests never touch your save: they play in a temporary copy.

@@ -1,0 +1,36 @@
+ ✦ Home › Star map › The Kernel Spiral › Hello, Lean!                                            Lv 1               ★ 0
+╭─ Lesson ───────────────────────────╮╭─ Editor ─────────────────────────────────────╮╭─ Goal ─────────────────────────╮
+│ Intro 1: Hello, Lean!            ┃ ││ 25 def greeting : String := sorry            ││ ◒ Lean is starting             │
+│ ──────────────────────────────── ┃ ││ 26                                           ││                                │
+│                                  ┃ ││                                              ││                                │
+│ Your first task is to give a     ┃ ││                                              ││                                │
+│ name to a piece of text. Here is ┃ ││                                              ││                                │
+│ a complete example:              ┃ ││                                              ││                                │
+│                                  ┃ ││                                              ││                                │
+│ ▎ def animal : String :=         ┃ ││                                              ││                                │
+│ ▎   "otter"                      ┃ ││                                              ││                                │
+│                 ╭─ The Kernel Spiral ──────────────────────────────────────────────────────────────╮                 │
+│ Read this as: de│                                                                                  │                 │
+│ with type String│        ▀▀          Systems up. I am QED, your co-pilot. I check proofs. I do     │                 │
+│ value "otter". A│   ▄▀▀▀▀▀▀▀▀▀▀▄▄    not get tired, and I do not take your word for it.            │                 │
+│ enclosed in doub│   ▀▀▀▀▀▀▀▀▀▀▀▀▀                                                                  │                 │
+│ colon introduces│   ▀▀▀▀▀▀▀▀▀▀▀▀▀                                                                  │                 │
+│ introduces the v│   ▀▀▀▀▀▀▀▀▀▀▀▀▀                                                                  │                 │
+│                 │   ▄▄▀▀▀▀▀▀▀▀▄▄                                                                   │                 │
+│ The definition b│  ▀ ▀▀▀▀▀▀▀▀▀▀ ▀                                                                  │                 │
+│ same shape, but │    ▀▀▀▀▀▀▀▀▀▀                                                                    │                 │
+│ missing. sorry i│                                                                                  │                 │
+│ placeholder. Lea│                                                                                  │                 │
+│ it, and Leanling│                                                                           1/3  ⏎ │                 │
+│ exercise incompl╰──────────────────────────────────────────────────────────────────────────────────╯                 │
+│ fill it in. That warning is      │ ││                                              ││                                │
+│ expected in an unfinished        │ ││                                              ││                                │
+│ exercise.                        │ ││                                              ││                                │
+│                                  │ ││                                              ││                                │
+│ TODO: Replace only sorry with    │ ││                                              ││                                │
+│ the string "Hello, Lean!". Keep  │ ││                                              ││                                │
+╰────────────────────────────────────╯╰──────────────────────────────────────────────╯╰────────────────────────────────╯
+ ╭──┴──╮
+ │ ◉ ◉ │  One sorry to replace. The goal panel shows what it has to be.
+ ╰┬───┬╯
+  ⏎ Go on   esc Skip

@@ -1,0 +1,24 @@
+ ✦ … › intro and exact › Tactic cards      Lv 10 ██████▋       ★ 189  ▲ 24 days
+╭─ Cards ────────────╮╭─ intro ────────────────────────────────────────────────╮
+│ Goal moves       ┃ ││ Take what stands before the                            │
+│  ○ intro         ┃ ││ arrow and put it in your bag.                          │
+│  ○ exact         ┃ ││                                                        │
+│  ○ apply         ┃ ││ When the goal starts with ∀ or                         │
+│  ○ refine / exis…┃ ││ has the form P → Q. It is the                          │
+│  ○ exfalso       ┃ ││ "let n be given" and "assume P"                        │
+│  ○ show          ┃ ││ of a paper proof.                                      │
+│  ○ symm          ┃ ││                                    ⊢ ∀ n, P n → Q n    │
+│  ○ funext        │ ││ ▲ If nothing stands before the         │ intro n hn    │
+│  ○ by_contra     │ ││   arrow, Lean says there are no        ▼               │
+│  ○ ext           │ ││   additional binders. Count        n : Nat             │
+│ Bag moves        │ ││   your names.                      hn : P n            │
+│  ○ have          │ ││ ▲ ¬P means P → False, so intro     ⊢ Q n               │
+│  ○ assumption    │ ││   h works on it too, and the                           │
+│  ○ contradiction │ ││   goal becomes False.                                  │
+│  ○ specialize    │ ││ ▲ Pick the names yourself. A                           │
+│  ○ set           │ ││   name Lean invents is marked                          │
+│ Cases and splits │ ││   with a dagger, and you cannot                        │
+│  ○ constructor   │ ││   type it.                                             │
+│  ○ left / right  │ ││ See also exact  apply  have                            │
+╰────────────────────╯╰────────────────────────────────────────────────────────╯
+  ↑↓ Choose card   ⏎ Play the example   esc Back   ^P Go to   ? Help

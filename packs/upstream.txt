@@ -1,0 +1,6 @@
+# Where the course material came from: name, commit, repository, paths used.
+# Read by scripts/sync-upstream, which also updates the commit of `leanlings`.
+leanlings 5907eb8e64bedf710df7c38e231a70430763509a https://github.com/SamuelSchlesinger/leanlings .
+berkeley 3162cf0772be4cbfae362e8b2ff9a2190850c693 https://github.com/ucb-lean-course-sp26/ucb-lean-course-sp26.github.io LeanSource psets _lectures
+projects fbb5be4875dd86fd0e180b97e359a6cece930cbd https://github.com/ucb-lean-course-sp26/final-projects .
+symbols ae9dcd79a37a21bcda32ed8994532e06ce1253c9 https://github.com/leanprover/vscode-lean4 lean4-unicode-input/src/abbreviations.json

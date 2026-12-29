@@ -1,0 +1,36 @@
+ ✦ Home › Star map › The Kernel Spiral › intro and exact › Tactic cards            Lv 10 ██████▋       ★ 189  ▲ 24 days
+╭─ Cards ────────────────╮╭─ intro ────────────────────────────────────────────────────────────────────────────────────╮
+│ Goal moves           ┃ ││ Take what stands before the arrow and put it in your bag.           ┃                      │
+│  ○ intro             ┃ ││                                                                     ┃                      │
+│  ○ exact             ┃ ││ When the goal starts with ∀ or has the form P → Q. It is the "let n ┃  ⊢ ∀ n, P n → Q n    │
+│  ○ apply             ┃ ││ be given" and "assume P" of a paper proof.                          ┃      │ intro n hn    │
+│  ○ refine / exists   ┃ ││                                                                     ┃      ▼               │
+│  ○ exfalso           ┃ ││ ▲ If nothing stands before the arrow, Lean says there are no        ┃  n : Nat             │
+│  ○ show              ┃ ││   additional binders. Count your names.                             ┃  hn : P n            │
+│  ○ symm              ┃ ││ ▲ ¬P means P → False, so intro h works on it too, and the goal      ┃  ⊢ Q n               │
+│  ○ funext            ┃ ││   becomes False.                                                    ┃                      │
+│  ○ by_contra         ┃ ││ ▲ Pick the names yourself. A name Lean invents is marked with a     │                      │
+│  ○ ext               ┃ ││ See also exact  apply  have                                                                │
+│ Bag moves            ┃ │╰────────────────────────────────────────────────────────────────────────────────────────────╯
+│  ○ have              ┃ │╭─ Step 1 of 3 ──────────────────────────────────────────────────────────────────────────────╮
+│  ○ assumption        ┃ ││   example (P Q : Nat → Prop) (h : ∀ n, P n → Q n) : ∀ n, P n → Q n := by                   │
+│  ○ contradiction     ┃ ││ ▶   intro n                                                                                │
+│  ○ specialize        ┃ ││     intro hn                                                                               │
+│  ○ set               ┃ ││     exact h n hn                                                                           │
+│ Cases and splits     ┃ ││                                                                                            │
+│  ○ constructor       ┃ │╰────────────────────────────────────────────────────────────────────────────────────────────╯
+│  ○ left / right      ┃ │╭─ Before ──────────────────────────────────╮   ╭─ After ────────────────────────────────────╮
+│  ○ cases             │ ││ P Q : Nat → Prop                          │   │ P Q : Nat → Prop                           │
+│  ○ obtain / rcases   │ ││ h : ∀ (n : Nat), P n → Q n                │   │ h : ∀ (n : Nat), P n → Q n                 │
+│  ○ by_cases          │ ││ ⊢ ∀ (n : Nat), P n → Q n                  │   │ n : Nat                                    │
+│  ○ induction         │ ││                                           │   │ ⊢ P n → Q n                                │
+│  ○ match             │ ││                                           │   │                                            │
+│  ○ <;> / repeat      │ ││                                           │   │                                            │
+│ Rewriting            │ ││                                           │▶▶▶│                                            │
+│  ○ rfl               │ ││                                           │   │                                            │
+│  ○ rw                │ ││                                           │   │                                            │
+│  ○ simp              │ ││                                           │   │                                            │
+│  ○ unfold            │ ││                                           │   │                                            │
+│  ○ congr             │ │╰───────────────────────────────────────────╯   ╰────────────────────────────────────────────╯
+╰────────────────────────╯ ▶ intro n
+  ↑↓ Choose card   ⏎ Play the example   esc Back   ^P Go to   ? Help

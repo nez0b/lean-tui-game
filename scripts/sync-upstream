@@ -1,0 +1,47 @@
+#!/bin/bash
+# See what changed in the projects the course material came from.
+#
+#   scripts/sync-upstream                 show changes since the recorded commits
+#   scripts/sync-upstream --apply         also take over the new leanlings files
+#
+# Only leanlings can be taken over as it is: packs/core is an unchanged copy. The
+# Berkeley missions were cut out of the course files by hand, so for those this
+# lists what to look at. Your answers in packs/*/workspace are never touched, and
+# nothing is committed.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+apply=; [ "${1:-}" = --apply ] && apply=yes
+[ $# -eq 0 ] || [ -n "$apply" ] || { sed -n '2,11p' "$0" | cut -c3-; exit 2; }
+store=$PWD/.tools/upstream
+mkdir -p "$store"
+
+while read -r name commit url paths; do
+  case $name in ''|'#'*) continue ;; esac
+  repo=$store/$name.git
+  if [ -d "$repo" ]; then
+    git -C "$repo" fetch -q --prune origin '+refs/heads/*:refs/heads/*'
+  else
+    git clone -q --bare --filter=blob:none "$url" "$repo"
+  fi
+  new=$(git -C "$repo" rev-parse HEAD)
+  if [ "$new" = "$commit" ] || git -C "$repo" diff --quiet "$commit" "$new" -- $paths; then
+    echo "$name: up to date"
+    continue
+  fi
+  echo "$name: changed since ${commit:0:7} (now ${new:0:7})"
+  git -C "$repo" log --format='  %h %cs %s' "$commit..$new" -- $paths | head -20
+  git -C "$repo" --no-pager diff --stat=100 "$commit" "$new" -- $paths | sed 's/^/  /' | tail -40
+  [ "$name" = leanlings ] && [ -n "$apply" ] || continue
+
+  if [ -n "$(git status --porcelain packs/core)" ]; then
+    echo "packs/core has uncommitted changes; commit or undo them first." >&2
+    exit 1
+  fi
+  git -C "$repo" diff --name-only --no-renames --diff-filter=D "$commit" "$new" | while read -r f; do rm -f "packs/core/$f"; done
+  git -C "$repo" archive "$new" | tar -x -C packs/core
+  (cd packs/core && lake build && lake env lean --run scripts/Export.lean >manifest.json.new && mv manifest.json.new manifest.json)
+  perl -pi -e "s/^leanlings $commit /leanlings $new /" packs/upstream.txt
+  echo
+  echo "packs/core is now at ${new:0:7}. Before committing: git diff, go test ./..., and"
+  echo "go run ./cmd/verify intro (nng, algebra, analysis), go run ./cmd/contentlint -complete."
+done <packs/upstream.txt

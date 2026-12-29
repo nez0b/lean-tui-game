@@ -1,0 +1,24 @@
+ ✦ Home › Logbook                          Lv 10 ██████▋       ★ 189  ▲ 24 days
+╭─ Flight record ──────────────────────╮╭─ Badges 11 of 24 ────────────────────╮
+│ Pathfinder                           ││ ★ Liftoff  14 Mar 2026             ┃ │
+│ Level 10   331 of 600 XP to the next ││   Finish your first mission        ┃ │
+│ ███████████████████▉                 ││ ★ Double Digits  14 Mar 2026       ┃ │
+│                                      ││   Finish 10 missions               ┃ │
+│ Missions solved       69 of 319      ││ ★ Half a Hundred  14 Mar 2026      ┃ │
+│ Solved without help   51             ││   Finish 50 missions               ┃ │
+│ Stars                 189            ││ ☆ Centurion                        ┃ │
+│ Bosses beaten         3 of 30        ││   Finish 100 missions              │ │
+│ Planets charted       26             ││ ★ Clean Hands  14 Mar 2026         │ │
+│ Cards studied         0 of 44        ││   Earn three stars on 25 missions  │ │
+│ Checks run            0              ││ ☆ Constellation                    │ │
+│ Days in a row         24, longest 24 ││   Collect 300 stars                │ │
+│                                      ││ ★ Flawless Landing  14 Mar 2026    │ │
+│ Introduction to Lean 4     ████  98% ││   Three stars on every mission of  │ │
+│ Natural Number Game        ▎      6% ││   a planet                         │ │
+│ Abstract Algebra                  0% ││ ★ Second Wind  14 Mar 2026         │ │
+│ Real Analysis from Scratch        0% ││   Return to a mission and earn     │ │
+│ Berkeley CS 294-268: Lean…        0% ││   three stars                      │ │
+│ Online Learning & Optimiz…        0% ││ ★ Giant Slayer  14 Mar 2026        │ │
+│                                      ││   Beat a boss                      │ │
+╰──────────────────────────────────────╯╰──────────────────────────────────────╯
+  ↑↓ Scroll badges   esc Back   ^P Go to   ? Help

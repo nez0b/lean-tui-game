@@ -1,0 +1,24 @@
+ ✦ … › The Kernel Spiral › intro and exa…  Lv 10 ██████▋       ★ 189  ▲ 24 days
+╭─ Lesson ─────────────────────────────────────────────────── Lesson ─ Goal ───╮
+│ Tactics 1: intro and exact                                                 ┃ │
+│ ────────────────────────────────                                           ┃ │
+│   ╭─ Reference proof ────────────────────────────────────────────────────╮ │ │
+│ In│                                                                      │ │ │
+│ h)│  theorem self_implication (P : Prop) : P → P := by                   │ │ │
+│ yo│    intro h                                                           │ │ │
+│   │    exact h                                                           │ │ │
+╰───│                                                                      │───╯
+╭─ E│  theorem use_second (P Q : Prop) : P → Q → Q := by                   │───╮
+│ 27│    intro _hp                                                         │  ┃│
+│ 28│    intro hq                                                          │  ┃│
+│ 29│    exact hq                                                          │  ┃│
+│ 30│                                                                      │  ┃│
+│ 31│  theorem compose (P Q R : Prop) : (P → Q) → (Q → R) → P → R := by    │  ┃│
+│ 32│    intro hpq hqr hp                                                  │  ┃│
+│ 33│    exact hqr (hpq hp)                                                │  ┃│
+│ 34│                                                                      │  ││
+│ 35╰──────────────────────────────────────────────────────────────────────╯  ││
+│ 36 -- and `hp : P`, what can you feed to `g` to obtain a proof of `R`?      ││
+╰──────────────────────────────────────────────────────────────────────────────╯
+ ◉ ◉  3 sorries to replace. ctrl+n jumps from one to the next.
+  ↑↓ Scroll   F3 Replay it step by step   esc Close

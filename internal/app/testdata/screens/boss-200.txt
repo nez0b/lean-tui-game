@@ -1,0 +1,50 @@
+ ✦ Home › Star map › The Gradient Expanse › Von Neumann's minimax theorem                                                                                          Lv 10 ██████▉       ★ 190  ▲ 24 days
+ ◆ BOSS  ████████████████████████████████████████  2 sorries left
+╭─ Lesson ───────────────────────────────────────────────────╮╭─ Editor ─────────────────────────────────────────────────────────────────────╮╭─ Goal ─────────────────────────────────────────────────╮
+│ Boss: von Neumann's minimax theorem                      ┃ ││ 38 open Filter Topology Matrix                                               ││ ι κ : Type u_1                                         │
+│ ────────────────────────────────                         ┃ ││ 39                                                                           ││ A : Matrix ι κ ℝ                                       │
+│                                                          ┃ ││ 40 theorem von_neumann {ι κ : Type*} [Fintype ι] [Fintype κ] [Nonempty ι]    ││ ⊢ ∃ v, ∃ p ∈ stdSimplex ℝ ι, ∃ q ∈ stdSimplex ℝ κ,     │
+│ Every finite matrix game has a value (1928). There are a ┃ ││        [Nonempty κ]                                                          ││     (∀ q' ∈ stdSimplex ℝ κ, p ⬝ᵥ A *ᵥ q' ≤ v) ∧ ∀ p'   │
+│ number v and mixed strategies p and q such that          ┃ ││ 41     (A : Matrix ι κ ℝ) :                                                  ││     ∈ stdSimplex ℝ ι, v ≤ p' ⬝ᵥ A *ᵥ q                 │
+│                                                          ┃ ││ 42     ∃ v : ℝ, ∃ p ∈ stdSimplex ℝ ι, ∃ q ∈ stdSimplex ℝ κ,                  ││                                                        │
+│ ▎ p  never pays more than v,  whatever column does       ┃ ││ 43       (∀ q' ∈ stdSimplex ℝ κ, p ⬝ᵥ A *ᵥ q' ≤ v) ∧                         ││                                                        │
+│ ▎ q  never earns less than v, whatever row does.         ┃ ││ 44       (∀ p' ∈ stdSimplex ℝ ι, v ≤ p' ⬝ᵥ A *ᵥ q) := by                     ││                                                        │
+│                                                          ┃ ││ 45   have hε : ∀ n : ℕ, (0 : ℝ) < 1 / (n + 1) := fun n => by positivity      ││                                                        │
+│ You can already get within ε of this, for every ε > 0.   ┃ ││ 46   choose p hp q hq h using fun n : ℕ => eps_saddle A (hε n)               ││                                                        │
+│ Now let ε go to zero.                                    ┃ ││ 47   obtain ⟨z, hz, φ, hφ, hlim⟩ :=                                          ││                                                        │
+│                                                          ┃ ││ 48     ((isCompact_stdSimplex ι).prod (isCompact_stdSimplex                  ││                                                        │
+│ ▎ ε = 1, 1/2, 1/3, ...    gives pairs  (p 0, q 0), (p    ┃ ││            κ)).tendsto_subseq                                                ││                                                        │
+│ ▎   1, q 1), (p 2, q 2), ...                             ┃ ││ 49       (x := fun n => (p n, q n)) (fun n => ⟨hp n, hq n⟩)                  ││                                                        │
+│                                                          ┃ ││ 50   have hleft : ∀ q', Tendsto (fun n => p (φ n) ⬝ᵥ A *ᵥ q') atTop (𝓝       ││                                                        │
+│ The pairs live in a compact set, so a subsequence φ      ┃ ││          (z.1 ⬝ᵥ A *ᵥ q')) := by                                             ││                                                        │
+│ converges to a pair z that still consists of mixed       ┃ ││ 51     intro q'                                                              ││                                                        │
+│ strategies. Payoffs are continuous, so in                ┃ ││ 52     have hc : Continuous fun w : (ι → ℝ) × (κ → ℝ) => w.1 ⬝ᵥ A *ᵥ q' :=   ││                                                        │
+│                                                          ┃ ││            by fun_prop                                                       ││                                                        │
+│ ▎ (p (φ n))ᵀ A q'  ≤  p'ᵀ A (q (φ n))  +  1/(φ n + 1)    ┃ ││ 53     exact (hc.tendsto z).comp hlim                                        ││                                                        │
+│                                                          ┃ ││ 54   have hright : ∀ p', Tendsto (fun n => p' ⬝ᵥ A *ᵥ q (φ n) + 1 / ((φ n    ││                                                        │
+│ both sides converge, the error disappears, and the       ┃ ││          : ℝ) + 1)) atTop                                                    ││                                                        │
+│ inequality survives:                                     ┃ ││ 55       (𝓝 (p' ⬝ᵥ A *ᵥ z.2)) := by                                          ││                                                        │
+│                                                          ┃ ││ 56     intro p'                                                              ││                                                        │
+│ ▎ z.1ᵀ A q'  ≤  p'ᵀ A z.2        for all p' and q'.      ┃ ││ 57     have hc : Continuous fun w : (ι → ℝ) × (κ → ℝ) => p' ⬝ᵥ A *ᵥ w.2 :=   ││                                                        │
+│                                                          ┃ ││            by fun_prop                                                       ││                                                        │
+│ That is an exact saddle point, and its payoff is the     ┃ ││ 58     simpa using ((hc.tendsto z).comp hlim).add                            ││                                                        │
+│ value v.                                                 ┃ ││ 59       (tendsto_one_div_add_atTop_nhds_zero_nat.comp hφ.tendsto_atTop)     ││                                                        │
+│                                                          ┃ ││ 60   have hsaddle : ∀ p' ∈ stdSimplex ℝ ι, ∀ q' ∈ stdSimplex ℝ κ,            ││                                                        │
+│ Useful facts:                                            ┃ ││ 61       z.1 ⬝ᵥ A *ᵥ q' ≤ p' ⬝ᵥ A *ᵥ z.2 := by                               ││                                                        │
+│ • h n p' hp' q' hq', the ε-saddle inequality for ε = 1 / ┃ ││ 62     intro p' hp' q' hq'                                                   ││                                                        │
+│   (n + 1)                                                ┃ ││ 63     sorry                                                                 ││                                                        │
+│ • hleft q' and hright p', the limits of the two sides    ┃ ││ 64   sorry                                                                   ││                                                        │
+│   (prepared for you)                                     ┃ ││ 65                                                                           ││                                                        │
+│ • `le_of_tendsto_of_tendsto' : Tendsto a l (𝓝 x) →       ┃ ││                                                                              ││                                                        │
+│   Tendsto b l (𝓝 y) →                                    ┃ ││                                                                              ││                                                        │
+│                                                          ┃ ││                                                                              ││                                                        │
+│ ▎ (∀ n, a n ≤ b n) → x ≤ y`                              │ ││                                                                              ││                                                        │
+│                                                          │ ││                                                                              ││                                                        │
+│ • hz.1 : z.1 ∈ stdSimplex ℝ ι and hz.2 : z.2 ∈           │ ││                                                                              ││                                                        │
+│   stdSimplex ℝ κ                                         │ ││                                                                              ││                                                        │
+│                                                          │ ││                                                                              ││                                                        │
+╰────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────╯
+ ╭──┴──╮
+ │ ◉ ◉ │  This one ties the whole planet together. Each sorry you close takes a piece off it.
+ ╰┬───┬╯
+  ^S Check   F1 Hint   F2 Cards   F3 Replay   F4 Solution   F5 Switch pane   F6 Guide   F7 Picture   ^N Next sorry   ^E Editor   ^R Start over   esc Map   ^P All commands

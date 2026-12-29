@@ -1,0 +1,24 @@
+ ✦ Home › Settings                         Lv 10 ██████▋       ★ 189  ▲ 24 days
+  ╭─ Settings ───────────────────────────────────────────────────────────────╮
+ ╭─ Help ─────────────────────────────────────────────────────────────────────╮
+ │ Everywhere                                                               ┃ │
+ │                                                                          ┃ │·
+ │ Key               │ What it does                                         ┃ │
+ │ ──────────────────┼───────────────────────────────────────────────────── ┃ │
+ │ ctrl+p            │ Go to any page, mission, guide or card by typing     ┃ │
+ │                   │ part of its name                                     │ │
+ │ arrows or h j k l │ Move. The mouse works on everything too              │ │
+ │ enter, esc        │ Open, go back                                        │ │
+ │ ctrl+q            │ Quit. Everything is saved                            │ │
+ │                                                                          │ │
+ │ On a mission                                                             │ │
+ │                                                                          │ │
+ │ Key        │ What it does                                                │ │
+ │ ───────────┼──────────────────────────────────────────────────────────── │ │
+ │ ctrl+s     │ Check your proof                                            │ │
+ │ ctrl+n     │ Jump to the next sorry                                      │ │
+ │ F1, F4     │ Hint, solution. They cost stars; starting over wins them    │ │
+ │            │ back                                                        │ │
+ ╰────────────────────────────────────────────────────────────────────────────╯
+
+  ↑↓ Scroll   esc Close

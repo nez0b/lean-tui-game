@@ -1,0 +1,24 @@
+ ✦ Home › Star map › The Kernel Spiral     Lv 10 ███████▌      ★ 192  ▲ 24 days
+  ┏     ✦▄▄▄▄     ┓         ▄▄▄▄       ┃╭─ Planet Sorry ───────────────────────╮
+      ✦▄▀▀▀▀▀▀▄           ▄▀▀▀▀▀▀▄     ┃│ First Contact                        │
+       ▀▀▀▀▀▀▀▀·•········ ▀▀▀▀▀▀▀▀     ┃│ ████████ 3/3  ★ 8/9                  │
+       ▀▀▀▀▀▀▀▀           ▀▀▀▀▀▀▀▀     ┃│                                      │
+  ┗      ▀▀▀▀     ┛         ▀▀▀▀   ·   ││  ● Hello, Lean!                ★★★   │
+    First Contact      Basic Values    ││  ● Type Errors                 ★★☆   │
+       ✓ clear ·          ✓ clear ∙·   ││  ● Reading Error Messages      ★★★   │
+         ▄▄▄▄               ▄▄▄▄   ·   ││                                      │
+       ▄▀▀▀▀▀▀▄           ▄▀▀▀▀▀▀▄∙    ││                                      │
+       ▀▀▀▀▀▀▀▀········•· ▀▀▀▀▀▀▀▀     ││                                      │
+       ▀▀▀▀▀▀▀▀    ✦      ▀▀▀▀▀▀▀▀     ││                                      │
+         ▀▀▀▀   ·           ▀▀▀▀       ││                                      │
+      Functions ·    ∙  Definitions    ││                                      │
+       ✓ clear  ·        ★ perfect     ││                                      │
+         ▄▄▄▄   ·           ▄▄▄▄       ││                                      │
+       ▄▀▀▀▀▀▀▄           ▄▀▀▀▀▀▀▄     ││                                      │
+       ▀▀▀▀▀▀▀▀·•········ ▀▀▀▀▀▀▀▀     ││                                      │
+ ✦     ▀▀▀▀▀▀▀▀           ▀▀▀▀▀▀▀▀     ││                                      │
+         ▀▀▀▀               ▀▀▀▀   ·   ││                                      │
+    Control Flow        Structures ·   ││                                      │
+ ·     ✓ clear           ★ perfect ·   ││                                      │
+                                   · ✦ │╰──────────────────────────────────────╯
+  ↑↓←→ Choose planet   ⏎ Land   F6 Guide   esc Star map   ^P Go to   ? Help

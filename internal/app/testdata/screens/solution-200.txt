@@ -1,0 +1,50 @@
+ ✦ Home › Star map › The Kernel Spiral › intro and exact                                                                                                           Lv 10 ██████▋       ★ 189  ▲ 24 days
+╭─ Lesson ───────────────────────────────────────────────────╮╭─ Editor ─────────────────────────────────────────────────────────────────────╮╭─ Goal ─────────────────────────────────────────────────╮
+│ Tactics 1: intro and exact                                 ││ 27 -- Introduce the hypothesis, then provide it as the proof                 ││ P : Prop                                               │
+│ ────────────────────────────────                           ││ 28 theorem self_implication (P : Prop) : P → P := by                         ││ ⊢ P → P                                                │
+│                                                            ││ 29   sorry                                                                   ││                                                        │
+│ In the previous module, you wrote proofs as expressions    ││ 30                                                                           ││                                                        │
+│ (e.g., fun h => h). Tactic mode is an alternative:         ││ 31 -- Introduce both hypotheses, then use the right one                      ││                                                        │
+│ instead of building the proof term yourself, you give      ││ 32 theorem use_second (P Q : Prop) : P → Q → Q := by                         ││                                                        │
+│ step-by-step instructions and Lean builds it for you.      ││ 33   sorry                                                                   ││                                                        │
+│                                                            ││ 34                                                                           ││                                                        │
+│ Enter tactic mode with by:                                 ││ 35 -- Name the three assumptions in order. If `f : P → Q`, `g : Q → R`,      ││                                                        │
+│                                                            ││ 36 -- and `hp : P`, what can you feed to `g` to obtain a proof of `R`?       ││                                                        │
+│ ▎ theorem repeat_assumption (P : Prop) : P → P := by       ││ 37 theorem compose (P Q R : Prop) : (P → Q) → (Q → R) → P → R := by          ││                                                        │
+│ ▎   intro h    -- introduces hypothesis `h : P`            ││ 38   sorry                                                                   ││                                                        │
+│ ▎   exact h    -- closes the goal with `h`                 ││ 39                                                                           ││                                                        │
+│                                                            ││                                                                              ││                                                        │
+│ Follow the proof state in this example:                    ││                                                                              ││                                                        │
+│ • Before intro h, the goal is P → P.                       ││ ╭─ Reference proof ────────────────────────────────────────────────────╮     ││                                                        │
+│ • After intro h, you have an assumption h : P, and the     ││ │                                                                      │     ││                                                        │
+│   goal is P.                                               ││ │  theorem self_implication (P : Prop) : P → P := by                   │     ││                                                        │
+│ • After exact h, no goals remain: h proves exactly what    ││ │    intro h                                                           │     ││                                                        │
+│   was needed.                                              ││ │    exact h                                                           │     ││                                                        │
+│                                                            ││ │                                                                      │     ││                                                        │
+│ The context lists what you may use; the goal is what       ││ │  theorem use_second (P Q : Prop) : P → Q → Q := by                   │     ││                                                        │
+│ remains to prove. intro gives a name to an input of an     ││ │    intro _hp                                                         │     ││                                                        │
+│ implication (you can introduce several at once, e.g.       ││ │    intro hq                                                          │     ││                                                        │
+│ intro a b c, and prefix unused names with _). exact term   ││ │    exact hq                                                          │     ││                                                        │
+│ finishes a goal when the term has the required type.       ││ │                                                                      │     ││                                                        │
+│                                                            ││ │  theorem compose (P Q R : Prop) : (P → Q) → (Q → R) → P → R := by    │     ││                                                        │
+│ TODO: Complete the proofs using intro and exact.           ││ │    intro hpq hqr hp                                                  │     ││                                                        │
+│                                                            ││ │    exact hqr (hpq hp)                                                │     ││                                                        │
+│                                                            ││ │                                                                      │     ││                                                        │
+│                                                            ││ ╰──────────────────────────────────────────────────────────────────────╯     ││                                                        │
+│                                                            ││                                                                              ││                                                        │
+│                                                            ││                                                                              ││                                                        │
+│                                                            ││                                                                              ││                                                        │
+│                                                            ││                                                                              ││                                                        │
+│                                                            ││                                                                              ││                                                        │
+│                                                            ││                                                                              ││                                                        │
+│                                                            ││                                                                              ││                                                        │
+│                                                            ││                                                                              ││                                                        │
+│                                                            ││                                                                              ││                                                        │
+│                                                            ││                                                                              ││                                                        │
+│                                                            ││                                                                              ││                                                        │
+│                                                            ││                                                                              ││                                                        │
+╰────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────╯
+ ╭──┴──╮
+ │ ◉ ◉ │  3 sorries to replace. ctrl+n jumps from one to the next.
+ ╰┬───┬╯
+  ↑↓ Scroll   F3 Replay it step by step   esc Close
