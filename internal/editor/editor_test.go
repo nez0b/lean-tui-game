@@ -224,7 +224,7 @@ func TestRandomEditingKeepsItsPromises(t *testing.T) {
 			t.Fatalf("seed %d: rows lost text", seed)
 		}
 		press(e, "x") // so that nothing is left to redo
-		e.finish()
+		e.Finish()
 		end := e.Text()
 		n := 0
 		for e.Undo() {

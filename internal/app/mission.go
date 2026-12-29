@@ -2,10 +2,10 @@ package app
 
 import (
 	"context"
-
 	"fmt"
 	"os"
 	"os/exec"
+	"slices"
 	"strings"
 
 	tea "charm.land/bubbletea/v2"
@@ -41,14 +41,9 @@ type mission struct {
 	mood     art.Mood
 	quip     string
 
-	disk     string // the file as we last read or wrote it
-	written  int    // editor version saved last
-	touched  float64
-	looked   float64
-	holes    int
-	health   float64 // of a boss, as drawn; follows the holes slowly
-	hits     float64 // when a hole was closed last
-	conflict bool
+	holes  int
+	health float64 // of a boss, as drawn; follows the holes slowly
+	hits   float64 // when a hole was closed last
 }
 
 type checked struct {
@@ -64,7 +59,7 @@ type edited struct {
 
 func newMission(a *App, m *curriculum.Mission) *mission {
 	text, err := m.Read()
-	s := &mission{m: m, tab: onLesson, disk: text}
+	s := &mission{m: m, tab: onLesson}
 	s.load(text)
 	s.holes = len(curriculum.Holes(s.ed.Text()))
 	s.health = float64(s.holes)
@@ -86,8 +81,7 @@ func (s *mission) load(text string) {
 		own := curriculum.Split(text)
 		prefix, body = own.Prefix, own.Body
 	}
-	s.bench = newBench(s.m.Unit.Course.Pack, s.m.Key(), prefix, body)
-	s.written = s.ed.Version()
+	s.bench = newBench(s.m.Unit.Course.Pack, s.m.Key(), s.m.Path(), prefix, body)
 }
 
 func (s *mission) Name(*App) string { return s.m.Title }
@@ -108,63 +102,28 @@ func (s *mission) Enter(a *App) tea.Cmd {
 	s.sent = false
 	s.sync(a)
 	u := s.m.Unit
+	c := u.Course
+	if cmd := a.tellOnce("open:"+c.ID, a.galaxy(c).Name, a.Lib.Stories[c.ID].Opening); a.top() != Screen(s) {
+		return cmd // the planet follows when this scene is over
+	}
 	return a.tellOnce("arrive:"+u.Key(), "Planet "+a.unitStory(u).Planet, a.unitStory(u).Arrive)
 }
 
 func (s *mission) Leave(a *App) {
-	if s.cancel != nil {
-		s.cancel()
-	}
-	s.save(a)
+	s.stop()
+	s.close(a)
 	a.keep()
 }
 
-// save writes the player's file if it changed.
-func (s *mission) save(a *App) bool {
-	if s.conflict {
-		return false
-	}
-	text := s.text()
-	if text == s.disk {
-		s.written = s.ed.Version()
-		return true
-	}
-	if err := s.m.Write(text); err != nil {
-		a.say("Could not write your file: "+err.Error(), art.Worried)
-		return false
-	}
-	s.disk, s.written = text, s.ed.Version()
-	return true
-}
-
-// look notices changes made by another program.
-func (s *mission) look(a *App) tea.Cmd {
-	s.looked = a.t
-	raw, err := os.ReadFile(s.m.Path())
-	if err != nil || string(raw) == s.disk || s.conflict {
-		return nil
-	}
-	theirs := string(raw)
-	if s.text() == s.disk || s.text() == theirs {
-		s.take(a, theirs)
-		a.say("Loaded the changes made outside the game.", art.Calm)
-		return nil
-	}
-	s.conflict = true
-	return a.push(&confirm{
-		heading: "Two versions", text: "This file was changed by another program while you were editing it here. Which one do you want to keep?",
-		yes: "Mine", no: "The other one",
-		act:  func(a *App) tea.Cmd { s.conflict, s.disk = false, theirs; s.save(a); return nil },
-		back: func(a *App) tea.Cmd { s.conflict = false; s.take(a, theirs); return nil },
+// reread takes over what another program wrote.
+func (s *mission) reread(a *App) tea.Cmd {
+	return s.look(a, func(text string) {
+		cur := s.ed.Cursor()
+		s.load(text)
+		s.ed.SetCursor(cur)
+		s.touch(a)
+		s.sync(a)
 	})
-}
-
-func (s *mission) take(a *App, text string) {
-	cur := s.ed.Cursor()
-	s.load(text)
-	s.ed.SetCursor(cur)
-	s.disk = text
-	s.sync(a)
 }
 
 func (s *mission) Update(a *App, msg any) tea.Cmd {
@@ -177,11 +136,9 @@ func (s *mission) Update(a *App, msg any) tea.Cmd {
 		if a.top() != Screen(s) {
 			return nil
 		}
-		if s.ed.Version() != s.written && a.t-s.touched > 1.2 {
-			s.save(a)
-		}
+		s.autosave(a)
 		if a.t-s.looked > 1 {
-			return s.look(a)
+			return s.reread(a)
 		}
 	case checked:
 		if msg.key == s.m.Key() {
@@ -192,7 +149,7 @@ func (s *mission) Update(a *App, msg any) tea.Cmd {
 			if msg.err != nil {
 				a.say("The editor did not run: "+msg.err.Error(), art.Worried)
 			}
-			return s.look(a)
+			return s.reread(a)
 		}
 	case Key:
 		return s.key(a, msg)
@@ -289,7 +246,7 @@ func (s *mission) key(a *App, k Key) tea.Cmd {
 		if typed, _ := s.ed.Abbreviation(1); typed != "" {
 			break // it only closes the symbol list
 		}
-		if _, _, marked := s.ed.Selection(); marked {
+		if sel := s.ed.Selected(); sel != "" && sel != "sorry" {
 			s.ed.SetCursor(s.ed.Cursor())
 			s.sync(a)
 			return nil
@@ -336,7 +293,7 @@ func (s *mission) tacticHere() string {
 // outside opens the file in the player's own editor.
 func (s *mission) outside(a *App) tea.Cmd {
 	if !s.save(a) {
-		return nil
+		return s.reread(a)
 	}
 	if _, err := os.Stat(s.m.Path()); err != nil { // nothing was edited yet
 		if err := s.m.Write(s.text()); err != nil {
@@ -382,13 +339,13 @@ func outsideEditor(path string, line int) *exec.Cmd {
 }
 
 func (s *mission) restart(a *App) tea.Cmd {
+	s.stop() // a check of the old text must not count for the new attempt
 	if err := s.m.Reset(a.Now()); err != nil {
 		a.say("Could not reset: "+err.Error(), art.Worried)
 		return nil
 	}
 	a.St.Restart(s.m.Key())
 	a.keep()
-	s.disk = s.m.Template
 	s.load(s.m.Template)
 	s.verdict = nil
 	s.holes = len(curriculum.Holes(s.ed.Text()))
@@ -403,10 +360,10 @@ func (s *mission) check(a *App) tea.Cmd {
 	if s.checking {
 		return nil
 	}
-	s.ed.SetCursor(s.ed.Cursor()) // finishes a half-typed symbol
+	s.ed.Finish()
 	s.sync(a)
 	if !s.save(a) {
-		return nil
+		return s.reread(a)
 	}
 	a.St.Last = s.m.Key()
 	a.St.Record(s.m.Key()).Checks++
@@ -424,13 +381,20 @@ func (s *mission) check(a *App) tea.Cmd {
 	}
 }
 
-// judge reacts to the verdict.
-func (s *mission) judge(a *App, c checked) tea.Cmd {
+func (s *mission) stop() {
 	s.checking = false
 	if s.cancel != nil {
 		s.cancel()
 		s.cancel = nil
 	}
+}
+
+// judge reacts to the verdict.
+func (s *mission) judge(a *App, c checked) tea.Cmd {
+	if !s.checking {
+		return nil // stopped in the meantime
+	}
+	s.stop()
 	th := a.th
 	if c.err != nil {
 		s.mood, s.quip = art.Worried, "I cannot check yet: "+c.err.Error()
@@ -462,7 +426,9 @@ func (s *mission) judge(a *App, c checked) tea.Cmd {
 		default:
 			s.quip = fmt.Sprintf("Everything so far compiles. %d sorries left.", n)
 		}
-		s.nextHole()
+		if !s.onHole() {
+			s.nextHole()
+		}
 		s.sync(a)
 	case lean.Broken:
 		s.quip = "Lean stops at the marked line. The goal panel explains why."
@@ -474,11 +440,16 @@ func (s *mission) judge(a *App, c checked) tea.Cmd {
 		}
 		if c.text == s.text() {
 			s.mark()
+			line := s.ed.Cursor().Line
+			var bad []editor.Mark
 			for _, m := range s.ed.Marks {
 				if m.Severity == editor.Bad {
-					s.ed.SetCursor(m.Start)
-					break
+					bad = append(bad, m)
 				}
+			}
+			here := func(m editor.Mark) bool { return m.Start.Line <= line && line <= m.End.Line }
+			if len(bad) > 0 && !slices.ContainsFunc(bad, here) { // stay if this line is wrong
+				s.ed.SetCursor(bad[0].Start)
 			}
 			s.tab = onGoal
 			s.sync(a)
@@ -596,7 +567,7 @@ func (s *mission) Draw(a *App, c *tui.Canvas) {
 	if s.whole {
 		name = "Editor: whole file"
 	}
-	if s.ed.Version() != s.written {
+	if s.unsaved() {
 		name += " •"
 	}
 	if area.W() >= 116 {

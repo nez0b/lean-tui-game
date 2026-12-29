@@ -174,7 +174,7 @@ func (e *Editor) Scroll(by int) {
 // Click puts the cursor at a place in the window. extend grows the selection,
 // for dragging.
 func (e *Editor) Click(x, y int, extend bool) {
-	e.finish()
+	e.Finish()
 	e.move(e.posAt(e.layout(), e.top+y, x-e.gutter()), extend)
 }
 

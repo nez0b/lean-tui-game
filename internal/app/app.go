@@ -196,6 +196,8 @@ func (a *App) home(pages ...Screen) tea.Cmd {
 
 // say shows a short message in the corner.
 func (a *App) say(text string, mood art.Mood) {
+	// A new warning replaces the last one, so they do not pile up.
+	a.toasts = slices.DeleteFunc(a.toasts, func(t toast) bool { return t.text == text || t.style == art.Worried && mood == art.Worried })
 	a.toasts = append(a.toasts, toast{text, mood, a.t + 3.5 + float64(len(text))/30})
 	if len(a.toasts) > 3 {
 		a.toasts = a.toasts[1:]

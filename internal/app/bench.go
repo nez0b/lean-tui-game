@@ -2,6 +2,7 @@ package app
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 
 	tea "charm.land/bubbletea/v2"
@@ -16,6 +17,7 @@ import (
 // bench is an editor wired to Lean: what you type, what is left to prove, and
 // what Lean says about it. Missions and the lab share it.
 type bench struct {
+	paper
 	pack   *curriculum.Pack
 	doc    string
 	ed     *editor.Editor
@@ -39,8 +41,9 @@ type bench struct {
 	hidden   bool // the suggestion box was closed
 }
 
-func newBench(p *curriculum.Pack, doc, prefix, body string) bench {
-	b := bench{pack: p, doc: doc, prefix: prefix, ed: editor.New(body)}
+func newBench(p *curriculum.Pack, doc, path, prefix, body string) bench {
+	b := bench{paper: paper{path: path, disk: prefix + body}, pack: p, doc: doc, prefix: prefix, ed: editor.New(body)}
+	b.written = b.ed.Version()
 	b.ed.LineBase = 1 + strings.Count(prefix, "\n")
 	return b
 }
@@ -80,6 +83,7 @@ func (b *bench) toggleWhole() {
 	}
 	b.ed.SetCursor(cur)
 	b.sent = false
+	b.written = -1 // a new editor counts its versions from the start
 	b.mark()
 }
 
@@ -183,6 +187,14 @@ func (b *bench) mark() {
 		sev := editor.Severity(d.Severity - lean.Error)
 		b.ed.Marks = append(b.ed.Marks, editor.Mark{Start: at(d.Start), End: at(d.End), Severity: sev, Message: d.Message})
 	}
+}
+
+// onHole reports whether the cursor is on a sorry.
+func (b *bench) onHole() bool {
+	p := b.ed.Cursor()
+	return slices.ContainsFunc(curriculum.Holes(b.ed.Text()), func(h curriculum.Hole) bool {
+		return h.Line == p.Line && p.Col >= h.Col && p.Col <= h.Col+len("sorry")
+	})
 }
 
 // nextHole selects the next sorry after the cursor, so that typing replaces it.
@@ -301,6 +313,9 @@ func (a *App) goalLines(g lean.Goals, w int, glow func(fact string) tui.Color) [
 			continue
 		}
 		for _, h := range goal.Hyps {
+			if strings.HasPrefix(h.Names, "inst✝") {
+				continue // instances without a name only take up room
+			}
 			value := h.Type
 			if h.Value != "" {
 				value += " := " + h.Value

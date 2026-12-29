@@ -259,11 +259,8 @@ func (s *ask) Draw(a *App, c *tui.Canvas) {
 // labPage is one of the player's own files with live goals.
 type labPage struct {
 	bench
-	file    labFile
-	disk    string
-	written int
-	touched float64
-	onGoal  bool
+	file   labFile
+	onGoal bool
 }
 
 func newLabPage(a *App, f labFile) *labPage {
@@ -271,8 +268,7 @@ func newLabPage(a *App, f labFile) *labPage {
 	if err != nil {
 		a.say("Could not read the page: "+err.Error(), art.Worried)
 	}
-	s := &labPage{file: f, disk: string(raw), bench: newBench(f.pack, "lab:"+f.path, "", string(raw))}
-	s.written = s.ed.Version()
+	s := &labPage{file: f, bench: newBench(f.pack, "lab:"+f.path, f.path, "", string(raw))}
 	s.nextHole()
 	return s
 }
@@ -285,32 +281,16 @@ func (s *labPage) Hints(*App) []Hint {
 }
 
 func (s *labPage) Enter(a *App) tea.Cmd { s.sent = false; s.sync(a); return nil }
-func (s *labPage) Leave(a *App)         { s.save(a) }
+func (s *labPage) Leave(a *App)         { s.close(a) }
 
-func (s *labPage) save(a *App) bool {
-	text := s.text()
-	if text != s.disk {
-		if err := curriculum.WriteFile(s.file.path, []byte(text)); err != nil {
-			a.say("Could not save the page: "+err.Error(), art.Worried)
-			return false
-		}
-		s.disk = text
-	}
-	s.written = s.ed.Version()
-	return true
-}
-
-func (s *labPage) reload(a *App) {
-	raw, err := os.ReadFile(s.file.path)
-	if err != nil || string(raw) == s.disk {
-		return
-	}
-	cur := s.ed.Cursor()
-	s.disk = string(raw)
-	s.bench = newBench(s.file.pack, s.doc, "", s.disk)
-	s.written = s.ed.Version()
-	s.ed.SetCursor(cur)
-	s.sync(a)
+// reread takes over what another program wrote.
+func (s *labPage) reread(a *App) tea.Cmd {
+	return s.look(a, func(text string) {
+		cur := s.ed.Cursor()
+		s.bench = newBench(s.file.pack, s.doc, s.path, "", text)
+		s.ed.SetCursor(cur)
+		s.sync(a)
+	})
 }
 
 func (s *labPage) Update(a *App, msg any) tea.Cmd {
@@ -319,23 +299,29 @@ func (s *labPage) Update(a *App, msg any) tea.Cmd {
 	}
 	switch msg := msg.(type) {
 	case Tick:
-		if s.ed.Version() != s.written && a.t-s.touched > 1.2 {
-			s.save(a)
-		} else if s.ed.Version() == s.written && a.top() == Screen(s) {
-			s.reload(a)
+		if a.top() != Screen(s) {
+			return nil
+		}
+		s.autosave(a)
+		if a.t-s.looked > 1 {
+			return s.reread(a)
 		}
 		return nil
 	case edited:
 		if msg.key == s.doc {
-			s.reload(a)
+			if msg.err != nil {
+				a.say("The editor did not run: "+msg.err.Error(), art.Worried)
+			}
+			return s.reread(a)
 		}
 		return nil
 	case Key:
 		switch msg.Name {
 		case "ctrl+s":
-			if s.save(a) {
-				a.say("Saved.", art.Happy)
+			if !s.save(a) {
+				return s.reread(a)
 			}
+			a.say("Saved.", art.Happy)
 			return nil
 		case "f2":
 			return a.push(newCards(a, ""))
@@ -352,7 +338,7 @@ func (s *labPage) Update(a *App, msg any) tea.Cmd {
 			return nil
 		case "ctrl+e":
 			if !s.save(a) {
-				return nil
+				return s.reread(a)
 			}
 			cmd := outsideEditor(s.file.path, s.ed.Cursor().Line+1)
 			if cmd == nil {
@@ -392,7 +378,7 @@ func (s *labPage) Update(a *App, msg any) tea.Cmd {
 
 func (s *labPage) Draw(a *App, c *tui.Canvas) {
 	name := s.file.name()
-	if s.ed.Version() != s.written {
+	if s.unsaved() {
 		name += " •"
 	}
 	foot := s.symbolHint()

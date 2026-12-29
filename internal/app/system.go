@@ -128,10 +128,20 @@ func (s *system) choose(a *App, i int) {
 	}
 }
 
+// first names what has to be explored before a locked planet opens: the galaxy
+// before, or the planet before.
+func (a *App) first(u *curriculum.Unit) (string, game.Progress) {
+	if open, prev := a.St.CourseOpen(a.Cat, u.Course); !open {
+		return a.galaxy(prev).Name, a.St.CourseProgress(prev)
+	}
+	prev := u.Course.Units[u.Index-1]
+	return a.unitTitle(prev), a.St.UnitProgress(prev)
+}
+
 func (s *system) land(a *App) tea.Cmd {
 	if !a.St.UnitOpen(a.Cat, s.unit()) {
-		p := a.St.UnitProgress(s.course.Units[s.at-1])
-		a.say(fmt.Sprintf("%s is still out of range. Finish more of %s first (%d of %d done).", a.unitTitle(s.unit()), a.unitTitle(s.course.Units[s.at-1]), p.Done, p.Total), art.Worried)
+		name, p := a.first(s.unit())
+		a.say(fmt.Sprintf("%s is still out of range. Finish more of %s first (%d of %d done).", a.unitTitle(s.unit()), name, p.Done, p.Total), art.Worried)
 		return nil
 	}
 	s.inside = true
@@ -388,9 +398,8 @@ func (s *system) drawUnit(a *App, c *tui.Canvas, t float64) {
 	a.progress(box, 0, y+1, p.Done, p.Total, p.Stars, len(u.Missions))
 	y += 3
 	if !open {
-		prev := s.course.Units[s.at-1]
-		q := a.St.UnitProgress(prev)
-		for i, l := range tui.WrapText(fmt.Sprintf("Locked. Most of %s comes first: %d of %d missions done.", a.unitTitle(prev), q.Done, q.Total), box.W()) {
+		name, q := a.first(u)
+		for i, l := range tui.WrapText(fmt.Sprintf("Locked. Most of %s comes first: %d of %d missions done.", name, q.Done, q.Total), box.W()) {
 			box.Draw(0, y+i, l, tui.FG(th.Warn))
 		}
 		y += 3

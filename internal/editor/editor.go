@@ -98,7 +98,7 @@ func (e *Editor) clamp(p Pos) Pos {
 }
 
 // SetCursor moves the cursor and drops the selection.
-func (e *Editor) SetCursor(p Pos) { e.finish(); e.move(p, false) }
+func (e *Editor) SetCursor(p Pos) { e.Finish(); e.move(p, false) }
 
 func (e *Editor) move(p Pos, extend bool) {
 	if extend && e.anchor == nil {
@@ -218,7 +218,7 @@ func (e *Editor) change(from, to Pos, text string) {
 
 // Insert types a text over the selection, as one undo step.
 func (e *Editor) Insert(text string) {
-	e.finish()
+	e.Finish()
 	from, to, _ := e.Selection()
 	e.remember(false)
 	e.change(from, to, strings.ReplaceAll(text, "\t", "  "))
@@ -238,7 +238,7 @@ func (e *Editor) typeRune(r rune) {
 			e.abbreviation = nil
 			return
 		case len(t.with(so+string(r))) == 0:
-			e.finish()
+			e.Finish()
 			from, to = e.cur, e.cur
 		}
 	}
@@ -251,14 +251,14 @@ func (e *Editor) typeRune(r rune) {
 	if e.abbreviation != nil {
 		so := string(e.lines[e.cur.Line][e.abbreviation.Col+1 : e.cur.Col])
 		if k := t.with(so); so != "" && len(k) == 1 && k[0] == so {
-			e.finish() // nothing longer is possible
+			e.Finish() // nothing longer is possible
 			e.replaced = true
 		}
 	}
 }
 
-// finish turns an unfinished abbreviation into its symbol.
-func (e *Editor) finish() {
+// Finish turns an unfinished abbreviation into its symbol.
+func (e *Editor) Finish() {
 	if e.abbreviation == nil {
 		return
 	}
@@ -472,7 +472,7 @@ func (e *Editor) Key(name, text string) bool {
 	if e.abbreviation != nil {
 		switch name {
 		case "tab", "enter":
-			e.finish()
+			e.Finish()
 			return true
 		case "esc":
 			e.abbreviation = nil
@@ -482,7 +482,7 @@ func (e *Editor) Key(name, text string) bool {
 				e.abbreviation = nil
 			}
 		default:
-			e.finish()
+			e.Finish()
 		}
 	}
 	base, extend := strings.CutPrefix(name, "shift+")
@@ -644,7 +644,7 @@ func (e *Editor) Key(name, text string) bool {
 
 // SelectAll marks everything.
 func (e *Editor) SelectAll() {
-	e.finish()
+	e.Finish()
 	e.anchor = &Pos{}
 	e.cur = Pos{len(e.lines) - 1, len(e.lines[len(e.lines)-1])}
 }
