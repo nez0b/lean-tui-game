@@ -1,0 +1,45 @@
+title: Cancel by peeling both sides at once
+paint: accent = a b; accent2 = d; star = 1; good = h h2 hd
+=== Two bars of equal length. Both end in the same d + 1. The step case asks for a = b.
+        ┌─────────────┐ ┌─────────┐ ┌─────┐
+  left  │      a      │ │    d    │ │  1  │
+        └─────────────┘ └─────────┘ └─────┘
+              the same total length
+        ┌─────────────┐ ┌─────────┐ ┌─────┐
+  right │      b      │ │    d    │ │  1  │
+        └─────────────┘ └─────────┘ └─────┘
+
+   h  : a + succ d = b + succ d
+   hd : a + d = b + d → a = b
+=== add_succ pulls the last 1 of each bar out to where you can get at it.
+        ┌─────────────┐ ┌─────────┐ ┌─────┐
+  left  │      a      │ │    d    │ │  1  │   ◀── succ
+        └─────────────┘ └─────────┘ └─────┘
+              the same total length
+        ┌─────────────┐ ┌─────────┐ ┌─────┐
+  right │      b      │ │    d    │ │  1  │   ◀── succ
+        └─────────────┘ └─────────┘ └─────┘
+
+   h  : succ (a + d) = succ (b + d)
+   hd : a + d = b + d → a = b
+=== succ_inj removes one from each end. What is left is exactly what hd asks for.
+        ┌─────────────┐ ┌─────────┐
+  left  │      a      │ │    d    │
+        └─────────────┘ └─────────┘
+              the same total length
+        ┌─────────────┐ ┌─────────┐
+  right │      b      │ │    d    │
+        └─────────────┘ └─────────┘
+
+   h2 : a + d = b + d         from  succ_inj h
+   hd : a + d = b + d → a = b
+=== hd removes the d from both. There was no subtraction here, only peeling.
+        ┌─────────────┐
+  left  │      a      │
+        └─────────────┘
+              the same length
+        ┌─────────────┐
+  right │      b      │
+        └─────────────┘
+
+   hd h2 : a = b

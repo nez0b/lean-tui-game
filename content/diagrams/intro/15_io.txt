@@ -1,0 +1,46 @@
+title: An IO action is a recipe, not a meal
+paint: accent = hi greet; accent2 = IO Unit; star = main; dim = blank
+=== hi is a card that says how to print. Writing the card prints nothing.
+
+  ┌─ hi : IO Unit ──────────────┐           ┌─ screen ─────────┐
+  │ IO.println "hi"             │           │ blank            │
+  │                             │           │                  │
+  └─────────────────────────────┘           │                  │
+                                            │                  │
+                                            │                  │
+                                            │                  │
+                                            │                  │
+                                            └──────────────────┘
+=== greet is a longer card, made of two copies of hi. The screen is still blank.
+
+  ┌─ hi : IO Unit ──────────────┐           ┌─ screen ─────────┐
+  │ IO.println "hi"             │           │ blank            │
+  │                             │           │                  │
+  └─────────────────────────────┘           │                  │
+                                            │                  │
+  ┌─ greet : IO Unit ───────────┐           │                  │
+  │ hi                          │           │                  │
+  │ hi                          │           │                  │
+  └─────────────────────────────┘           └──────────────────┘
+=== When you run the program, Lean starts main, and main follows the card one line at a time.
+
+  ┌─ hi : IO Unit ──────────────┐           ┌─ screen ─────────┐
+  │ IO.println "hi"             │           │ hi               │
+  │                             │           │                  │
+  └─────────────────────────────┘           │                  │
+                                            │                  │
+  ┌─ greet : IO Unit ───────────┐           │                  │
+  │ hi    ◀── running now       │ main      │                  │
+  │ hi                          │ ───────▶  │                  │
+  └─────────────────────────────┘           └──────────────────┘
+=== Second line, second print. Order matters here, which is why do lists the steps.
+
+  ┌─ hi : IO Unit ──────────────┐           ┌─ screen ─────────┐
+  │ IO.println "hi"             │           │ hi               │
+  │                             │           │ hi               │
+  └─────────────────────────────┘           │                  │
+                                            │                  │
+  ┌─ greet : IO Unit ───────────┐           │                  │
+  │ hi                          │ main      │                  │
+  │ hi    ◀── running now       │ ───────▶  │                  │
+  └─────────────────────────────┘           └──────────────────┘

@@ -1,0 +1,140 @@
+{
+  "course": "algebra",
+  "galaxy": {
+    "name": "The Symmetry Reef",
+    "tagline": "Same rules, any numbers",
+    "palette": "amber"
+  },
+  "opening": [
+    "QED: There are no numbers on this chart, Captain. Only rules, and things that happen to follow them.",
+    "QED: Prove a fact from the rules alone, and it holds for everything that obeys them. Clocks, matrices, rotations of a cube.",
+    "QED: We start with almost no rules and add a few as we go. Watch what each new one buys you."
+  ],
+  "ending": [
+    "QED: From one bare operation up to fields. Each rule you added made some proof possible that was not possible before.",
+    "QED: All of it was exact, though. Everything was equal or it was not. The next galaxy is about getting close.",
+    "LOG: Course set for the reals. We will have to build those too."
+  ],
+  "units": {
+    "Magma": {
+      "title": "Magma World",
+      "planet": "Opus",
+      "biome": "lava",
+      "arrive": [
+        "QED: A type, and a way to combine two things into one. No promises about it whatsoever.",
+        "QED: We practise on Bool, where the whole operation fits in a table of four boxes."
+      ],
+      "clear": [
+        "QED: You let `decide` check every case. Enjoy that. The next types may not be finite."
+      ]
+    },
+    "Semigroup": {
+      "title": "Semigroup World",
+      "planet": "Bracken",
+      "biome": "jungle",
+      "arrive": [
+        "QED: The first rule: brackets may move. The letters may not.",
+        "QED: Lean cares about brackets even when you do not. You will learn to see the ones that it hides."
+      ],
+      "clear": [
+        "QED: Brackets pushed left, brackets pushed right. Same product all along."
+      ]
+    },
+    "Monoid": {
+      "title": "Monoid World",
+      "planet": "Unity",
+      "biome": "moonrock",
+      "arrive": [
+        "QED: One element here does nothing at all, and does it perfectly. It is written 1.",
+        "QED: Could there be two such elements? Put them in the same product and see who gives way."
+      ],
+      "clear": [
+        "QED: One identity, and no room for a second. A fact about every monoid, from two short rules."
+      ]
+    },
+    "Group": {
+      "title": "Group World",
+      "planet": "Inversa",
+      "biome": "crystal",
+      "arrive": [
+        "QED: Everything here can be undone. For each a there is an a⁻¹ that takes it back to 1.",
+        "QED: It is a big planet. Three moves cover most of it: insert, regroup, cancel."
+      ],
+      "clear": [
+        "QED: Socks on, shoes on. Shoes off, socks off. You have now proved why."
+      ]
+    },
+    "CommGroup": {
+      "title": "Commutative Group World",
+      "planet": "Abel",
+      "biome": "ocean",
+      "arrive": [
+        "QED: Calm water. Order stops mattering, so letters may change places.",
+        "QED: `rw` will swap the first pair that it finds, which is seldom the pair you meant. Name the letters."
+      ],
+      "clear": [
+        "QED: You moved the letters you wanted, and only those."
+      ]
+    },
+    "Division": {
+      "title": "Division World",
+      "planet": "Slash",
+      "biome": "desert",
+      "arrive": [
+        "QED: A slash in the sand. It looks like a new operation. It is an old one with a shorter name.",
+        "QED: Unfold it and you are back on Group World, where you know the way."
+      ],
+      "clear": [
+        "QED: No new axioms, no new ideas. A good definition can be that cheap."
+      ]
+    },
+    "Hom": {
+      "title": "Homomorphism World",
+      "planet": "Mirrane",
+      "biome": "ringed",
+      "arrive": [
+        "QED: Two groups in one orbit, and a map between them that respects the operation.",
+        "QED: It promises only that. That it also keeps 1 and inverses is for you to prove."
+      ],
+      "clear": [
+        "QED: One promise, and the rest followed. I admire a map that keeps its word."
+      ]
+    },
+    "Ring": {
+      "title": "Ring World",
+      "planet": "Annulus",
+      "biome": "gas",
+      "arrive": [
+        "QED: Two operations, and yes, somebody named the planet after them. Adding and multiplying meet in one law only.",
+        "QED: So any fact about both, such as 0 * a = 0, has to go through distributivity."
+      ],
+      "clear": [
+        "QED: A minus times a minus is a plus. You were told that at school. Now you have been shown."
+      ]
+    },
+    "CommRing": {
+      "title": "Commutative Ring World",
+      "planet": "Quadra",
+      "biome": "ice",
+      "arrive": [
+        "QED: Now the multiplication commutes as well. The old school formulas start to work here, and not before.",
+        "QED: Square a sum. Keep an eye on which pieces come out as a * b and which as b * a."
+      ],
+      "clear": [
+        "QED: The middle terms joined up because you had the right to swap them."
+      ]
+    },
+    "Field": {
+      "title": "Field World",
+      "planet": "Nonzero",
+      "biome": "storm",
+      "arrive": [
+        "QED: Division, by anything but 0. The guard at the gate will ask you for a proof of that each time.",
+        "QED: Do not be annoyed with it. Most false proofs that 1 = 2 got in where no one was on guard."
+      ],
+      "clear": [
+        "QED: If a product is 0, some factor is 0. Half of what you know about solving equations is that sentence."
+      ]
+    }
+  }
+}

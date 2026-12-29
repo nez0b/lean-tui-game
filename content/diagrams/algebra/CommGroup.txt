@@ -1,0 +1,34 @@
+title: Two letters can swap only when they share a bracket
+paint: goal = ⊢; accent = b; accent2 = c; star = rw; good = ✓
+=== You want b and c to trade places. But b is tied to a, and c is tied to d.
+     ┌─────┐   ┌─────┐   ┌─────┐   ┌─────┐
+     │  a  │   │  b  │   │  c  │   │  d  │
+     └──┬──┘   └──┬──┘   └──┬──┘   └──┬──┘
+        └─────────┘         └─────────┘
+
+   start
+   ⊢ a * b * (c * d) = a * c * (b * d)
+=== First regroup, until b and c are a pair. No letter has moved.
+     ┌─────┐   ┌─────┐   ┌─────┐   ┌─────┐
+     │  a  │   │  b  │   │  c  │   │  d  │
+     └─────┘   └──┬──┘   └──┬──┘   └─────┘
+                  └─────────┘
+
+   rw [mul_assoc, ← mul_assoc b]
+   ⊢ a * (b * c * d) = a * c * (b * d)
+=== Now swap them. This is the only step that uses commutativity. Name the two letters you mean.
+     ┌─────┐   ┌─────┐   ┌─────┐   ┌─────┐
+     │  a  │   │  c  │   │  b  │   │  d  │
+     └─────┘   └──┬──┘   └──┬──┘   └─────┘
+                  └─────────┘
+
+   rw [CommGroup.mul_comm b c]
+   ⊢ a * (c * b * d) = a * c * (b * d)
+=== Regroup again to tidy up. Regroup, swap, regroup: that is the whole method.
+     ┌─────┐   ┌─────┐   ┌─────┐   ┌─────┐
+     │  a  │   │  c  │   │  b  │   │  d  │
+     └──┬──┘   └──┬──┘   └──┬──┘   └──┬──┘
+        └─────────┘         └─────────┘
+
+   rw [mul_assoc c, ← mul_assoc]
+   no goals ✓

@@ -1,0 +1,39 @@
+title: Why f k comes close to the real that f defines
+paint: goal = ⊢; accent = k 1.41; star = N ▲; good = δ ✓; accent2 = ε
+=== Take the decimals of the square root of 2. The whole sequence f is one real. Is the term f 2 near it?
+   n                0       1       2       3       4
+   mk f hf          1       1.4     1.41    1.414   1.4142  …
+
+
+
+
+   f 0 = 1,  f 1 = 1.4,  f 2 = 1.41,  …
+=== To compare them, turn the rational 1.41 into a real: a row that repeats. k picks the row, n runs along.
+   n                0       1       2       3       4
+   ofRat (f 2)      1.41    1.41    1.41    1.41    1.41    …
+   mk f hf          1       1.4     1.41    1.414   1.4142  …
+
+
+
+   here k = 2
+=== Subtract the rows: |f k - f n|. That is just what Cauchy controls, once k and n are both past N.
+   n                0       1       2       3       4
+   ofRat (f 2)      1.41    1.41    1.41    1.41    1.41    …
+   mk f hf          1       1.4     1.41    1.414   1.4142  …
+   |f 2 - f n|      0.41    0.01    0       0.004   0.0042  …
+                                    ▲ N = 2
+
+   δ = 0.005     every n ≥ 2 gives |f 2 - f n| < δ   ✓
+=== But < on reals wants a fixed margin that stays free. So spend half of ε on the error and keep half.
+   n                0       1       2       3       4
+   ofRat (f 2)      1.41    1.41    1.41    1.41    1.41    …
+   mk f hf          1       1.4     1.41    1.414   1.4142  …
+   |f 2 - f n|      0.41    0.01    0       0.004   0.0042  …
+                                    ▲ N = 2
+
+   ε   ┌────────────────────┐┌────────────────────┐
+       │   error, below δ   ││ margin, at least δ │
+       └────────────────────┘└────────────────────┘
+
+   hδδ : δ + δ = ε
+   ⊢ δ ≤ ε - Abs.abs (f k + -f n)

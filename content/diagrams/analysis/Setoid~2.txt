@@ -1,0 +1,36 @@
+title: Transitivity: go through b, then cancel b
+paint: goal = ⊢; good = hab hbc ✓; accent = b.den; star = apply grind
+=== Both facts mention b. The goal does not. As it stands, there is nowhere to use them.
+   hab : a.num * b.den = b.num * a.den
+   hbc : b.num * c.den = c.num * b.den
+
+   ⊢ a.num * c.den = c.num * a.den
+
+
+
+
+
+   the goal has a and c only; both facts are about b
+=== So bring b in: multiply both sides by b.den. Going back is allowed only because b.den is not 0.
+   hab : a.num * b.den = b.num * a.den
+   hbc : b.num * c.den = c.num * b.den
+
+   ⊢ a.num * c.den * b.den = c.num * a.den * b.den
+
+
+
+
+
+   apply Int.eq_of_mul_eq_mul_right (a := b.den)
+   it asks for   b.den ≠ 0   and b.den_pos provides it
+=== Now hab turns a into b, and hbc turns b into c. Multiply, travel through b, cancel.
+   hab : a.num * b.den = b.num * a.den
+   hbc : b.num * c.den = c.num * b.den
+
+   ⊢ a.num * c.den * b.den = c.num * a.den * b.den
+
+     a.num * c.den * b.den
+   = b.num * a.den * c.den        hab, times c.den
+   = c.num * a.den * b.den        hbc, times a.den
+
+   grind   does this shuffling   ✓

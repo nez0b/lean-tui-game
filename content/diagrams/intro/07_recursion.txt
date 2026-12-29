@@ -1,0 +1,30 @@
+title: Recursion goes down, then folds back up
+paint: accent = length; good = 0 1 2 3; warn = ?
+=== The rule for h :: t says 1 + length t. So the first call has to ask a second one, and wait.
+   length [7, 8, 9]                 =  1 + ?
+        ↓
+        length [8, 9]               =  1 + ?
+=== Each call gets a shorter list, so this must end. Three calls are now waiting.
+   length [7, 8, 9]                 =  1 + ?
+        ↓
+        length [8, 9]               =  1 + ?
+             ↓
+             length [9]             =  1 + ?
+                  ↓
+                  length []         =  ?
+=== length [] is 0. That is the base case, the only one that answers right away.
+   length [7, 8, 9]                 =  1 + ?
+        ↓
+        length [8, 9]               =  1 + ?
+             ↓
+             length [9]             =  1 + ?
+                  ↓
+                  length []         =  0
+=== Now the waiting calls can finish, from the bottom up.
+   length [7, 8, 9]                 =  1 + 2  =  3
+        ↓                                  ↑
+        length [8, 9]               =  1 + 1  =  2
+             ↓                             ↑
+             length [9]             =  1 + 0  =  1
+                  ↓                        ↑
+                  length []         =  0

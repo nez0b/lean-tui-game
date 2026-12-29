@@ -1,0 +1,35 @@
+title: with copies the box and changes one slot
+paint: accent = p q; good = "Ada" 36; star = 37; accent2 = with
+=== A structure is a box with named slots. p.age reads one slot.
+      p
+   ┌────────────────────────┐
+   │ firstName  "Ada"       │
+   │ age        36          │
+   └────────────────────────┘
+
+   def p : Person := { firstName := "Ada", age := 36 }
+=== with starts a new box. Every slot you do not mention is copied across.
+      p                                    q
+   ┌────────────────────────┐           ┌────────────────────────┐
+   │ firstName  "Ada"       │ ───────▶  │ firstName  "Ada"       │
+   │ age        36          │           │ age        ?           │
+   └────────────────────────┘           └────────────────────────┘
+
+   def q : Person := { p with age := 37 }
+=== The slot you do mention gets the new value.
+      p                                    q
+   ┌────────────────────────┐           ┌────────────────────────┐
+   │ firstName  "Ada"       │ ───────▶  │ firstName  "Ada"       │
+   │ age        36          │           │ age        37          │
+   └────────────────────────┘           └────────────────────────┘
+                                                   changed
+   def q : Person := { p with age := 37 }
+=== p is still 36. Lean does not change a value in place; it hands you a second value.
+      p                                    q
+   ┌────────────────────────┐           ┌────────────────────────┐
+   │ firstName  "Ada"       │           │ firstName  "Ada"       │
+   │ age        36          │           │ age        37          │
+   └────────────────────────┘           └────────────────────────┘
+
+   #eval p.age        36
+   #eval q.age        37

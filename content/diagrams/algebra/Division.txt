@@ -1,0 +1,30 @@
+title: a / b is short for a * b⁻¹
+paint: goal = ⊢; accent = a; accent2 = b b⁻¹; star = 1; good = ✓
+=== Division is not a new operation. No group axiom mentions it, so none can help you yet.
+     ┌─────┐   ┌─────┐   ┌─────┐
+     │  a  │   │  b  │   │ / b │
+     └─────┘   └─────┘   └─────┘
+
+   start
+   ⊢ a * b / b = a
+=== div_eq unfolds the shorthand. "Divide by b" was "multiply by b⁻¹ on the right" all along.
+     ┌─────┐   ┌─────┐   ┌─────┐
+     │  a  │   │  b  │   │ b⁻¹ │
+     └─────┘   └─────┘   └─────┘
+
+   rw [div_eq]
+   ⊢ a * b * b⁻¹ = a
+=== Now it is a Group proof that you already know. Regroup so b and b⁻¹ are a pair.
+     ┌─────┐   ┌─────┐   ┌─────┐
+     │  a  │   │  b  │   │ b⁻¹ │
+     └─────┘   └─────┘   └─────┘
+
+   rw [mul_assoc]
+   ⊢ a * (b * b⁻¹) = a
+=== They cancel to 1, and mul_one finishes. When you see a / you can not move, unfold it first.
+     ┌─────┐        ┌─────┐
+     │  a  │        │  1  │
+     └─────┘        └─────┘
+
+   rw [Group.mul_inv_cancel, mul_one]
+   no goals ✓

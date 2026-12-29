@@ -1,0 +1,54 @@
+title: Two guarantees climb an endless ladder
+paint: goal = ⊢; good = ih ✓; star = zero succ; warn = ?
+=== The claim is about every n at once. You can not check endless rungs one at a time.
+     ⋮     ⋮                claim:  myAdd 0 n = n
+     ├─────┤  n = 4  ?
+     │     │
+     ├─────┤  n = 3  ?
+     │     │
+     ├─────┤  n = 2  ?
+     │     │
+     ├─────┤  n = 1  ?
+     │     │
+     ├─────┤  n = 0  ?
+     │     │
+   ═══════════
+=== First guarantee: you can get on the ladder. Prove the claim for 0.
+     ⋮     ⋮                claim:  myAdd 0 n = n
+     ├─────┤  n = 4  ?
+     │     │
+     ├─────┤  n = 3  ?
+     │     │
+     ├─────┤  n = 2  ?
+     │     │
+     ├─────┤  n = 1  ?
+     │     │               ┌─ get on ────────────────────────────┐
+     ├─────┤  n = 0  ✓     │ | zero =>                           │
+     │     │               │ ⊢ myAdd 0 0 = 0                     │
+   ═══════════             └─────────────────────────────────────┘
+=== Second guarantee: from any rung you can reach the next. ih says you are standing on rung k.
+     ⋮     ⋮                claim:  myAdd 0 n = n
+     ├─────┤  n = 4  ?
+     │     │               ┌─ go up one ─────────────────────────┐
+     ├─────┤  n = 3  ?     │ | succ k ih =>                      │
+     │     │               │ ih : myAdd 0 k = k                  │
+     ├─────┤  n = 2  ?     │ ⊢ myAdd 0 (k + 1) = k + 1           │
+     │     │               └─────────────────────────────────────┘
+     ├─────┤  n = 1  ?
+     │     │               ┌─ get on ────────────────────────────┐
+     ├─────┤  n = 0  ✓     │ | zero =>                           │
+     │     │               │ ⊢ myAdd 0 0 = 0                     │
+   ═══════════             └─────────────────────────────────────┘
+=== Together they reach every rung: 0, so 1, so 2, and on. No rung is left out.
+     ⋮     ⋮                claim:  myAdd 0 n = n
+     ├─────┤  n = 4  ✓
+     │     │               ┌─ go up one ─────────────────────────┐
+     ├─────┤  n = 3  ✓     │ | succ k ih =>                      │
+     │     │               │ ih : myAdd 0 k = k                  │
+     ├─────┤  n = 2  ✓     │ ⊢ myAdd 0 (k + 1) = k + 1           │
+     │     │               └─────────────────────────────────────┘
+     ├─────┤  n = 1  ✓
+     │     │               ┌─ get on ────────────────────────────┐
+     ├─────┤  n = 0  ✓     │ | zero =>                           │
+     │     │               │ ⊢ myAdd 0 0 = 0                     │
+   ═══════════             └─────────────────────────────────────┘

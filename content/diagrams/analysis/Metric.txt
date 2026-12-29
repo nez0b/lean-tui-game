@@ -1,0 +1,44 @@
+title: If both are near L, they are near each other
+paint: accent = m n x; star = L; good = η ✓; accent2 = leg; warn = ?
+=== The sequence converges to L. So, from some N on, every term sits inside this ball around L.
+        ╭────────────────────────────────────────────────╮
+        │  all points within η of L                      │
+        │                        ◆ L                     │
+        │                                                │
+        │                                                │
+        │        ● x m                        ● x n      │
+        ╰────────────────────────────────────────────────╯
+
+   hN : ∀ (n : ℕ), N ≤ n → dist (x n) L < ofRat η
+=== Cauchy asks how far x m is from x n. You know nothing about that directly.
+        ╭────────────────────────────────────────────────╮
+        │  all points within η of L                      │
+        │                        ◆ L                     │
+        │                                                │
+        │                                                │
+        │        ● x m  · · · ·  ?  · · · ·   ● x n      │
+        ╰────────────────────────────────────────────────╯
+
+   ⊢ dist (x m) (x n) < ofRat ε
+=== So go by way of L. Two short legs, each less than η. With η + η = ε the trip is less than ε.
+        ╭────────────────────────────────────────────────╮
+        │  all points within η of L                      │
+        │                        ◆ L                     │
+        │             < η  ↗           ↘  < η            │
+        │            ↗                      ↘            │
+        │        ● x m                        ● x n      │
+        ╰────────────────────────────────────────────────╯
+
+   dist (x m) (x n)  ≤  dist (x m) L + dist L (x n)
+                     <  ofRat η + ofRat η  =  ofRat ε   ✓
+=== One small trap. The second leg starts at L, but hN measures towards L. dist_comm turns it round.
+        ╭────────────────────────────────────────────────╮
+        │  all points within η of L                      │
+        │                        ◆ L                     │
+        │             < η  ↗           ↘  < η            │
+        │            ↗                      ↘            │
+        │        ● x m                        ● x n      │
+        ╰────────────────────────────────────────────────╯
+
+   leg 1:   dist (x m) L      hN m hm
+   leg 2:   dist L (x n)      rw [dist_comm], then hN n hn

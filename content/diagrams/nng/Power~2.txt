@@ -1,0 +1,26 @@
+title: (a + b) ^ 2 is one square cut in four
+paint: accent = ●; accent2 = ○; star = ◆
+=== A square with side a + b. Here a is 3 and b is 2, so it holds 25 dots.
+     a = 3        b = 2
+     ●  ●  ●      ●  ●                (a + b) ^ 2
+     ●  ●  ●      ●  ●
+     ●  ●  ●      ●  ●                25
+
+     ●  ●  ●      ●  ●
+     ●  ●  ●      ●  ●
+=== Cut each side into its a part and its b part. That makes four blocks, not two.
+     a = 3        b = 2
+     ●  ●  ●      ◆  ◆                ●    a * a
+     ●  ●  ●      ◆  ◆                ◆    a * b
+     ●  ●  ●      ◆  ◆                ◆    b * a
+                                      ○    b * b
+     ◆  ◆  ◆      ○  ○
+     ◆  ◆  ◆      ○  ○
+=== The two ◆ blocks are the same size. They are the 2 * a * b that everyone forgets once.
+     a = 3        b = 2
+     ●  ●  ●      ◆  ◆                ●    a ^ 2          9
+     ●  ●  ●      ◆  ◆                ◆    2 * a * b     12
+     ●  ●  ●      ◆  ◆                ○    b ^ 2          4
+
+     ◆  ◆  ◆      ○  ○                add_sq:  9 + 4 + 12 = 25
+     ◆  ◆  ◆      ○  ○

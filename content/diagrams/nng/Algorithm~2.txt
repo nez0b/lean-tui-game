@@ -1,0 +1,20 @@
+title: How a machine decides that 3 is not 4
+paint: accent = succ; bad = different; star = zero
+=== Every number is some succs in front of zero. That is all there is to look at.
+   3    succ  succ  succ  zero
+
+   4    succ  succ  succ  succ  zero
+
+   3  and  4,  the same or not?
+=== succ against succ: take one off each. This is safe, because m ≠ n gives succ m ≠ succ n.
+   3     ·    succ  succ  zero
+
+   4     ·    succ  succ  succ  zero
+
+   same question for  2  and  3
+=== Repeat until one side runs out. zero against succ is always different: that is zero_ne_succ.
+   3     ·     ·     ·    zero
+
+   4     ·     ·     ·    succ  zero
+
+   0  against  succ 0:  different

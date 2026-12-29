@@ -1,0 +1,66 @@
+title: You name the tolerance, I name the place
+paint: accent = ●; accent2 = N ▲; star = ε; dim = n
+=== Each dot is a term. They jump up and down, but by less and less. Is there a number they close in on?
+      ●
+
+            ●
+
+                  ●     ●
+                              ●     ●
+                                          ●  ●  ●  ●  ●  ●  ●  ●
+                           ●     ●     ●
+                     ●
+               ●
+
+         ●
+
+  n
+  f 0, f 1, f 2, …
+=== You name a tolerance: ε = 3. I name a place, N = 4. From there on, any two terms differ by less than 3.
+      ●
+
+            ●
+                ┌─────────────────────────────────────────────────
+                │ ●     ●
+                │             ●     ●
+                │                         ●  ●  ●  ●  ●  ●  ●  ●
+                │          ●     ●     ●
+                │    ●
+               ●└─────────────────────────────────────────────────
+
+         ●
+
+  n               ▲ N = 4
+  ε = 3     every m, n ≥ 4 :  |f m - f n| < 3
+=== You ask for more: ε = 1. I have to go further out, to N = 9. But I can always answer.
+      ●
+
+            ●
+
+                  ●     ●      ┌──────────────────────────────────
+                              ●│    ●
+                               │          ●  ●  ●  ●  ●  ●  ●  ●
+                           ●   │ ●     ●
+                     ●         └──────────────────────────────────
+               ●
+
+         ●
+
+  n                              ▲ N = 9
+  ε = 1     every m, n ≥ 9 :  |f m - f n| < 1
+=== That game is the definition. ε comes first, so N may depend on it. No limit is mentioned anywhere.
+      ●
+
+            ●
+
+                  ●     ●      ┌──────────────────────────────────
+                              ●│    ●
+                               │          ●  ●  ●  ●  ●  ●  ●  ●
+                           ●   │ ●     ●
+                     ●         └──────────────────────────────────
+               ●
+
+         ●
+
+  n                              ▲ N = 9
+  ∀ ε, 0 < ε → ∃ N, ∀ m n, N ≤ m → N ≤ n → |f m - f n| < ε

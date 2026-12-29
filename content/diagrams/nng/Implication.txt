@@ -1,0 +1,42 @@
+title: Work forward from facts, or backward from the goal
+paint: goal = ⊢; good = hp hq; accent = f g; star = have apply exact
+=== You hold a P and you owe an R. There are two ways to close the gap.
+   YOUR BAG                               TO PROVE
+  ┌────────────────────┐                 ┌────────────────┐
+  │ hp : P             │                 │ ⊢ R            │
+  │ f  : P → Q         │                 │                │
+  │ g  : Q → R         │                 │                │
+  │                    │                 │                │
+  └────────────────────┘                 └────────────────┘
+
+   P ──── f ───▶ Q ──── g ───▶ R
+=== Forward: feed f the P you have. The bag gains a Q. The goal does not change.
+   YOUR BAG                               TO PROVE
+  ┌────────────────────┐                 ┌────────────────┐
+  │ hp : P             │                 │ ⊢ R            │
+  │ f  : P → Q         │ ◀── have        │                │
+  │ g  : Q → R         │ hq := f hp      │                │
+  │ hq : Q             │                 │                │
+  └────────────────────┘                 └────────────────┘
+
+   P ──── f ───▶ Q               still to go:  Q to R
+=== Backward: g ends in R, so ask for its input instead. The goal changes. The bag does not.
+   YOUR BAG                               TO PROVE
+  ┌────────────────────┐                 ┌────────────────┐
+  │ hp : P             │                 │ ⊢ Q            │
+  │ f  : P → Q         │ apply g         │                │
+  │ g  : Q → R         │ ──────▶         │                │
+  │                    │                 │                │
+  └────────────────────┘                 └────────────────┘
+
+                 Q ──── g ───▶ R    still to go:  P to Q
+=== Either way the two ends meet at Q. Use whichever end is easier to see.
+   YOUR BAG                               TO PROVE
+  ┌────────────────────┐                 ┌────────────────┐
+  │ hp : P             │                 │ no goals ✓     │
+  │ f  : P → Q         │ exact hq        │                │
+  │ g  : Q → R         │ ──────▶         │                │
+  │ hq : Q             │                 │                │
+  └────────────────────┘                 └────────────────┘
+
+   P ──── f ───▶ Q ──── g ───▶ R

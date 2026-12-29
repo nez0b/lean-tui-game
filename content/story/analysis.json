@@ -1,0 +1,141 @@
+{
+  "course": "analysis",
+  "galaxy": {
+    "name": "The Continuum Deep",
+    "tagline": "Closing in on the real numbers",
+    "palette": "ice"
+  },
+  "opening": [
+    "QED: The last fields were exact. Out here nothing is. You get close, then closer, and you prove how close.",
+    "QED: We start with pairs of whole numbers. If all goes well, we leave with the real line and no gaps in it.",
+    "QED: One habit to pack: when somebody hands you an ε, cut it in half before you do anything else."
+  ],
+  "ending": [
+    "QED: You built the reals out of pairs of whole numbers, and then you proved that nothing is missing.",
+    "QED: That is the last of the old ground, Captain. Ahead is Berkeley: logic, automata, graphs, codes, and what a machine can find out by asking questions.",
+    "QED: Past Berkeley is the edge of my chart: online learning and optimization. Regret, descent, minimax. Those proofs add up small errors, much as yours did.",
+    "LOG: Course set for Berkeley. Keep the triangle inequality. You will want it."
+  ],
+  "units": {
+    "Setoid": {
+      "title": "Setoid World",
+      "planet": "Cognate",
+      "biome": "desert",
+      "arrive": [
+        "QED: Fractions everywhere, and many of them are the same number in different clothes. 1/2, 2/4, 3/6.",
+        "QED: First we say exactly when two of them count as the same. Then we may treat them as one."
+      ],
+      "clear": [
+        "QED: Reflexive, symmetric, transitive. Only the last one made you work, and it made you cancel honestly."
+      ]
+    },
+    "WellDef": {
+      "title": "Well-Defined World",
+      "planet": "Fidelis",
+      "biome": "moonrock",
+      "arrive": [
+        "QED: An operation on numbers must not notice which fraction you wrote. If it does, it is an operation on ink.",
+        "QED: You will be asked for proof, for addition, multiplication and order."
+      ],
+      "clear": [
+        "QED: Same number in, same number out. The machines are sealed now, and safe to use."
+      ]
+    },
+    "Rat": {
+      "title": "Rational World",
+      "planet": "Quotia",
+      "biome": "crystal",
+      "arrive": [
+        "QED: The rationals, freshly made. No law is known about them yet. Not even that adding works both ways round.",
+        "QED: The way down is always the same: representatives, then integers, then grind."
+      ],
+      "clear": [
+        "QED: A field, and you laid every stone. Now you may forget about the fractions inside."
+      ]
+    },
+    "RatOrder": {
+      "title": "Rational Order World",
+      "planet": "Balance",
+      "biome": "ocean",
+      "arrive": [
+        "QED: Order now. Bigger, smaller, and how far apart.",
+        "QED: Mind the signs when you scale. And meet the triangle inequality. You two will be seeing a lot of each other."
+      ],
+      "clear": [
+        "QED: Between any two rationals there is another. It looks full down there. It is not."
+      ]
+    },
+    "Cauchy": {
+      "title": "Cauchy World",
+      "planet": "Vergence",
+      "biome": "gas",
+      "arrive": [
+        "QED: A sequence of clouds, packing closer and closer. Something ought to be at the centre. There may be no rational there.",
+        "QED: So we describe the closing in, and leave the centre out of it."
+      ],
+      "clear": [
+        "QED: ε in, N out, and half for each. That is most of analysis. The rest is choosing what to halve."
+      ]
+    },
+    "Real": {
+      "title": "Real World",
+      "planet": "Continua",
+      "biome": "ringed",
+      "arrive": [
+        "QED: Here a number is a whole sequence, and two sequences are one number if the gap between them dies out.",
+        "QED: Yes, 0.999… lives here. Yes, it is 1."
+      ],
+      "clear": [
+        "QED: The laws of adding and multiplying came across, one index at a time."
+      ]
+    },
+    "Capstone": {
+      "title": "Limit World",
+      "planet": "Terminus",
+      "biome": "storm",
+      "arrive": [
+        "QED: You made a real out of a sequence and called it the limit. Now show that the sequence really goes there.",
+        "QED: Two indices are flying about in this storm. Keep track of which is which."
+      ],
+      "clear": [
+        "QED: It converges to the number that it defines. That sounds circular. You have just shown that it is not."
+      ]
+    },
+    "Metric": {
+      "title": "Metric World",
+      "planet": "Distantia",
+      "biome": "jungle",
+      "arrive": [
+        "QED: Forget numbers for a moment. These are only points, and a distance between them.",
+        "QED: When two points are hard to compare, go by way of a third."
+      ],
+      "clear": [
+        "QED: Everything that converges is Cauchy. The other direction is the one that needs a planet of its own."
+      ]
+    },
+    "RealField": {
+      "title": "Real Field World",
+      "planet": "Reciprock",
+      "biome": "lava",
+      "arrive": [
+        "QED: Division by a real. If the real is not 0, its sequence keeps a safe distance from 0. In the end.",
+        "QED: The first few terms may misbehave. We do not care about the first few terms."
+      ],
+      "clear": [
+        "QED: The reals are a field. You looked away from finitely many terms, and you had a right to."
+      ]
+    },
+    "Complete": {
+      "title": "Completeness World",
+      "planet": "Integra",
+      "biome": "ice",
+      "arrive": [
+        "QED: The deepest point on the chart. Take any Cauchy sequence of reals. Its limit must be here already.",
+        "QED: Build a bridge of rationals beside it. Three legs across, two legs home."
+      ],
+      "clear": [
+        "QED: No gaps. Whatever closes in, closes in on something. I have flown over this line for years and never knew why it held."
+      ]
+    }
+  }
+}

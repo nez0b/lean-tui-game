@@ -1,0 +1,50 @@
+title: match is a sorting chute
+paint: accent = some none; good = 41 42 0; accent2 = x; dim = skipped
+=== b might hold a number, or nothing. Each line of a match is a gate, tried from the top.
+   match b with
+
+   b = ?
+           ↓
+   ┌────────────────┐             ┌──────────┐
+   │ | some x =>    │             │  x + 1   │
+   └────────────────┘             └──────────┘
+           ↓
+   ┌────────────────┐             ┌──────────┐
+   │ | none =>      │             │    0     │
+   └────────────────┘             └──────────┘
+=== some 41 fits the first gate. The gate also unpacks it: inside this lane, x is 41.
+   match b with
+
+   b = some 41
+           ↓
+   ┌────────────────┐    x = 41   ┌──────────┐
+   │ | some x =>    │ ──────────▶ │  x + 1   │ ──────▶  42
+   └────────────────┘             └──────────┘
+
+   ┌────────────────┐             ┌──────────┐
+   │ | none =>      │   skipped   │    0     │
+   └────────────────┘             └──────────┘
+=== none does not fit the first gate, so it falls to the second. There is no x in this lane.
+   match b with
+
+   b = none
+           ↓
+   ┌────────────────┐             ┌──────────┐
+   │ | some x =>    │   no fit    │  x + 1   │
+   └────────────────┘             └──────────┘
+           ↓
+   ┌────────────────┐             ┌──────────┐
+   │ | none =>      │ ──────────▶ │    0     │ ──────▶  0
+   └────────────────┘             └──────────┘
+=== Both lanes must end in the same type. And Lean insists on a gate for every case.
+   match b with
+
+   b = ?
+           ↓
+   ┌────────────────┐             ┌──────────┐
+   │ | some x =>    │ ──────────▶ │  x + 1   │ ───▶  Nat
+   └────────────────┘             └──────────┘
+           ↓
+   ┌────────────────┐             ┌──────────┐
+   │ | none =>      │ ──────────▶ │    0     │ ───▶  Nat
+   └────────────────┘             └──────────┘

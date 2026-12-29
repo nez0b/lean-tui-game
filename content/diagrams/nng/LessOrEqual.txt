@@ -1,0 +1,32 @@
+title: x ≤ y means: here is the gap
+paint: goal = ⊢; good = ha hb; star = refine obtain; accent = x y z
+=== x ≤ y is a ∃ in disguise: some c fits between them, with y = x + c. A proof is that c, plus a check.
+   x   ████████
+
+   y   ████████▒▒▒▒            y = x + a
+
+
+
+
+   ⊢ x ≤ y     unfolds to     ⊢ ∃ c, y = x + c
+=== Given two such facts, open them. obtain gives each gap a name and an equation.
+   x   ████████
+
+   y   ████████▒▒▒▒            ha : y = x + a
+
+   z   ████████▒▒▒▒░░░░░░      hb : z = y + b
+
+
+   obtain ⟨a, ha⟩ := hxy
+   obtain ⟨b, hb⟩ := hyz
+=== To prove x ≤ z you must offer a gap. Look at the picture: it is both gaps, end to end.
+   x   ████████
+
+   y   ████████▒▒▒▒            ha : y = x + a
+
+   z   ████████▒▒▒▒░░░░░░      hb : z = y + b
+               ▔▔▔▔▔▔▔▔▔▔ a + b
+
+   refine ⟨a + b, ?_⟩
+
+   ⊢ z = x + (a + b)

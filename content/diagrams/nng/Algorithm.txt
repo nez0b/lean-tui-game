@@ -1,0 +1,50 @@
+title: Sorting a sum: brackets first, then swaps
+paint: goal = ⊢; accent = a; accent2 = b; star = c; good = ✓
+=== Two sums with the same letters in a different order. By hand this is slow, and easy to get lost in.
+   start
+
+            ┌─────┐   ┌─────┐   ┌─────┐
+   have     │  c  │   │  a  │   │  b  │
+            └─────┘   └─────┘   └─────┘
+
+            ┌─────┐   ┌─────┐   ┌─────┐
+   want     │  a  │   │  b  │   │  c  │
+            └─────┘   └─────┘   └─────┘
+
+   ⊢ c + a + b = a + b + c
+=== add_assoc pushes all brackets to the right, on both sides. Now a sum is just a list of letters.
+   rw [add_assoc, add_assoc]
+
+            ┌─────┐   ┌─────┐   ┌─────┐
+   have     │  c  │   │  a  │   │  b  │
+            └─────┘   └─────┘   └─────┘
+
+            ┌─────┐   ┌─────┐   ┌─────┐
+   want     │  a  │   │  b  │   │  c  │
+            └─────┘   └─────┘   └─────┘
+
+   ⊢ c + (a + b) = a + (b + c)
+=== add_left_comm swaps the first two letters. It is one step of a sort.
+   rw [add_left_comm]
+
+            ┌─────┐   ┌─────┐   ┌─────┐
+   have     │  a  │   │  c  │   │  b  │
+            └─────┘   └─────┘   └─────┘
+
+            ┌─────┐   ┌─────┐   ┌─────┐
+   want     │  a  │   │  b  │   │  c  │
+            └─────┘   └─────┘   └─────┘
+
+   ⊢ a + (c + b) = a + (b + c)
+=== add_comm swaps the last two. simp only repeats these swaps in a fixed order until nothing moves.
+   rw [add_comm c b]
+
+            ┌─────┐   ┌─────┐   ┌─────┐
+   have     │  a  │   │  b  │   │  c  │
+            └─────┘   └─────┘   └─────┘
+
+            ┌─────┐   ┌─────┐   ┌─────┐
+   want     │  a  │   │  b  │   │  c  │
+            └─────┘   └─────┘   └─────┘
+
+   both sides are the same, so rw closes it:   no goals ✓

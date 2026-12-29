@@ -1,0 +1,40 @@
+title: What a loop does to a mutable variable
+paint: accent = total; accent2 = i; good = 1 3 6 10; star = mut; dim = 0
+=== A function in Lean never changes its inputs, but inside Id.run do you may keep a mut variable.
+   let mut total := 0
+   for i in List.range 4 do
+     total := total + (i + 1)
+   return total
+
+   i        total before      adds        total after
+=== First turn. i is 0, not 1, because List.range 4 is [0, 1, 2, 3].
+   let mut total := 0
+   for i in List.range 4 do
+     total := total + (i + 1)
+   return total
+
+   i        total before      adds        total after
+   0        0                 0 + 1       1
+=== Each turn starts from the total the last turn left behind.
+   let mut total := 0
+   for i in List.range 4 do
+     total := total + (i + 1)
+   return total
+
+   i        total before      adds        total after
+   0        0                 0 + 1       1
+   1        1                 1 + 1       3
+   2        3                 2 + 1       6
+=== The last i is 3, never 4. If you want 1 to 4, the + 1 is what gets you there.
+   let mut total := 0
+   for i in List.range 4 do
+     total := total + (i + 1)
+   return total
+
+   i        total before      adds        total after
+   0        0                 0 + 1       1
+   1        1                 1 + 1       3
+   2        3                 2 + 1       6
+   3        6                 3 + 1       10
+
+   returns 10

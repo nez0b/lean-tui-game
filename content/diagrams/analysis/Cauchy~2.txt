@@ -1,0 +1,52 @@
+title: Split the tolerance, then take the later start
+paint: accent = f f:; accent2 = g g:; star = ε N; good = ✓; warn = δ
+=== f and g both settle down. Does f + g? You are handed ε, and two errors must fit inside it.
+   ε   ┌────────────────────────────────────────┐
+       │          the whole tolerance           │
+       └────────────────────────────────────────┘
+
+
+   n     0   1   2   3   4   5   6   7   8   9
+
+
+
+
+   to show:  f + g is Cauchy, so some N must work for ε
+=== Before you ask f and g for anything, cut ε in half. Each of them gets δ to spend.
+   ε   ┌───────────────────┐┌───────────────────┐
+       │         δ         ││         δ         │  δ + δ = ε
+       └───────────────────┘└───────────────────┘
+              for f                for g
+
+   n     0   1   2   3   4   5   6   7   8   9
+
+
+
+
+   obtain ⟨δ, hδ, hδδ⟩ := MyRat.exists_half hε
+=== Now ask each for its place, with δ. f is settled from 3 on, g only from 6 on. Dark means settled.
+   ε   ┌───────────────────┐┌───────────────────┐
+       │         δ         ││         δ         │  δ + δ = ε
+       └───────────────────┘└───────────────────┘
+              for f                for g
+
+   n     0   1   2   3   4   5   6   7   8   9
+   f:    ░░░░░░░░░░░░████████████████████████████  N₁ = 3
+   g:    ░░░░░░░░░░░░░░░░░░░░░░░░████████████████  N₂ = 6
+
+
+   obtain ⟨N₁, h₁⟩ := hf δ hδ
+   obtain ⟨N₂, h₂⟩ := hg δ hδ
+=== Start where both are settled: the larger one. Two errors under δ add up to less than ε.
+   ε   ┌───────────────────┐┌───────────────────┐
+       │         δ         ││         δ         │  δ + δ = ε
+       └───────────────────┘└───────────────────┘
+              for f                for g
+
+   n     0   1   2   3   4   5   6   7   8   9
+   f:    ░░░░░░░░░░░░████████████████████████████  N₁ = 3
+   g:    ░░░░░░░░░░░░░░░░░░░░░░░░████████████████  N₂ = 6
+   both: ░░░░░░░░░░░░░░░░░░░░░░░░████████████████  max = 6
+
+   |(f m + g m) - (f n + g n)|  ≤  |f m - f n| + |g m - g n|
+                                <  δ + δ  =  ε   ✓

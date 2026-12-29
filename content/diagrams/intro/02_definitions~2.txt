@@ -1,0 +1,26 @@
+title: let names a step so you can use it below
+paint: accent = x y; good = 5 6 12; dim = waiting
+=== Each let line adds one name. Read from the top. First, x is 5.
+   code                       what Lean knows
+
+   let x := 5         ───▶    x      =  5
+
+   let y := x + 1             waiting
+
+   y * 2                      waiting
+=== The next line may use x. So y is 5 + 1.
+   code                       what Lean knows
+
+   let x := 5         ───▶    x      =  5
+
+   let y := x + 1     ───▶    y      =  6
+
+   y * 2                      waiting
+=== The last line has no let. It is the answer: 6 * 2.
+   code                       what Lean knows
+
+   let x := 5         ───▶    x      =  5
+
+   let y := x + 1     ───▶    y      =  6
+
+   y * 2              ───▶    answer =  12

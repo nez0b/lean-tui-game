@@ -1,0 +1,42 @@
+title: rw changes one part and leaves the rest alone
+paint: goal = ⊢; accent = succ; good = ✓; star = rw
+=== The goal is a line of text with parts. A rule names one part and says what to put there.
+   the rule                               what it says
+   (pick a rule)                          left side = right side
+
+   the goal
+   ⊢ 2 + 1 = 3
+=== This rule turns 1 into succ 0. The 2 and the 3 do not move.
+   the rule                               what it says
+   rw [one_eq_succ_zero]                  1 = succ 0
+
+   the goal
+   ⊢ 2 + succ 0 = 3
+         ▔▔▔▔▔▔
+         was 1
+=== add_succ moves the succ outside. The whole left side matched, with a = 2 and d = 0.
+   the rule                               what it says
+   rw [add_succ]                          a + succ d = succ (a + d)
+
+   the goal
+   ⊢ succ (2 + 0) = 3
+     ▔▔▔▔▔▔▔▔▔▔▔▔
+     was 2 + succ 0
+=== add_zero works deep inside the brackets. rw finds the part wherever it is.
+   the rule                               what it says
+   rw [add_zero]                          a + 0 = a
+
+   the goal
+   ⊢ succ 2 = 3
+          ▔
+          was (2 + 0)
+=== Unfold the 3 as well. Both sides are now the same text, and rw finishes with rfl.
+   the rule                               what it says
+   rw [three_eq_succ_two]                 3 = succ 2
+
+   the goal
+   ⊢ succ 2 = succ 2
+              ▔▔▔▔▔▔
+              was 3
+
+   no goals ✓

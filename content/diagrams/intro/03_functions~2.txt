@@ -1,0 +1,41 @@
+title: map, filter and foldl on one belt
+paint: accent = map filter foldl; good = 2 3 4 5 8; dim = 1
+=== Start with [1, 2, 3, 4]. All three tools take a small function and a list.
+                              ┌───┐   ┌───┐   ┌───┐   ┌───┐
+   the list                   │ 1 │   │ 2 │   │ 3 │   │ 4 │
+                              └───┘   └───┘   └───┘   └───┘
+=== map runs the function on every item. The length stays the same.
+                              ┌───┐   ┌───┐   ┌───┐   ┌───┐
+   the list                   │ 1 │   │ 2 │   │ 3 │   │ 4 │
+                              └───┘   └───┘   └───┘   └───┘
+                                ↓       ↓       ↓       ↓
+                              ┌───┐   ┌───┐   ┌───┐   ┌───┐
+   map     (· + 1)            │ 2 │   │ 3 │   │ 4 │   │ 5 │
+                              └───┘   └───┘   └───┘   └───┘
+=== filter keeps the items that pass a test. The kept items are not changed.
+                              ┌───┐   ┌───┐   ┌───┐   ┌───┐
+   the list                   │ 1 │   │ 2 │   │ 3 │   │ 4 │
+                              └───┘   └───┘   └───┘   └───┘
+                                ↓       ↓       ↓       ↓
+                              ┌───┐   ┌───┐   ┌───┐   ┌───┐
+   map     (· + 1)            │ 2 │   │ 3 │   │ 4 │   │ 5 │
+                              └───┘   └───┘   └───┘   └───┘
+                                ↓       ✗       ↓       ✗
+                              ┌───┐           ┌───┐
+   filter  (· % 2 == 0)       │ 2 │           │ 4 │
+                              └───┘           └───┘
+=== foldl carries one running value from left to right. Here it starts at 1 and multiplies.
+                              ┌───┐   ┌───┐   ┌───┐   ┌───┐
+   the list                   │ 1 │   │ 2 │   │ 3 │   │ 4 │
+                              └───┘   └───┘   └───┘   └───┘
+                                ↓       ↓       ↓       ↓
+                              ┌───┐   ┌───┐   ┌───┐   ┌───┐
+   map     (· + 1)            │ 2 │   │ 3 │   │ 4 │   │ 5 │
+                              └───┘   └───┘   └───┘   └───┘
+                                ↓       ✗       ↓       ✗
+                              ┌───┐           ┌───┐
+   filter  (· % 2 == 0)       │ 2 │           │ 4 │
+                              └───┘           └───┘
+                                ↓               ↓
+                           * 2         * 4
+   foldl   (· * ·) 1    1  ──▶  2  ───────────▶ 8

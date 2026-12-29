@@ -1,0 +1,33 @@
+title: Laws of the reals, one index at a time
+paint: goal = ⊢; accent = induction rw apply exact; star = MyReal sequences; good = ✓
+=== The same staircase as for MyRat. At the top, x and y are reals, and you can not look inside.
+   MyReal
+   ⊢ x + y = y + x
+=== Every real is mk of a Cauchy sequence. So take f for x and g for y.
+   MyReal
+   ⊢ x + y = y + x
+     ▼  induction x using MyReal.ind, then y
+   sequences
+   ⊢ mk f hf + mk g hg = mk g hg + mk f hf
+=== Adding reals adds the sequences term by term.
+   MyReal
+   ⊢ x + y = y + x
+     ▼  induction x using MyReal.ind, then y
+   sequences
+   ⊢ mk f hf + mk g hg = mk g hg + mk f hf
+     ▼  rw [add_mk, add_mk]
+   one sequence each side
+   ⊢ mk (fun n => f n + g n) ⋯ = mk (fun n => g n + f n) ⋯
+=== Equal at every index is more than you need, but here it is true. MyRat already knows this law.
+   MyReal
+   ⊢ x + y = y + x
+     ▼  induction x using MyReal.ind, then y
+   sequences
+   ⊢ mk f hf + mk g hg = mk g hg + mk f hf
+     ▼  rw [add_mk, add_mk]
+   one sequence each side
+   ⊢ mk (fun n => f n + g n) ⋯ = mk (fun n => g n + f n) ⋯
+     ▼  apply eq_of_equiv, then apply equiv_of_eq
+   rationals, at each n
+   ⊢ ∀ (n : ℕ), f n + g n = g n + f n
+     exact fun n => MyRat.add_comm _ _  ✓

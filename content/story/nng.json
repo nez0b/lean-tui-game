@@ -1,0 +1,128 @@
+{
+  "course": "nng",
+  "galaxy": {
+    "name": "The Counting Void",
+    "tagline": "Arithmetic, rebuilt from nothing",
+    "palette": "violet"
+  },
+  "opening": [
+    "QED: We have left the last place with numbers in it. Our whole stock is 0, and a way to say \"the next one\".",
+    "QED: No adding, no multiplying, no order. If you want to use a fact here, you prove it first.",
+    "QED: It sounds bleak. It is the cleanest place I know. Nothing down there is true by habit."
+  ],
+  "ending": [
+    "QED: Addition, multiplication, powers, order, and a machine that sorts sums. A handful of axioms, and you built the rest.",
+    "QED: You noticed that some proofs looked alike, whatever the numbers were. That was not an accident.",
+    "LOG: Course set for the galaxy where the numbers are left out."
+  ],
+  "units": {
+    "Tutorial": {
+      "title": "Tutorial World",
+      "planet": "Peano",
+      "biome": "moonrock",
+      "arrive": [
+        "QED: One tool to learn first. `rw [h]` finds the left side of `h` in the goal and puts the right side there.",
+        "QED: By the end of this planet you will have proved that 2 + 2 is 4. I would like that settled."
+      ],
+      "clear": [
+        "QED: 2 + 2 = 4, checked. I will sleep better. I still do not sleep."
+      ]
+    },
+    "Addition": {
+      "title": "Addition World",
+      "planet": "Plusia",
+      "biome": "ocean",
+      "arrive": [
+        "QED: The rules tell you what `a + 0` is. They say nothing about `0 + a`.",
+        "QED: So you prove it, by induction. Then the order of adding, then the brackets. Each one leans on the last."
+      ],
+      "clear": [
+        "QED: Order and brackets no longer matter when you add. They stopped mattering when you proved it."
+      ]
+    },
+    "Multiplication": {
+      "title": "Multiplication World",
+      "planet": "Tessera",
+      "biome": "crystal",
+      "arrive": [
+        "QED: Rows and columns, as far as I can see. Multiplying is adding the same row again.",
+        "QED: Same method as before: unfold one step, find the hypothesis, tidy up."
+      ],
+      "clear": [
+        "QED: Rows, columns, and a proof that turning the grid on its side changes nothing."
+      ]
+    },
+    "Power": {
+      "title": "Power World",
+      "planet": "Exponia",
+      "biome": "lava",
+      "arrive": [
+        "QED: Hot, and it grows quickly. A power is multiplying by the same thing again.",
+        "QED: You will meet `0 ^ 0`. Here it is 1. Do not argue with me about it. Argue with the axiom."
+      ],
+      "clear": [
+        "QED: You squared a sum and kept the middle term. Many have flown home without it."
+      ]
+    },
+    "Implication": {
+      "title": "Implication World",
+      "planet": "Arrowhead",
+      "biome": "storm",
+      "arrive": [
+        "QED: Arrows everywhere. You can follow one forward from what you have, or backward from what you want.",
+        "QED: Also, \"not equal\" is an arrow in disguise. It points at False."
+      ],
+      "clear": [
+        "QED: You reached False on purpose, and only when your facts deserved it."
+      ]
+    },
+    "AdvAddition": {
+      "title": "Advanced Addition",
+      "planet": "Scalepan",
+      "biome": "ice",
+      "arrive": [
+        "QED: Two equal pans on a scale. Take the same weight off both and they stay equal.",
+        "QED: We have no subtraction here. You will have to peel the weights off one at a time."
+      ],
+      "clear": [
+        "QED: Cancelled, with nothing that we do not own. Subtraction can wait outside."
+      ]
+    },
+    "LessOrEqual": {
+      "title": "Less Or Equal World",
+      "planet": "Gapfield",
+      "biome": "desert",
+      "arrive": [
+        "QED: Long shadows, easy to compare. \"At most\" means there is a gap, and you can say what it is.",
+        "QED: So a proof of `x ≤ y` carries a number inside it. Unpack it, or pack one up."
+      ],
+      "clear": [
+        "QED: Every gap accounted for, and any two numbers can now stand in line."
+      ]
+    },
+    "AdvMultiplication": {
+      "title": "Advanced Multiplication",
+      "planet": "Generalis",
+      "biome": "ringed",
+      "arrive": [
+        "QED: Cancelling a factor. Careful: multiply by zero and everything looks equal.",
+        "QED: One proof here will refuse to move until you ask it to prove more. I am not joking. Watch the hypothesis."
+      ],
+      "clear": [
+        "QED: You proved a stronger claim because it was easier. That trick will keep paying, all the way out."
+      ]
+    },
+    "Algorithm": {
+      "title": "Algorithm World",
+      "planet": "Automata",
+      "biome": "gas",
+      "arrive": [
+        "QED: You have shuffled brackets by hand for long enough. Machines work down here.",
+        "QED: Teach `simp` which swaps are allowed, and it sorts the sum for you. It does not get bored. You were about to."
+      ],
+      "clear": [
+        "QED: You built a tool out of your own theorems. This is how the big libraries are made."
+      ]
+    }
+  }
+}

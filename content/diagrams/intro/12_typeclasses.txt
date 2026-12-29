@@ -1,0 +1,44 @@
+title: A type class is a table that Lean looks up
+paint: accent = Describable.describe; accent2 = Nat Bool; good = "yes" ✓; bad = ✗ missing; star = instance
+=== describe has no single definition. Each type can bring its own, and Lean keeps them in a table.
+   #eval Describable.describe 7
+
+
+   ┌─ instances of Describable ─────────────────┐
+   │ type      how to describe it               │
+   │ Nat       s!"the number {n}"               │
+   │ Bool      missing                          │
+   └────────────────────────────────────────────┘
+=== 7 is a Nat, so Lean goes to the Nat row and runs what it finds there. You never name the row.
+   #eval Describable.describe 7
+   7 has type  Nat
+
+   ┌─ instances of Describable ─────────────────┐
+   │ type      how to describe it               │
+   │ Nat       s!"the number {n}"               │ ◀── found ✓
+   │ Bool      missing                          │
+   └────────────────────────────────────────────┘
+
+   prints  "the number 7"
+=== For true, Lean looks for a Bool row. There is none. That is what this error is telling you.
+   #eval Describable.describe true
+   true has type  Bool
+
+   ┌─ instances of Describable ─────────────────┐
+   │ type      how to describe it               │
+   │ Nat       s!"the number {n}"               │
+   │ Bool      missing                          │ ◀── ✗
+   └────────────────────────────────────────────┘
+
+   failed to synthesize instance of type class  Describable Bool
+=== Writing  instance : Describable Bool  adds the row. The same call works now.
+   #eval Describable.describe true
+   true has type  Bool
+
+   ┌─ instances of Describable ─────────────────┐
+   │ type      how to describe it               │
+   │ Nat       s!"the number {n}"               │
+   │ Bool      if b then "yes" else "no"        │ ◀── found ✓
+   └────────────────────────────────────────────┘
+
+   prints  "yes"

@@ -1,0 +1,33 @@
+title: You may scale an inequality by a positive number
+paint: accent = a a*2 a*-2; accent2 = b b*2 b*-2; good = ✓ hb hd; bad = ✗; star = 0
+=== a < b means that a is to the left of b. Here a is 2 and b is 3.
+                                           a    b
+                                           ●    ●
+ ◀─│────│────│────│────│────│────│────│────│────│────│────│────│─▶
+  -6   -5   -4   -3   -2   -1    0    1    2    3    4    5    6
+
+   a < b
+=== Multiply both by 2. They spread out, but keep their order.
+                                                    a*2       b*2
+                                                     ●         ●
+ ◀─│────│────│────│────│────│────│────│────│────│────│────│────│─▶
+  -6   -5   -4   -3   -2   -1    0    1    2    3    4    5    6
+
+   a * 2 < b * 2     ✓
+=== Multiply by -2 instead. Everything crosses 0 and lands mirrored, so the order is reversed.
+ b*-2      a*-2
+   ●         ●
+ ◀─│────│────│────│────│────│────│────│────│────│────│────│────│─▶
+  -6   -5   -4   -3   -2   -1    0    1    2    3    4    5    6
+
+   a * -2 < b * -2   ✗   it is the other way round
+=== So the lemma asks for a proof that the factor is positive. For denominators you always have one.
+                                                    a*2       b*2
+                                                     ●         ●
+ ◀─│────│────│────│────│────│────│────│────│────│────│────│────│─▶
+  -6   -5   -4   -3   -2   -1    0    1    2    3    4    5    6
+
+   Int.mul_lt_mul_of_pos_right :  a < b → 0 < c → a * c < b * c
+
+   hb : 0 < b     hd : 0 < d     come with every fraction
+   MyRat.lt_mk :  mk a b hb < mk c d hd  ↔  a * d < c * b

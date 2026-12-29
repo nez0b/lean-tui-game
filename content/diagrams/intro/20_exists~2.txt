@@ -1,0 +1,30 @@
+title: Opening a ∃ you were given
+paint: goal = ⊢; good = h hw w; star = let; accent = hpq
+=== Now ∃ is something you have. h is a closed pair: some n works, but you can not see which.
+   YOUR BAG                               TO PROVE
+  ┌──────────────────────────────────┐   ┌────────────────┐
+  │ h : ∃ n, P n                     │   │ ⊢ ∃ n, Q n     │
+  │ hpq : ∀ (n : Nat), P n → Q n     │   │                │
+  │                                  │   │                │
+  │                                  │   │                │
+  └──────────────────────────────────┘   └────────────────┘
+=== Open it. You get a name w for the witness, and hw saying that P holds for it.
+   YOUR BAG                               TO PROVE
+  ┌──────────────────────────────────┐   ┌────────────────┐
+  │ h : ∃ n, P n                     │   │ ⊢ ∃ n, Q n     │
+  │ hpq : ∀ (n : Nat), P n → Q n     │   │                │
+  │ w : Nat                          │   │                │
+  │ hw : P w                         │   │                │
+  └──────────────────────────────────┘   └────────────────┘
+
+   let ⟨w, hw⟩ := h
+=== Pack a new pair: the same witness, with a proof of Q instead of P.
+   YOUR BAG                               TO PROVE
+  ┌──────────────────────────────────┐   ┌────────────────┐
+  │ h : ∃ n, P n                     │   │ no goals ✓     │
+  │ hpq : ∀ (n : Nat), P n → Q n     │   │                │
+  │ w : Nat                          │   │                │
+  │ hw : P w                         │   │                │
+  └──────────────────────────────────┘   └────────────────┘
+
+   exact ⟨w, hpq w hw⟩

@@ -1,0 +1,32 @@
+title: apply works backwards
+paint: goal = ⊢; good = hp; accent = f; star = apply exact
+=== You need a Q. There is no Q in the bag, but f can make one out of a P.
+   YOUR BAG                               TO PROVE
+  ┌────────────────┐                     ┌────────────────┐
+  │ hp : P         │                     │ ⊢ Q            │
+  │ f  : P → Q     │                     │                │
+  └────────────────┘                     └────────────────┘
+
+                   ┌─────────┐
+  a P      ──────▶ │    f    │ ──────▶   a Q
+                   └─────────┘
+=== apply f says: "I will use f for the last step". The question becomes: can you feed f?
+   YOUR BAG                               TO PROVE
+  ┌────────────────┐    apply f          ┌────────────────┐
+  │ hp : P         │    ────────────▶    │ ⊢ P            │
+  │ f  : P → Q     │                     │                │
+  └────────────────┘                     └────────────────┘
+
+                   ┌─────────┐
+  a P  ?   ──────▶ │    f    │ ──────▶   a Q  ✓
+                   └─────────┘
+=== Now the goal is something you already have.
+   YOUR BAG                               TO PROVE
+  ┌────────────────┐    exact hp         ┌────────────────┐
+  │ hp : P         │    ────────────▶    │ no goals ✓     │
+  │ f  : P → Q     │                     │                │
+  └────────────────┘                     └────────────────┘
+
+                   ┌─────────┐
+  hp       ──────▶ │    f    │ ──────▶   a Q  ✓
+                   └─────────┘

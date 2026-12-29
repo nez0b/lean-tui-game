@@ -1,0 +1,44 @@
+title: Why f 1 has to be 1
+paint: accent = f.toFun; good = ✓ h; star = 1; accent2 = rw; goal = ⊢
+=== Nobody promised that f sends 1 to 1. The structure only has map_mul. So squeeze it out of that.
+           ┌───────────┐   ┌───────────┐
+   left    │ f.toFun 1 │   │ f.toFun 1 │
+           └───────────┘   └───────────┘
+
+           ┌───────────┐
+   right   │     ?     │
+           └───────────┘
+
+   what is f.toFun 1 * f.toFun 1 ?
+=== map_mul, read backward, folds the two into one. Inside, 1 * 1 is just 1.
+           ┌───────────┐   ┌───────────┐
+   left    │ f.toFun 1 │   │ f.toFun 1 │
+           └───────────┘   └───────────┘
+
+           ┌───────────┐
+   right   │ f.toFun 1 │
+           └───────────┘
+
+   rw [← f.map_mul, mul_one]
+   h : f.toFun 1 * f.toFun 1 = f.toFun 1
+=== Line them up. Both rows start with the same thing, and x * 1 = x fills the empty place.
+           ┌───────────┐   ┌───────────┐
+   left    │ f.toFun 1 │   │ f.toFun 1 │
+           └───────────┘   └───────────┘
+
+           ┌───────────┐   ┌───────────┐
+   right   │ f.toFun 1 │   │     1     │
+           └───────────┘   └───────────┘
+
+   x * x = x * 1     with x = f.toFun 1
+=== Cancel the shared part. In a group, the only x with x * x = x is 1.
+           ┌───────────┐
+   left    │ f.toFun 1 │
+           └───────────┘
+
+           ┌───────────┐
+   right   │     1     │
+           └───────────┘
+
+   mul_right_eq_self (f.toFun 1) (f.toFun 1) h
+   ⊢ f.toFun 1 = 1                            ✓

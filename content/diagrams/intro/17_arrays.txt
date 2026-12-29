@@ -1,0 +1,38 @@
+title: Arrays: numbered boxes, counted from 0
+paint: accent = a b; good = some 20; bad = none ✗; star = 40
+=== Three items, so the size is 3, and the places are 0, 1 and 2. There is no place 3.
+            0       1       2
+         ┌─────┐ ┌─────┐ ┌─────┐
+   a     │ 10  │ │ 20  │ │ 30  │
+         └─────┘ └─────┘ └─────┘
+
+   a.size          3
+=== a[1]? asks politely. The answer is an Option: some 20 if the place exists.
+            0       1       2
+         ┌─────┐ ┌─────┐ ┌─────┐
+   a     │ 10  │ │ 20  │ │ 30  │
+         └─────┘ └─────┘ └─────┘
+                    ↑
+   a[1]?           some 20
+=== Past the end, a[3]? gives none. a[3]! skips the question, and reports an error when it runs.
+            0       1       2       3
+         ┌─────┐ ┌─────┐ ┌─────┐
+   a     │ 10  │ │ 20  │ │ 30  │    ✗
+         └─────┘ └─────┘ └─────┘
+
+   a[3]?           none
+   a[3]!           index out of bounds
+=== push gives you a longer array. The name a still means the old one, so keep the result.
+            0       1       2
+         ┌─────┐ ┌─────┐ ┌─────┐
+   a     │ 10  │ │ 20  │ │ 30  │
+         └─────┘ └─────┘ └─────┘
+
+   let b := a.push 40
+
+         ┌─────┐ ┌─────┐ ┌─────┐ ┌─────┐
+   b     │ 10  │ │ 20  │ │ 30  │ │ 40  │
+         └─────┘ └─────┘ └─────┘ └─────┘
+
+   a.size          3
+   b.size          4

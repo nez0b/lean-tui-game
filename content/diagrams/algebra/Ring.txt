@@ -1,0 +1,45 @@
+title: Why 0 * a is 0, when no axiom says so
+paint: star = 0; good = h ✓; accent2 = rw
+=== 0 is defined by adding: 0 + a = a. The axioms never say what 0 * a is. Start with two copies of it.
+           ┌─────────┐  ┌─────────┐
+   left    │  0 * a  │  │  0 * a  │
+           └─────────┘  └─────────┘
+
+           ┌─────────┐
+   right   │    ?    │
+           └─────────┘
+
+   what is 0 * a + 0 * a ?
+=== Distributivity is the only bridge between + and *. Read backward, it packs both copies into one product.
+           ┌──────────────────────┐
+   left    │     (0 + 0) * a      │
+           └──────────────────────┘
+
+           ┌─────────┐
+   right   │    ?    │
+           └─────────┘
+
+   rw [← Ring.right_distrib]
+   0 * a + 0 * a   becomes   (0 + 0) * a
+=== But 0 + 0 is 0. So two copies equal one copy, and one copy is one copy plus 0.
+           ┌─────────┐  ┌─────────┐
+   left    │  0 * a  │  │  0 * a  │
+           └─────────┘  └─────────┘
+
+           ┌─────────┐  ┌─────────┐
+   right   │  0 * a  │  │    0    │
+           └─────────┘  └─────────┘
+
+   rw [Ring.add_zero, Ring.add_zero]
+   h : 0 * a + 0 * a = 0 * a + 0
+=== Cancel what they share. What is left says 0 * a = 0.
+                        ┌─────────┐
+   left                 │  0 * a  │
+                        └─────────┘
+
+                        ┌─────────┐
+   right                │    0    │
+                        └─────────┘
+
+   add_left_cancel (0 * a) (0 * a) 0 h
+   0 * a = 0  ✓

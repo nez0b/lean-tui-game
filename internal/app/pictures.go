@@ -84,18 +84,12 @@ func (s *slides) draw(a *App, c *tui.Canvas) {
 			if i < len(s.old) {
 				was = s.old[i]
 			}
-			if was == line {
-				continue
-			}
 			o, n := []rune(was), []rune(line)
-			from, to := 0, len(n) // the changed middle of the line
-			for from < len(o) && from < to && o[from] == n[from] {
-				from++
+			for x, r := range n {
+				if r != ' ' && (x >= len(o) || o[x] != r) {
+					pic.Sub(x, i, 1, 1).Tint(glow)
+				}
 			}
-			for k := 1; k <= len(o)-from && k <= len(n)-from && o[len(o)-k] == n[len(n)-k]; k++ {
-				to = len(n) - k
-			}
-			pic.Sub(from, i, to-from, 1).Tint(glow)
 		}
 	}
 	// One mark per frame, grouped by picture.

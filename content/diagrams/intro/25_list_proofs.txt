@@ -1,0 +1,34 @@
+title: List induction: the engine and the rest of the train
+paint: goal = ⊢; good = ih; accent = myAppend; star = x; accent2 = xs
+=== A list is [] or an item x joined to a shorter list xs. So there are two cases to prove.
+   ┌─────┐  ┌─────────────────────┐
+   │  x  │══│         xs          │           x :: xs
+   └─────┘  └─────────────────────┘
+
+   nil           ⊢ myAppend [] [] = []
+
+   cons x xs     ⊢ myAppend (x :: xs) [] = x :: xs
+=== In the cons case, ih already knows the claim for the shorter train xs.
+   ┌─────┐  ┌─────────────────────┐
+   │  x  │══│         xs          │           x :: xs
+   └─────┘  └─────────────────────┘
+
+   ih            myAppend xs [] = xs
+
+   goal          ⊢ myAppend (x :: xs) [] = x :: xs
+=== Unfold myAppend one step. x moves out to the front, and the part ih knows about appears.
+   ┌─────┐        ┌─────────────────────┐
+   │  x  │        │         xs          │     x :: xs
+   └─────┘        └─────────────────────┘
+
+   ih            myAppend xs [] = xs
+
+   rw [myAppend] ⊢ x :: myAppend xs [] = x :: xs
+=== Rewrite with ih. Couple x back on, and both sides are the same train.
+   ┌─────┐  ┌─────────────────────┐
+   │  x  │══│         xs          │           x :: xs
+   └─────┘  └─────────────────────┘
+
+   ih            myAppend xs [] = xs
+
+   rw [ih]       ⊢ x :: xs = x :: xs

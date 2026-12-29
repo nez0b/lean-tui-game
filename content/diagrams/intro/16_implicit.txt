@@ -1,0 +1,56 @@
+title: Lean fills in the slots you leave out
+paint: accent = printTwice; accent2 = Nat; good = 42 ✓; warn = ?; bad = ✗; star = instance
+=== This function has three input slots. The brackets say who fills each one.
+   def printTwice {α : Type} [ToString α] (x : α) : String
+
+   you write:
+
+    {α : Type}        [ToString α]           (x : α)
+   ┌────────────┐    ┌─────────────────┐    ┌────────────────┐
+   │     ?      │    │        ?        │    │       ?        │
+   └────────────┘    └─────────────────┘    └────────────────┘
+   { } Lean          [ ] Lean, by lookup    ( ) you
+=== You fill only the round one.
+   def printTwice {α : Type} [ToString α] (x : α) : String
+
+   you write:   printTwice 42
+
+    {α : Type}        [ToString α]           (x : α)
+   ┌────────────┐    ┌─────────────────┐    ┌────────────────┐
+   │     ?      │    │        ?        │    │       42       │
+   └────────────┘    └─────────────────┘    └────────────────┘
+                                            from you
+=== 42 is a Nat, and x must be an α. So α can only be Nat.
+   def printTwice {α : Type} [ToString α] (x : α) : String
+
+   you write:   printTwice 42
+
+    {α : Type}        [ToString α]           (x : α)
+   ┌────────────┐    ┌─────────────────┐    ┌────────────────┐
+   │    Nat     │    │        ?        │    │       42       │
+   └────────────┘    └─────────────────┘    └────────────────┘
+   worked out                               from you
+=== Now Lean looks up how to print a Nat, and finds an instance. Every slot is full.
+   def printTwice {α : Type} [ToString α] (x : α) : String
+
+   you write:   printTwice 42
+
+    {α : Type}        [ToString α]           (x : α)
+   ┌────────────┐    ┌─────────────────┐    ┌────────────────┐
+   │    Nat     │    │   instance  ✓   │    │       42       │
+   └────────────┘    └─────────────────┘    └────────────────┘
+   worked out        looked up              from you
+
+   result:  "42, 42"
+=== If no instance exists, the lookup fails. Here x is a function, and there is no way to print one.
+   def printTwice {α : Type} [ToString α] (x : α) : String
+
+   you write:   printTwice (fun n : Nat => n)
+
+    {α : Type}        [ToString α]           (x : α)
+   ┌────────────┐    ┌─────────────────┐    ┌────────────────┐
+   │ Nat → Nat  │    │        ✗        │    │   fun n => n   │
+   └────────────┘    └─────────────────┘    └────────────────┘
+   worked out        nothing found          from you
+
+   failed to synthesize instance of type class  ToString (Nat → Nat)

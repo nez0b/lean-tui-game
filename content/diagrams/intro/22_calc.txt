@@ -1,0 +1,34 @@
+title: calc is a row of stepping stones
+paint: accent = a b c d; good = h1 h2 h3; star = <; accent2 = calc
+=== You want to get from a to d. No single fact reaches that far, so go one stone at a time.
+   ┌─────┐
+   │  a  │
+   └─────┘
+
+   calc a
+=== Each line is one hop with its own reason. The _ stands for where the last hop landed.
+   ┌─────┐         ┌─────┐
+   │  a  │    ≤    │  b  │
+   └─────┘         └─────┘
+
+   calc a                  so far
+       _ ≤ b := h1         a ≤ b
+=== Hops of different kinds can be mixed. An = keeps whatever you had so far.
+   ┌─────┐         ┌─────┐         ┌─────┐
+   │  a  │    ≤    │  b  │    =    │  c  │
+   └─────┘         └─────┘         └─────┘
+
+   calc a                  so far
+       _ ≤ b := h1         a ≤ b
+       _ = c := h2         a ≤ c
+=== One strict hop makes the whole trip strict. calc proves exactly a < d.
+   ┌─────┐         ┌─────┐         ┌─────┐         ┌─────┐
+   │  a  │    ≤    │  b  │    =    │  c  │    <    │  d  │
+   └─────┘         └─────┘         └─────┘         └─────┘
+
+   calc a                  so far
+       _ ≤ b := h1         a ≤ b
+       _ = c := h2         a ≤ c
+       _ < d := h3         a < d
+
+   if the goal was a ≤ d, finish with:  Nat.le_of_lt

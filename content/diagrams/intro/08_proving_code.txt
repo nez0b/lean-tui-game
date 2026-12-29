@@ -1,0 +1,50 @@
+title: rfl means: both sides compute to the same thing
+paint: accent = double rfl; good = ✓; bad = ✗ stuck; star = 6
+=== rfl makes one offer: "run both sides, and I will compare what comes out".
+   double 3 = 6
+
+   left side                      right side
+
+   double 3                       6
+
+
+
+
+
+   rfl  ?
+=== double n is n + n. So the left side runs all the way down to 6. The two sides match.
+   double 3 = 6
+
+   left side                      right side
+
+   double 3                       6
+   ↓
+   3 + 3
+   ↓
+   6
+
+   rfl  ✓
+=== Letters are fine if the rule still applies. + looks at its right input, sees 0, and stops at n.
+   n + 0 = n
+
+   left side                      right side
+
+   n + 0                          n
+   ↓
+   n
+
+
+
+   rfl  ✓
+=== Here the right input of + is n, which could be anything. The left side is stuck, so rfl fails.
+   0 + n = n
+
+   left side                      right side
+
+   0 + n   stuck                  n
+
+
+
+
+
+   rfl  ✗      use omega, or a proof by induction

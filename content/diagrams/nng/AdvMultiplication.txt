@@ -1,0 +1,42 @@
+title: generalizing c keeps a slot open in hd
+paint: goal = ⊢; good = h2 ✓; bad = ✗ stuck; accent = hd; star = generalizing; warn = c
+=== Plain induction on b. c was fixed first, and it turned out to be succ e. So hd is about succ e.
+   induction b using MyNat.rec' with
+
+   hd  :  a * d = a * succ e → d = succ e
+
+   you have       h2 : a * d = a * e
+
+   hd wants            a * d = a * succ e
+
+   ⊢ succ d = succ e
+=== Peeling one a off each side gives h2, about e. hd only talks about succ e. The two never meet.
+   induction b using MyNat.rec' with
+
+   hd  :  a * d = a * succ e → d = succ e
+
+   you have       h2 : a * d = a * e
+
+   hd wants            a * d = a * succ e     ✗  stuck
+
+   b stepped down to d, but c did not step down with it
+=== Ask for more: prove it for every c at once. Now c in hd is an open slot, not a fixed number.
+   induction b using MyNat.rec' generalizing c with
+
+   hd  :  ∀ (c : ℕ), a * d = a * c → d = c
+
+   you have       h2 : a * d = a * e
+
+   hd wants            a * d = a * c
+
+   ⊢ succ d = succ e
+=== Put e in the slot and hd wants exactly what you have. The stronger claim was the easier one.
+   induction b using MyNat.rec' generalizing c with
+
+   hd  :  ∀ (c : ℕ), a * d = a * c → d = c
+
+   you have       h2 : a * d = a * e
+
+   hd wants            a * d = a * e          ✓
+
+   hd e h2 : d = e

@@ -1,0 +1,32 @@
+title: A proof of ∃ is a pair: a witness, and a check
+paint: goal = ⊢; good = ✓ 7 rfl; warn = ?; star = refine
+=== "There is an n with n * n = 49." To prove it you fill two slots.
+                                  ⊢ ∃ n, n * n = 49
+
+   witness            proof about that witness
+  ┌─────────────┐    ┌───────────────────────────────┐
+  │      ?      │    │               ?               │
+  └─────────────┘    └───────────────────────────────┘
+=== You choose the witness. The second slot now has a definite question in it, about 7.
+   refine ⟨7, ?_⟩                 ⊢ 7 * 7 = 49
+
+   witness            proof about that witness
+  ┌─────────────┐    ┌───────────────────────────────┐
+  │      7      │    │         7 * 7 = 49  ?         │
+  └─────────────┘    └───────────────────────────────┘
+=== Lean only checks your choice. It does not go looking for a witness for you.
+   rfl                            no goals ✓
+
+   witness            proof about that witness
+  ┌─────────────┐    ┌───────────────────────────────┐
+  │      7      │    │         7 * 7 = 49  ✓         │
+  └─────────────┘    └───────────────────────────────┘
+
+   as one term:  ⟨7, rfl⟩
+=== A bad choice shows up here. The goal is false, so go back and pick another witness.
+   refine ⟨6, ?_⟩                 ⊢ 6 * 6 = 49
+
+   witness            proof about that witness
+  ┌─────────────┐    ┌───────────────────────────────┐
+  │      6      │    │         6 * 6 = 49  ✗         │
+  └─────────────┘    └───────────────────────────────┘

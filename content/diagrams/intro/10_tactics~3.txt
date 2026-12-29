@@ -1,0 +1,42 @@
+title: rw swaps one side of an equation for the other
+paint: goal = ⊢; good = h ha; star = rw; bad = ✗; accent = a; accent2 = b
+=== An equation h : a = b is a rule for swapping. rw [h] reads it left to right.
+   YOUR BAG                       TO PROVE
+  ┌──────────────────────┐       ┌─────────────────────────────┐
+  │ h : a = b            │       │ ⊢ a + 1 = b + 1             │
+  │                      │       │                             │
+  └──────────────────────┘       └─────────────────────────────┘
+
+   rw [h]
+
+   find  a      put  b
+=== Every a in the goal turns into b. Now both sides are the same, so rw closes the goal with rfl.
+   YOUR BAG                       TO PROVE
+  ┌──────────────────────┐       ┌─────────────────────────────┐
+  │ h : a = b            │       │ ⊢ b + 1 = b + 1             │
+  │                      │       │                             │
+  └──────────────────────┘       └─────────────────────────────┘
+
+   rw [h]                         then rfl:  no goals ✓
+
+   find  a      put  b
+=== Direction matters. This goal has no a in it, so rw [h] has nothing to swap.
+   YOUR BAG                       TO PROVE
+  ┌──────────────────────┐       ┌─────────────────────────────┐
+  │ h  : a = b           │       │ ⊢ b + 1 = 5                 │
+  │ ha : a + 1 = 5       │       │                             │
+  └──────────────────────┘       └─────────────────────────────┘
+
+   rw [h]  ✗
+
+   find  a      not there
+=== rw [← h] reads the rule right to left. Now the goal is exactly ha.
+   YOUR BAG                       TO PROVE
+  ┌──────────────────────┐       ┌─────────────────────────────┐
+  │ h  : a = b           │       │ ⊢ a + 1 = 5                 │
+  │ ha : a + 1 = 5       │       │                             │
+  └──────────────────────┘       └─────────────────────────────┘
+
+   rw [← h]                       next:  exact ha
+
+   find  b      put  a

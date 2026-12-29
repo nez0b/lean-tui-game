@@ -1,0 +1,31 @@
+title: No proof that a ≠ 0, no cancelling
+paint: accent = Field.mul_inv_cancel; good = ha ✓; warn = ?; bad = ✗; star = 0
+=== In a group, a * a⁻¹ = 1 came for free. In a field it is a machine with two inputs.
+              ┌────────────────────────────┐
+   a        ─▶│    Field.mul_inv_cancel    │
+              │                            │
+   ?        ─▶│                            │
+              └────────────────────────────┘
+
+   it wants   a       a number
+   and        a ≠ 0   a proof
+=== Hand over both, and you get the equation. The proof is an argument, just like the number.
+              ┌────────────────────────────┐
+   a        ─▶│    Field.mul_inv_cancel    │
+              │                            │ ──▶ a * a⁻¹ = 1  ✓
+   ha       ─▶│                            │
+              └────────────────────────────┘
+
+   ha : a ≠ 0
+
+   Field.mul_inv_cancel a ha : a * a⁻¹ = 1
+=== With 0 there is nothing to put in the second slot. That is the point: 0 * 0⁻¹ is not 1.
+              ┌────────────────────────────┐
+   0        ─▶│    Field.mul_inv_cancel    │
+              │                            │ ──▶ ✗
+   ?        ─▶│                            │
+              └────────────────────────────┘
+
+   Lean does give 0⁻¹ a value, so that ⁻¹ always means something:
+   Field.inv_zero : 0⁻¹ = 0
+   so 0 * 0⁻¹ = 0

@@ -1,0 +1,27 @@
+title: Brackets are a tree. The leaves never move
+paint: goal = ⊢; accent = a b c d; star = rw; good = ✓
+=== With no brackets written, Lean groups from the left: a with b first, d last.
+          a         b         c         d
+          └────┬────┘         │         │
+               └───────┬──────┘         │
+                       └────────┬───────┘
+                                *
+
+   start                ⊢ a * b * c * d = a * (b * (c * d))
+=== mul_assoc turns one joint of the tree. Read the letters across the top: still a, b, c, d.
+          a         b         c         d
+          └────┬────┘         └────┬────┘
+               │                   │
+               └────────┬──────────┘
+                        *
+
+   rw [mul_assoc]       ⊢ a * b * (c * d) = a * (b * (c * d))
+=== Turn it once more and everything leans right. Same letters, same order, other brackets.
+          a         b         c         d
+          │         │         └────┬────┘
+          │         └──────┬───────┘
+          └────────┬───────┘
+                   *
+
+   rw [mul_assoc]       both sides are the same, so rw closes it
+                        no goals ✓

@@ -1,0 +1,34 @@
+title: |x| < y is a band around 0
+paint: accent = x; accent2 = y -y; good = ✓; bad = ✗; star = 0; warn = Abs.abs
+=== |x| < y says that x is closer to 0 than y is. Close on which side? It does not say.
+                        x
+                        ●
+   ◀─────────────│───────────────│───────────────│─────────────▶
+                -y               0               y
+
+   |x| < y
+=== So it is two facts at once: x is right of -y, and x is left of y. That is the band.
+                        x
+                        ●
+   ◀─────────────│═══════════════│═══════════════│─────────────▶
+                -y               0               y
+
+   MyRat.abs_lt :  |x| < y  ↔  -y < x ∧ x < y
+=== Outside the band one of the two fails. Here it is x < y.
+                                                        x
+                                                        ●
+   ◀─────────────│═══════════════│═══════════════│─────────────▶
+                -y               0               y
+
+   -y < x   ✓
+   x < y    ✗
+=== A warning about the screen: you type |x|, but the goal view prints Abs.abs x. Same thing.
+                        x
+                        ●
+   ◀─────────────│═══════════════│═══════════════│─────────────▶
+                -y               0               y
+
+   you type        |x| < y
+   Lean prints     Abs.abs x < y
+
+   MyRat.abs_lt.mp h    turns h : |x| < y into the two facts

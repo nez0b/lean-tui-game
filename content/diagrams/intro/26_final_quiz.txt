@@ -1,0 +1,40 @@
+title: A tree has two smaller trees, so you get two ih
+paint: good = ihl ihr; accent = mirror; star = v; accent2 = l r; goal = ⊢
+=== A node is a value v with a left tree l and a right tree r. Both are smaller than the whole.
+   t          v
+           /     \
+     ┌──────┐   ┌──────┐
+     │  l   │   │  r   │
+     └──────┘   └──────┘
+
+   t = .node l v r
+=== mirror swaps the two sides, and mirrors each one on the inside too.
+   t          v                                   v
+           /     \        mirror               /     \
+     ┌──────┐   ┌──────┐    ──▶    ┌────────────┐   ┌────────────┐
+     │  l   │   │  r   │           │  r.mirror  │   │  l.mirror  │
+     └──────┘   └──────┘           └────────────┘   └────────────┘
+
+   t = .node l v r
+=== The induction hands you two facts, one per smaller tree. ihr is the one people forget.
+   t          v                                   v
+           /     \        mirror               /     \
+     ┌──────┐   ┌──────┐    ──▶    ┌────────────┐   ┌────────────┐
+     │  l   │   │  r   │           │  r.mirror  │   │  l.mirror  │
+     └──────┘   └──────┘           └────────────┘   └────────────┘
+
+   ihl : l.mirror.size = l.size
+   ihr : r.mirror.size = r.size
+
+   ⊢ (l.node v r).mirror.size = (l.node v r).size
+=== With size = l.size + 1 + r.size, unfold and use both facts. Only the order differs now: omega.
+   t          v                                   v
+           /     \        mirror               /     \
+     ┌──────┐   ┌──────┐    ──▶    ┌────────────┐   ┌────────────┐
+     │  l   │   │  r   │           │  r.mirror  │   │  l.mirror  │
+     └──────┘   └──────┘           └────────────┘   └────────────┘
+
+   ihl : l.mirror.size = l.size
+   ihr : r.mirror.size = r.size
+
+   ⊢ r.size + 1 + l.size = l.size + 1 + r.size

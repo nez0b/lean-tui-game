@@ -1,0 +1,32 @@
+title: Where the minus sign rule comes from
+paint: accent = -a; accent2 = a; star = 0; good = ✓; goal = ⊢
+=== Is -a * b the same as -(a * b)? First ask what -(a * b) means: the thing that cancels a * b.
+     ┌───────────┐   ┌───────────┐
+     │   a * b   │   │     ?     │
+     └───────────┘   └───────────┘
+
+   to show
+   a * b + ? = 0
+=== So try -a * b in the empty place, and see whether it cancels.
+     ┌───────────┐   ┌───────────┐
+     │   a * b   │   │  -a * b   │
+     └───────────┘   └───────────┘
+
+   try it
+   ⊢ a * b + -a * b = 0
+=== Distributivity packs them together. Now a and -a are side by side.
+     ┌───────────────────────────┐
+     │       (a + -a) * b        │
+     └───────────────────────────┘
+
+   rw [← Ring.right_distrib]
+   ⊢ (a + -a) * b = 0
+=== a + -a is 0, and 0 * b is 0. It cancels, so it is the negative. The rule was never an axiom.
+     ┌───────────────────────────┐
+     │           0 * b           │
+     └───────────────────────────┘
+
+   rw [add_neg_cancel, zero_mul]
+   no goals ✓
+
+   neg_mul a b : -a * b = -(a * b)

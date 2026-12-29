@@ -1,0 +1,52 @@
+title: A map that respects the operation
+paint: accent = f f.toFun; accent2 = f.map_mul; good = 128 7; star = 3 4
+=== Take f n = 2 ^ n. It carries numbers from G, where the operation is +, to H, where it is ×.
+        G: integers, with +               H: rationals > 0, with ×
+        ┌───────────────┐                 ┌───────────────┐
+        │  3   and   4  │ ── f ──▶        │ 8   and   16  │
+        └───────────────┘                 └───────────────┘
+
+
+
+
+
+
+   f 3 = 8       f 4 = 16
+=== One way round: combine first, in G, then apply f. 3 + 4 is 7, and f 7 is 128.
+        G: integers, with +               H: rationals > 0, with ×
+        ┌───────────────┐                 ┌───────────────┐
+        │  3   and   4  │ ── f ──▶        │ 8   and   16  │
+        └───────────────┘                 └───────────────┘
+                │  add
+                ▼
+        ┌───────────────┐                 ┌───────────────┐
+        │       7       │ ── f ──▶        │      128      │
+        └───────────────┘                 └───────────────┘
+
+   f (3 + 4) = f 7 = 128
+=== The other way: apply f first, then combine in H. 8 × 16 is 128 too. Both paths meet.
+        G: integers, with +               H: rationals > 0, with ×
+        ┌───────────────┐                 ┌───────────────┐
+        │  3   and   4  │ ── f ──▶        │ 8   and   16  │
+        └───────────────┘                 └───────────────┘
+                │  add                            │  multiply
+                ▼                                 ▼
+        ┌───────────────┐                 ┌───────────────┐
+        │       7       │ ── f ──▶        │      128      │
+        └───────────────┘                 └───────────────┘
+
+   f (3 + 4) = f 7 = 128
+   f 3 × f 4 = 8 × 16 = 128
+=== That is all a homomorphism promises. Lean writes * in both groups: left of the = it is that of G, on the right that of H.
+        G: integers, with +               H: rationals > 0, with ×
+        ┌───────────────┐                 ┌───────────────┐
+        │  3   and   4  │ ── f ──▶        │ 8   and   16  │
+        └───────────────┘                 └───────────────┘
+                │  add                            │  multiply
+                ▼                                 ▼
+        ┌───────────────┐                 ┌───────────────┐
+        │       7       │ ── f ──▶        │      128      │
+        └───────────────┘                 └───────────────┘
+
+   f.map_mul a b :
+     f.toFun (a * b) = f.toFun a * f.toFun b

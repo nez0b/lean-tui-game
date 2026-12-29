@@ -1,0 +1,27 @@
+title: byContradiction: assume the opposite, and crash
+paint: goal = ⊢; good = hp h; bad = hnq False; star = apply intro exact
+=== hp gives you P, but h talks about ¬Q and ¬P. Nothing here builds a Q directly.
+   YOUR BAG                               TO PROVE
+  ┌──────────────────────┐               ┌────────────────┐
+  │ h  : ¬Q → ¬P         │               │ ⊢ Q            │
+  │ hp : P               │               │                │
+  │                      │               │                │
+  └──────────────────────┘               └────────────────┘
+=== So suppose Q is false. That adds hnq to the bag, and the new goal is False: find a clash.
+   YOUR BAG                               TO PROVE
+  ┌──────────────────────┐               ┌────────────────┐
+  │ h  : ¬Q → ¬P         │               │ ⊢ False        │
+  │ hp : P               │               │                │
+  │ hnq : ¬Q             │               │                │
+  └──────────────────────┘               └────────────────┘
+
+   apply Classical.byContradiction      then      intro hnq
+=== h hnq is a proof of ¬P, and hp is a proof of P. That is the clash.
+   YOUR BAG                               TO PROVE
+  ┌──────────────────────┐               ┌────────────────┐
+  │ h  : ¬Q → ¬P         │               │ no goals ✓     │
+  │ hp : P               │               │                │
+  │ hnq : ¬Q             │               │                │
+  └──────────────────────┘               └────────────────┘
+
+   exact h hnq hp

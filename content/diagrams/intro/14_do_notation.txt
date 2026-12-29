@@ -1,0 +1,48 @@
+title: do is a railway with a failure track
+paint: accent = ← :=; good = some x y; bad = none; dim = skipped; accent2 = safeDivide
+=== Each step can go wrong. So there are two tracks: the top one carries values, the bottom one none.
+   do
+     let x ← safeDivide 100 5
+     let y ← safeDivide x 4
+     return x + y
+
+  ┌─────────┐           ┌─────────┐          ┌───────┐
+  │ 100 / 5 │═════════▶ │  x / 4  │════════▶ │ x + y │══▶ some …
+  └─────────┘           └─────────┘          └───────┘
+       ↓                     ↓
+       ↓                     ↓
+  none ══════════════════════════════════════════════════▶ none
+=== If a step works, ← takes the number out of some and gives it a name. x is a plain Nat, 20.
+   do
+     let x ← safeDivide 100 5
+     let y ← safeDivide x 4
+     return x + y
+
+  ┌─────────┐           ┌─────────┐          ┌───────┐
+  │ 100 / 5 │══ x ══▶   │  x / 4  │══ y ══▶  │ x + y │══▶ some 25
+  └─────────┘ x is 20   └─────────┘ y is 5   └───────┘
+
+
+  none
+=== Divide by 0 and the train drops to the lower track. The later steps never run.
+   do
+     let x ← safeDivide 100 0
+     let y ← safeDivide x 4
+     return x + y
+
+  ┌─────────┐           ┌─────────┐          ┌───────┐
+  │ 100 / 0 │           │  x / 4  │          │ x + y │
+  └─────────┘           └─────────┘          └───────┘
+       ↓                 skipped              skipped
+       ↓
+  none ══════════════════════════════════════════════════▶ none
+=== A common slip: := does not open the box. With := you are holding the Option, not the number.
+   inside the do block                what x is
+
+     let x ← safeDivide 100 5  ───▶   20         :  Nat
+
+                                      ┌───────┐
+     let x := safeDivide 100 5 ───▶   │  20   │  :  Option Nat
+                                      └───────┘
+
+     safeDivide x 4   works after ←, type mismatch after :=

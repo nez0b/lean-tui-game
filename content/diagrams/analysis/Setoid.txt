@@ -1,0 +1,51 @@
+title: Many fractions, one number
+paint: accent = ● 1/2 2/4 3/6; accent2 = ○ 1/3 2/6; star = num den; good = ✓
+=== A PreRat is a pair: numerator and denominator. As pairs, 1/2, 2/4 and 3/6 are different points.
+     ▲ den
+   6 │       2/6 ○     ● 3/6
+   5 │
+   4 │           ● 2/4
+   3 │ 1/3 ○
+   2 │     ● 1/2
+   1 │
+     └────────────────────── num
+           1     2     3
+=== But they lie on one line through the corner. Same line, same number.
+     ▲ den
+   6 │       2/6 ○     ● 3/6
+   5 │              ·
+   4 │           ● 2/4
+   3 │ 1/3 ○  ·
+   2 │     ● 1/2
+   1 │  ·
+     └────────────────────── num
+           1     2     3
+
+   the dots mark the line of 1/2
+=== Cross-multiplying tests this without dividing. PreRat.r says exactly: same line.
+     ▲ den
+   6 │       2/6 ○     ● 3/6
+   5 │              ·
+   4 │           ● 2/4
+   3 │ 1/3 ○  ·
+   2 │     ● 1/2
+   1 │  ·
+     └────────────────────── num
+           1     2     3
+
+   PreRat.r a b  :=  a.num * b.den = b.num * a.den
+   1/2 and 2/4      1 * 4  =  2 * 2     ✓
+   1/2 and 1/3      1 * 3 and 1 * 2     not the same
+=== The quotient folds each line to a single point. In MyRat, 1/2 = 2/4 is true, with a plain = sign.
+     ▲ den                                           MyRat
+   6 │       2/6 ○     ● 3/6
+   5 │              ·                                  ●  1/2
+   4 │           ● 2/4
+   3 │ 1/3 ○  ·                       ── fold ──▶
+   2 │     ● 1/2                                       ○  1/3
+   1 │  ·
+     └────────────────────── num
+           1     2     3
+
+   MyRat.mk 1 2 ⋯ = MyRat.mk 2 4 ⋯
+   each ⋯ hides a proof that the denominator is positive

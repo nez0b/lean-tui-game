@@ -1,0 +1,41 @@
+title: A namespace is a surname
+paint: accent = area Box.area; good = 12 ✓; bad = ✗; star = open namespace
+=== Inside the walls the function is just called area. Its full name is Box.area.
+  ┌───────────────────────────────────────────┐
+  │ namespace Box                             │
+  │   def area (w h : Nat) : Nat := w * h     │
+  │ end Box                                   │
+  └───────────────────────────────────────────┘
+=== Outside, the short name means nothing to Lean.
+  ┌───────────────────────────────────────────┐
+  │ namespace Box                             │
+  │   def area (w h : Nat) : Nat := w * h     │
+  │ end Box                                   │
+  └───────────────────────────────────────────┘
+
+   #eval area 3 4                    ✗  Unknown identifier `area`
+=== The full name works from anywhere.
+  ┌───────────────────────────────────────────┐
+  │ namespace Box                             │
+  │   def area (w h : Nat) : Nat := w * h     │
+  │ end Box                                   │
+  └───────────────────────────────────────────┘
+
+   #eval area 3 4                    ✗  Unknown identifier `area`
+
+   #eval Box.area 3 4                ✓  12
+=== open Box in lets you use the short name, but only for the one command that follows.
+  ┌───────────────────────────────────────────┐
+  │ namespace Box                             │
+  │   def area (w h : Nat) : Nat := w * h     │
+  │ end Box                                   │
+  └───────────────────────────────────────────┘
+
+   #eval area 3 4                    ✗  Unknown identifier `area`
+
+   #eval Box.area 3 4                ✓  12
+
+   open Box in
+   #eval area 3 4                    ✓  12
+
+   #eval area 3 4                    ✗  Unknown identifier `area`

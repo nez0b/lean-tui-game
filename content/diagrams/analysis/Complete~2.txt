@@ -1,0 +1,35 @@
+title: Opening infinitely many boxes at once
+paint: accent = q; good = ✓ Classical.choose_spec; star = Classical.choose; warn = ?; bad = ✗
+=== For each k there is a rational close to x k. You have a proof of that, so each box is not empty.
+        k = 0          k = 1          k = 2          k = 3
+     ┌──────────┐   ┌──────────┐   ┌──────────┐   ┌──────────┐
+     │  ∃ q  ?  │   │  ∃ q  ?  │   │  ∃ q  ?  │   │  ∃ q  ?  │ …
+     └──────────┘   └──────────┘   └──────────┘   └──────────┘
+
+
+   h : ∀ k, ∃ q, P k q
+=== obtain opens one box, for one k, inside one proof. But you need a whole sequence of them.
+        k = 0          k = 1          k = 2          k = 3
+     ┌──────────┐   ┌──────────┐   ┌──────────┐   ┌──────────┐
+     │    q     │   │  ∃ q  ?  │   │  ∃ q  ?  │   │  ∃ q  ?  │ …
+     └──────────┘   └──────────┘   └──────────┘   └──────────┘
+
+
+   obtain ⟨q, hq⟩ := h 0     q is one number, not a sequence   ✗
+=== Classical.choose takes the witness out of any such proof. Do it for every k and you have a function.
+        k = 0          k = 1          k = 2          k = 3
+     ┌──────────┐   ┌──────────┐   ┌──────────┐   ┌──────────┐
+     │   q 0    │   │   q 1    │   │   q 2    │   │   q 3    │ …
+     └──────────┘   └──────────┘   └──────────┘   └──────────┘
+
+
+   q := fun k => Classical.choose (h k)
+=== choose_spec gives back what was promised about it. You never learn which number it is. You do not need to.
+        k = 0          k = 1          k = 2          k = 3
+     ┌──────────┐   ┌──────────┐   ┌──────────┐   ┌──────────┐
+     │  q 0  ✓  │   │  q 1  ✓  │   │  q 2  ✓  │   │  q 3  ✓  │ …
+     └──────────┘   └──────────┘   └──────────┘   └──────────┘
+
+
+   q := fun k => Classical.choose (h k)
+   fun k => Classical.choose_spec (h k)  :  ∀ k, P k (q k)

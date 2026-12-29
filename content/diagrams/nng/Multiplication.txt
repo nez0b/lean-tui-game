@@ -1,0 +1,34 @@
+title: Multiplication is rows of dots
+paint: accent = ●; accent2 = ○; star = ◆; good = mul_succ mul_add
+=== a * 3 is three rows with a dots in each. Here a is 4, so there are 12 dots.
+     a = 4 per row
+     ●  ●  ●  ●
+     ●  ●  ●  ●           a * 3
+     ●  ●  ●  ●
+=== One more row means a more dots. That sentence is the axiom mul_succ.
+     a = 4 per row
+     ●  ●  ●  ●
+     ●  ●  ●  ●           a * 3
+     ●  ●  ●  ●
+     ◆  ◆  ◆  ◆           + a
+
+   mul_succ      a * succ b = a * b + a
+=== Five rows can be cut into 3 rows and 2 rows. No dot is lost, so the two counts agree.
+     a = 4 per row
+     ●  ●  ●  ●
+     ●  ●  ●  ●           a * 3
+     ●  ●  ●  ●
+     ○  ○  ○  ○           a * 2       together:  a * (3 + 2)
+     ○  ○  ○  ○
+
+   mul_add       a * (b + c) = a * b + a * c
+=== The step case adds one row to the lower block. The picture is the same, one row taller.
+     a = 4 per row
+     ●  ●  ●  ●
+     ●  ●  ●  ●           a * b
+     ●  ●  ●  ●
+     ○  ○  ○  ○           a * d       together:  a * (b + succ d)
+     ○  ○  ○  ○
+     ◆  ◆  ◆  ◆           + a
+
+   hd covers the first rows. mul_succ covers the ◆ row.

@@ -35,13 +35,13 @@
 │   (n + 1)                                                ┃ ││ 63     sorry                                                                 ││                                                        │
 │ • hleft q' and hright p', the limits of the two sides    ┃ ││ 64   sorry                                                                   ││                                                        │
 │   (prepared for you)                                     ┃ ││ 65                                                                           ││                                                        │
-│ • `le_of_tendsto_of_tendsto' : Tendsto a l (𝓝 x) →       ┃ ││                                                                              ││                                                        │
-│   Tendsto b l (𝓝 y) →                                    ┃ ││                                                                              ││                                                        │
+│ • le_of_tendsto_of_tendsto' : Tendsto a l (𝓝 x) →        ┃ ││                                                                              ││                                                        │
+│   Tendsto b l (𝓝 y) → (∀ n, a n ≤ b n) → x ≤ y           ┃ ││                                                                              ││                                                        │
+│ • hz.1 : z.1 ∈ stdSimplex ℝ ι and hz.2 : z.2 ∈           ┃ ││                                                                              ││                                                        │
+│   stdSimplex ℝ κ                                         ┃ ││                                                                              ││                                                        │
 │                                                          ┃ ││                                                                              ││                                                        │
-│ ▎ (∀ n, a n ≤ b n) → x ≤ y`                              │ ││                                                                              ││                                                        │
-│                                                          │ ││                                                                              ││                                                        │
-│ • hz.1 : z.1 ∈ stdSimplex ℝ ι and hz.2 : z.2 ∈           │ ││                                                                              ││                                                        │
-│   stdSimplex ℝ κ                                         │ ││                                                                              ││                                                        │
+│ The only assumption is that each player has at least one ┃ ││                                                                              ││                                                        │
+│ move.                                                    │ ││                                                                              ││                                                        │
 │                                                          │ ││                                                                              ││                                                        │
 ╰────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────╯
  ╭──┴──╮

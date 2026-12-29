@@ -1,0 +1,34 @@
+title: A name, a type, a value
+paint: accent = moons; good = 7 ✓; bad = "seven" ✗ String; warn = … sorry; accent2 = Nat
+=== A definition is a labelled slot. It has a name, a type, and a value of that type.
+   def moons : Nat := …
+
+   ┌──────────────────────────┐
+   │ name    moons            │
+   │ type    Nat              │
+   │ value   …                │   only a Nat may go in here
+   └──────────────────────────┘
+=== sorry fills any slot for now. The file still checks, but Lean warns you that a hole is left.
+   def moons : Nat := sorry
+
+   ┌──────────────────────────┐
+   │ name    moons            │
+   │ type    Nat              │   Lean warns:
+   │ value   sorry            │   declaration uses `sorry`
+   └──────────────────────────┘
+=== Now try a String. The value is fine by itself, but it is the wrong shape for this slot.
+   def moons : Nat := "seven"
+
+   ┌──────────────────────────┐
+   │ name    moons            │
+   │ type    Nat              │
+   │ value   …                │   ✗ ◀───  "seven"  :  String
+   └──────────────────────────┘            Type mismatch
+=== A Nat fits. Most errors you will meet are this one: right idea, wrong shape.
+   def moons : Nat := 7
+
+   ┌──────────────────────────┐
+   │ name    moons            │
+   │ type    Nat              │
+   │ value   7                │   ✓ ◀───  7  :  Nat
+   └──────────────────────────┘

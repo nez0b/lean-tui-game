@@ -1,0 +1,33 @@
+title: Three floors down, and grind waits at the bottom
+paint: goal = ⊢; star = MyRat fractions integers; accent = rw induction grind; good = ✓
+=== x and y are opaque: points of the quotient. There is no numerator to look at, so nothing computes.
+   MyRat
+   ⊢ x + y = y + x
+=== Every rational is mk of something. induction with ind hands you those parts. No smaller case, no ladder.
+   MyRat
+   ⊢ x + y = y + x
+     ▼  induction x using ind, then y
+   fractions
+   ⊢ mk a b hb + mk c d hd = mk c d hd + mk a b hb
+=== add_mk does the school rule for adding fractions, once for each + sign. The ⋯ hides a positivity proof.
+   MyRat
+   ⊢ x + y = y + x
+     ▼  induction x using ind, then y
+   fractions
+   ⊢ mk a b hb + mk c d hd = mk c d hd + mk a b hb
+     ▼  rw [add_mk, add_mk]
+   one fraction each side
+   ⊢ mk (a * d + c * b) (b * d) ⋯ = mk (c * b + a * d) (d * b) ⋯
+=== mk_eq cross-multiplies, and you are among plain integers. grind knows that kind of algebra.
+   MyRat
+   ⊢ x + y = y + x
+     ▼  induction x using ind, then y
+   fractions
+   ⊢ mk a b hb + mk c d hd = mk c d hd + mk a b hb
+     ▼  rw [add_mk, add_mk]
+   one fraction each side
+   ⊢ mk (a * d + c * b) (b * d) ⋯ = mk (c * b + a * d) (d * b) ⋯
+     ▼  rw [mk_eq]
+   integers
+   ⊢ (a * d + c * b) * (d * b) = (c * b + a * d) * (b * d)
+     grind  ✓

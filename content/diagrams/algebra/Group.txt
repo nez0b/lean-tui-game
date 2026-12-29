@@ -1,0 +1,57 @@
+title: To cancel a, put a⁻¹ next to it
+paint: good = h h2; accent = a; accent2 = a⁻¹; star = 1; dim = rw
+=== You know a * b = a * c, and you want b = c. There is no "divide" yet, but a has an inverse.
+                    ┌─────┐   ┌─────┐
+   left             │  a  │   │  b  │
+                    └─────┘   └─────┘
+
+                    ┌─────┐   ┌─────┐
+   right            │  a  │   │  c  │
+                    └─────┘   └─────┘
+
+   given
+   h  : a * b = a * c
+=== Multiply both sides by a⁻¹ on the left. It has to be the same side for both.
+          ┌─────┐   ┌─────┐   ┌─────┐
+   left   │ a⁻¹ │   │  a  │   │  b  │
+          └─────┘   └─────┘   └─────┘
+
+          ┌─────┐   ┌─────┐   ┌─────┐
+   right  │ a⁻¹ │   │  a  │   │  c  │
+          └─────┘   └─────┘   └─────┘
+
+   have h2 : a⁻¹ * (a * b) = a⁻¹ * (a * c) := by rw [h]
+   h2 : a⁻¹ * (a * b) = a⁻¹ * (a * c)
+=== They touch, but the brackets still pair a with b. Regroup so that a⁻¹ and a are together.
+          ┌─────┐   ┌─────┐   ┌─────┐
+   left   │ a⁻¹ │   │  a  │   │  b  │
+          └─────┘   └─────┘   └─────┘
+
+          ┌─────┐   ┌─────┐   ┌─────┐
+   right  │ a⁻¹ │   │  a  │   │  c  │
+          └─────┘   └─────┘   └─────┘
+
+   rw [← mul_assoc, ← mul_assoc] at h2
+   h2 : a⁻¹ * a * b = a⁻¹ * a * c           (a⁻¹ * a) goes first
+=== Now a⁻¹ * a is 1, on both sides.
+                    ┌─────┐   ┌─────┐
+   left             │  1  │   │  b  │
+                    └─────┘   └─────┘
+
+                    ┌─────┐   ┌─────┐
+   right            │  1  │   │  c  │
+                    └─────┘   └─────┘
+
+   rw [Group.inv_mul_cancel] at h2
+   h2 : 1 * b = 1 * c
+=== And 1 disappears. Insert, regroup, cancel: nearly every proof on this planet is those three moves.
+                              ┌─────┐
+   left                       │  b  │
+                              └─────┘
+
+                              ┌─────┐
+   right                      │  c  │
+                              └─────┘
+
+   rw [one_mul, one_mul] at h2
+   h2 : b = c

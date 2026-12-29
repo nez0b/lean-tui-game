@@ -1,0 +1,40 @@
+title: An "or" you have splits the road
+paint: goal = ⊢; good = h hp hq ✓; accent = f g; star = cases inl inr
+=== h says P or Q, but not which. You have to be ready for both.
+   h : P ∨ Q      f : P → R      g : Q → R            ⊢ R
+=== cases h makes one goal for each side. Each lane gets its own fact, and the same goal R.
+   h : P ∨ Q      f : P → R      g : Q → R            ⊢ R
+
+                             cases h with
+                                 │
+               ┌─────────────────┴─────────────────┐
+               ▼                                   ▼
+    ┌─ | inl hp => ────────┐            ┌─ | inr hq => ────────┐
+    │ hp : P               │            │ hq : Q               │
+    │                      │            │                      │
+    │ ⊢ R                  │            │ ⊢ R                  │
+    └──────────────────────┘            └──────────────────────┘
+=== In the left lane you have a P. f turns it into R.
+   h : P ∨ Q      f : P → R      g : Q → R            ⊢ R
+
+                             cases h with
+                                 │
+               ┌─────────────────┴─────────────────┐
+               ▼                                   ▼
+    ┌─ | inl hp => ────────┐            ┌─ | inr hq => ────────┐
+    │ hp : P               │            │ hq : Q               │
+    │ exact f hp           │            │                      │
+    │ no goals ✓           │            │ ⊢ R                  │
+    └──────────────────────┘            └──────────────────────┘
+=== In the right lane you have a Q, so use g. Both lanes arrive, so R holds either way.
+   h : P ∨ Q      f : P → R      g : Q → R            ⊢ R
+
+                             cases h with
+                                 │
+               ┌─────────────────┴─────────────────┐
+               ▼                                   ▼
+    ┌─ | inl hp => ────────┐            ┌─ | inr hq => ────────┐
+    │ hp : P               │            │ hq : Q               │
+    │ exact f hp           │            │ exact g hq           │
+    │ no goals ✓           │            │ no goals ✓           │
+    └──────────────────────┘            └──────────────────────┘

@@ -1,0 +1,32 @@
+title: a ≠ 5 is a machine that turns a = 5 into False
+paint: goal = ⊢; good = h; bad = False; accent = hne; star = apply exact
+=== ≠ hides an arrow. a ≠ 5 means a = 5 → False, so a proof of it is a function.
+   YOUR BAG                               TO PROVE
+  ┌──────────────────────────┐           ┌────────────────┐
+  │ h   : a = 5              │           │ ⊢ False        │
+  │ hne : a ≠ 5              │           │                │
+  └──────────────────────────┘           └────────────────┘
+
+                 ┌─────────┐
+  a = 5  ──────▶ │   hne   │ ──────▶     False
+                 └─────────┘
+=== The goal False looks hopeless, but hne makes a False. So work backward through it.
+   YOUR BAG                               TO PROVE
+  ┌──────────────────────────┐           ┌────────────────┐
+  │ h   : a = 5              │ apply hne │ ⊢ a = 5        │
+  │ hne : a ≠ 5              │           │                │
+  └──────────────────────────┘           └────────────────┘
+
+                 ┌─────────┐
+  a = 5  ──────▶ │   hne   │ ──────▶     False
+                 └─────────┘
+=== And that is h. When the goal is False, look for a ≠ in your bag and something to feed it.
+   YOUR BAG                               TO PROVE
+  ┌──────────────────────────┐           ┌────────────────┐
+  │ h   : a = 5              │ exact h   │ no goals ✓     │
+  │ hne : a ≠ 5              │           │                │
+  └──────────────────────────┘           └────────────────┘
+
+                 ┌─────────┐
+  a = 5  ──────▶ │   hne   │ ──────▶     False
+                 └─────────┘

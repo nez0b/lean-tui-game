@@ -1,0 +1,24 @@
+title: An accumulator carries the answer down
+paint: accent = go; good = 0 1 3 6; star = acc
+=== Another way to add up [1, 2, 3]: carry the total so far as a second input, acc.
+   call                 acc       how
+
+   go [1, 2, 3]         0         start
+=== Take one item off the list and add it to acc. Nothing is left waiting behind.
+   call                 acc       how
+
+   go [1, 2, 3]         0         start
+   ↓                    ↓
+   go [2, 3]            1         0 + 1
+   ↓                    ↓
+   go [3]               3         1 + 2
+=== When the list is empty, acc already holds the answer. No folding back.
+   call                 acc       how
+
+   go [1, 2, 3]         0         start
+   ↓                    ↓
+   go [2, 3]            1         0 + 1
+   ↓                    ↓
+   go [3]               3         1 + 2
+   ↓                    ↓
+   go []                6         3 + 3   ───▶  answer  6

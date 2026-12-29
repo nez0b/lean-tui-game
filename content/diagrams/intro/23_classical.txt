@@ -1,0 +1,35 @@
+title: em: a fork you get for free
+paint: goal = ⊢; good = hp hn ✓; warn = ?; star = Classical.em; accent = h1 h2
+=== Q holds if P is true, and also if P is false. But h1 and h2 each want a proof first.
+   h1 : P → Q       h2 : ¬P → Q                       ⊢ Q
+
+   to build  P ∨ ¬P  by hand you need one of:
+
+   Or.inl ?      a proof of P
+   Or.inr ?      a proof of ¬P
+
+   and nobody has told you which
+=== Classical.em P  is a ready-made proof of P ∨ ¬P. It does not say which side is true.
+   h1 : P → Q       h2 : ¬P → Q                       ⊢ Q
+
+                      cases Classical.em P with
+                                 │
+               ┌─────────────────┴─────────────────┐
+               ▼                                   ▼
+    ┌─ | inl hp => ────────┐            ┌─ | inr hn => ────────┐
+    │ hp : P               │            │ hn : ¬P              │
+    │                      │            │                      │
+    │ ⊢ Q                  │            │ ⊢ Q                  │
+    └──────────────────────┘            └──────────────────────┘
+=== It does not have to. Each lane now has the fact it was missing, and both reach Q.
+   h1 : P → Q       h2 : ¬P → Q                       ⊢ Q
+
+                      cases Classical.em P with
+                                 │
+               ┌─────────────────┴─────────────────┐
+               ▼                                   ▼
+    ┌─ | inl hp => ────────┐            ┌─ | inr hn => ────────┐
+    │ hp : P               │            │ hn : ¬P              │
+    │ exact h1 hp          │            │ exact h2 hn          │
+    │ no goals ✓           │            │ no goals ✓           │
+    └──────────────────────┘            └──────────────────────┘

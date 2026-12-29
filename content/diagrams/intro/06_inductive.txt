@@ -1,0 +1,39 @@
+title: Constructors are the only parts in the kit
+paint: accent = .num .add .mul; good = 1 2 3; warn = □
+=== An inductive type lists its parts. Every value is made from these, and from nothing else.
+   the kit for Expr                       what you built
+
+   .num  □         takes a Nat
+
+   .add  □ □       takes 2 Expr
+
+   .mul  □ □       takes 2 Expr
+=== Start small. .num needs only a number, so it can stand alone.
+   the kit for Expr                       what you built
+
+   .num  □         takes a Nat
+
+   .add  □ □       takes 2 Expr
+
+   .mul  □ □       takes 2 Expr           .num      .num
+                                           2         3
+=== .mul has two Expr slots. The two parts you already have fit into them.
+   the kit for Expr                       what you built
+
+   .num  □         takes a Nat
+
+   .add  □ □       takes 2 Expr                .mul
+                                              /    \
+   .mul  □ □       takes 2 Expr           .num      .num
+                                           2         3
+=== .add joins that to one more .num. This tree is 1 + 2 * 3, before anyone calculates it.
+   the kit for Expr                       what you built
+
+   .num  □         takes a Nat            .add
+                                         /    \
+   .add  □ □       takes 2 Expr      .num      .mul
+                                      1       /    \
+   .mul  □ □       takes 2 Expr           .num      .num
+                                           2         3
+
+   .add (.num 1) (.mul (.num 2) (.num 3))

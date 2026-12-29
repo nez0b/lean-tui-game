@@ -1,6 +1,10 @@
 {
   "course": "intro",
-  "galaxy": {"name": "The Kernel Spiral", "tagline": "Where every flight begins", "palette": "cyan"},
+  "galaxy": {
+    "name": "The Kernel Spiral",
+    "tagline": "Where every flight begins",
+    "palette": "cyan"
+  },
   "opening": [
     "QED: Systems up. I am QED, your co-pilot. I check proofs. I do not get tired, and I do not take your word for it.",
     "QED: Out past the last galaxy are results nobody aboard has proved with their own hands. We are going there.",
@@ -8,16 +12,339 @@
   ],
   "ending": [
     "QED: Kernel Spiral, fully charted. You arrived typing `sorry`. You are leaving with proofs.",
-    "LOG: Course set for the next galaxy."
+    "QED: The next galaxy has no arithmetic in it at all. Someone has to build it. I put your name down.",
+    "LOG: Course set for the Natural Number Game."
   ],
   "units": {
+    "00_intro": {
+      "title": "First Contact",
+      "planet": "Sorry",
+      "biome": "moonrock",
+      "arrive": [
+        "QED: This planet is named after a word you will type a lot. `sorry` means \"I owe you a value\".",
+        "QED: Down there you pay the first few debts. Give each slot a value of the type it asks for."
+      ],
+      "clear": [
+        "QED: Debt cleared. Red text is not a verdict on you, Captain. It is Lean saying which shape it wanted."
+      ]
+    },
+    "01_basics": {
+      "title": "Basic Values",
+      "planet": "Truncata",
+      "biome": "ocean",
+      "arrive": [
+        "QED: Numbers, text, true and false. The instruments you will read for the whole trip.",
+        "QED: Mind the floor. On a natural number, `3 - 5` is 0. There is nothing below it to stand on."
+      ],
+      "clear": [
+        "QED: Instruments read clean. You also now know which way down stops."
+      ]
+    },
+    "02_definitions": {
+      "title": "Definitions",
+      "planet": "Nomina",
+      "biome": "desert",
+      "arrive": [
+        "QED: Empty desert, good for putting up signs. `def` gives a thing a name.",
+        "QED: Two scanners on board. `#check` tells you what a thing is. `#eval` tells you what it comes to."
+      ],
+      "clear": [
+        "QED: Named, checked, evaluated. I sleep better when things have labels. I do not sleep."
+      ]
+    },
+    "03_functions": {
+      "title": "Functions",
+      "planet": "Lambda",
+      "biome": "crystal",
+      "arrive": [
+        "QED: Everything here is a machine with slots. Read the type: inputs first, output last.",
+        "QED: Feed a two-slot machine one input and it does not complain. It waits for the other one."
+      ],
+      "clear": [
+        "QED: You handed functions to other functions and nothing exploded. That is most of functional programming."
+      ]
+    },
+    "04_control_flow": {
+      "title": "Control Flow",
+      "planet": "Switchback",
+      "biome": "jungle",
+      "arrive": [
+        "QED: The paths fork. An `if` here is a value, so both branches must end in the same type.",
+        "QED: `match` is stricter. Miss a case and I will not let you leave."
+      ],
+      "clear": [
+        "QED: Every case covered. Later you will do exactly this and call it a proof."
+      ]
+    },
+    "05_structures": {
+      "title": "Structures",
+      "planet": "Fieldstone",
+      "biome": "moonrock",
+      "arrive": [
+        "QED: Supply depot. Values travel in labelled boxes called structures.",
+        "QED: To change one slot, write `with`. You get a new box. The old one stays as it was."
+      ],
+      "clear": [
+        "QED: Boxes packed. Nobody overwrote anything, because nobody can."
+      ]
+    },
+    "06_inductive": {
+      "title": "Inductive Types",
+      "planet": "Constructa",
+      "biome": "crystal",
+      "arrive": [
+        "QED: An inductive type is a complete parts list. If it is not on the list, it can not be built.",
+        "QED: That sounds like a limit. It is the reason you can ever check all the cases."
+      ],
+      "clear": [
+        "QED: You took types apart, case by case. Remember that parts list. Induction is made of it."
+      ]
+    },
+    "07_recursion": {
+      "title": "Recursion",
+      "planet": "Descent",
+      "biome": "lava",
+      "arrive": [
+        "QED: Long way down here. Each call does one step and hands a smaller problem to itself.",
+        "QED: I check that it really gets smaller. A descent that never lands is not something I sign."
+      ],
+      "clear": [
+        "QED: Landed every time. Smaller, smaller, base case. Keep that rhythm."
+      ]
+    },
+    "08_proving_code": {
+      "title": "Proving Facts",
+      "planet": "Reflexa",
+      "biome": "ice",
+      "arrive": [
+        "QED: First proofs. `rfl` says: run both sides and compare.",
+        "QED: It works while both sides can run. When a letter blocks the way, you need a better tool."
+      ],
+      "clear": [
+        "QED: You made claims about code and I believed them. Because I checked."
+      ]
+    },
+    "09_propositions": {
+      "title": "Propositions",
+      "planet": "Curry",
+      "biome": "ringed",
+      "arrive": [
+        "QED: Here is the idea the whole ship runs on. A statement is a type. A proof is a value of that type.",
+        "QED: So \"and\" is a pair, \"or\" is a choice, and \"implies\" is a function. You can already build all three."
+      ],
+      "clear": [
+        "QED: You have been writing proofs since the functions planet. I thought it best not to startle you."
+      ]
+    },
     "10_tactics": {
-      "title": "Tactics", "planet": "Tactica", "biome": "ocean",
+      "title": "Tactics",
+      "planet": "Tactica",
+      "biome": "ocean",
       "arrive": [
         "QED: Until now you wrote proofs whole. Down there, you build them one move at a time.",
         "QED: Watch the goal panel. It always shows what is in your bag and what is left to prove."
       ],
-      "clear": ["QED: You moved, the goal moved. That is the whole game, Captain."]
+      "clear": [
+        "QED: You moved, the goal moved. That is the whole game, Captain."
+      ]
+    },
+    "11_induction": {
+      "title": "Induction",
+      "planet": "Laddermount",
+      "biome": "storm",
+      "arrive": [
+        "QED: One ladder, no top. You can not check every rung.",
+        "QED: You can check that you get on, and that any rung leads to the next. I accept that as payment in full."
+      ],
+      "clear": [
+        "QED: Infinitely many cases, two short proofs. That is a good rate."
+      ]
+    },
+    "12_typeclasses": {
+      "title": "Type Classes",
+      "planet": "Registry",
+      "biome": "gas",
+      "arrive": [
+        "QED: A records office in the clouds. Ask how to print a type and a clerk finds the card for it.",
+        "QED: No card, no service. The error will say it could not synthesize an instance."
+      ],
+      "clear": [
+        "QED: New cards filed. Lean will find them without being told where to look."
+      ]
+    },
+    "13_quiz": {
+      "title": "Quiz: Library Catalog",
+      "planet": "The Archivist",
+      "biome": "storm",
+      "arrive": [
+        "LOG: Large object ahead. It is a library. It is holding position in our path.",
+        "QED: The Archivist guards it. Twenty questions, everything you have seen so far, and no lesson text to lean on.",
+        "QED: Take them one at a time. It has waited a long time. It can wait for you."
+      ],
+      "clear": [
+        "LOG: The Archivist stands aside.",
+        "QED: It asked for your library card. I showed it your proof that the page counts add up."
+      ]
+    },
+    "14_do_notation": {
+      "title": "Do Notation",
+      "planet": "Railhead",
+      "biome": "desert",
+      "arrive": [
+        "QED: Rail country. Each step may fail, and one failure sends the train down the side track.",
+        "QED: `do` lays the rails for you. You write the good path, and the bad one is handled."
+      ],
+      "clear": [
+        "QED: On time, and derailed only where the plan said so."
+      ]
+    },
+    "15_io": {
+      "title": "IO",
+      "planet": "Printfall",
+      "biome": "ocean",
+      "arrive": [
+        "QED: So far nothing you wrote has touched the outside world. `IO` is the airlock.",
+        "QED: An `IO` action is a recipe. Holding a recipe does not cook anything. `main` does the cooking."
+      ],
+      "clear": [
+        "QED: Output received. The outside world is still there. I had no proof until now."
+      ]
+    },
+    "16_implicit": {
+      "title": "Implicit Arguments",
+      "planet": "Hush",
+      "biome": "gas",
+      "arrive": [
+        "QED: Quiet planet. A lot goes unsaid here, and it still arrives.",
+        "QED: Curly brackets: Lean works the argument out. Square brackets: Lean looks it up. Round ones are yours."
+      ],
+      "clear": [
+        "QED: You left things out and were understood. Enjoy it. It is rarer than you think."
+      ]
+    },
+    "17_arrays": {
+      "title": "Arrays",
+      "planet": "Gridlock",
+      "biome": "moonrock",
+      "arrive": [
+        "QED: Numbered crates in neat rows, counted from zero.",
+        "QED: `a[i]?` admits that the crate may not be there. `a[i]!` is confident. I prefer the honest one."
+      ],
+      "clear": [
+        "QED: All crates accounted for, and nobody reached past the end."
+      ]
+    },
+    "18_namespaces": {
+      "title": "Namespaces",
+      "planet": "Surname",
+      "biome": "ringed",
+      "arrive": [
+        "QED: Many people here are called `add`. They get by with surnames.",
+        "QED: Use the full name anywhere, or `open` the family and use first names for a while."
+      ],
+      "clear": [
+        "QED: Everyone has been introduced. You will need this when the libraries get large."
+      ]
+    },
+    "19_quiz2": {
+      "title": "Quiz: Practical Lean",
+      "planet": "The Foreman",
+      "biome": "lava",
+      "arrive": [
+        "LOG: Heat rising. Machinery ahead, and it is running without a crew.",
+        "QED: The Foreman does not care about theorems. It wants working parts: failure tracks, loops, arrays, names.",
+        "QED: Six jobs. The shift ends when all six run."
+      ],
+      "clear": [
+        "LOG: The Foreman signs off the shift.",
+        "QED: It offered you a job. I told it you had proofs to get to."
+      ]
+    },
+    "20_exists": {
+      "title": "Existential Proofs",
+      "planet": "Witness",
+      "biome": "desert",
+      "arrive": [
+        "QED: On this world, saying that something exists is not enough. You must bring one.",
+        "QED: A proof of `∃` is a pair: the thing itself, and a check that it does the job."
+      ],
+      "clear": [
+        "QED: You produced your witnesses, and each of them held up."
+      ]
+    },
+    "21_cases_have": {
+      "title": "Cases and Have",
+      "planet": "Forkwater",
+      "biome": "jungle",
+      "arrive": [
+        "QED: The river splits. If all you know is \"this or that\", you have to survive both.",
+        "QED: `cases` takes each branch in turn. `have` drops a marker so you can use a fact again later."
+      ],
+      "clear": [
+        "QED: Both branches explored, and no crew left behind in the second one."
+      ]
+    },
+    "22_calc": {
+      "title": "Calculation Chains",
+      "planet": "Causeway",
+      "biome": "ocean",
+      "arrive": [
+        "QED: A row of stones across the water. Each hop needs its own reason.",
+        "QED: `calc` is the closest Lean gets to how you write on a whiteboard. You will use it for every bound."
+      ],
+      "clear": [
+        "QED: You crossed, and anyone can follow the stones back."
+      ]
+    },
+    "23_classical": {
+      "title": "Classical Logic",
+      "planet": "Either",
+      "biome": "ringed",
+      "arrive": [
+        "QED: Two faces, one planet. Either P or not P, and nobody has to say which.",
+        "QED: So far your proofs built what they claimed. This one is a loan from classical logic, and I allow it."
+      ],
+      "clear": [
+        "QED: You argued by contradiction, and the only thing that broke was the assumption."
+      ]
+    },
+    "24_nat_proofs": {
+      "title": "Nat Proofs",
+      "planet": "Gauss",
+      "biome": "crystal",
+      "arrive": [
+        "QED: `omega` settles linear arithmetic here in one breath.",
+        "QED: Multiply two unknowns and it goes quiet. Then it is you, induction, and an old story about a schoolboy."
+      ],
+      "clear": [
+        "QED: The sum from 1 to n, for every n. A child is said to have found it. You made it official."
+      ]
+    },
+    "25_list_proofs": {
+      "title": "List Proofs",
+      "planet": "Caboose",
+      "biome": "jungle",
+      "arrive": [
+        "QED: Trains again. A list is an engine and a shorter train, and that is all the induction you need.",
+        "QED: Prove it for the empty train. Then prove that adding an engine does no harm."
+      ],
+      "clear": [
+        "QED: Every train, any length. Nothing fell off the end."
+      ]
+    },
+    "26_final_quiz": {
+      "title": "Final Quiz",
+      "planet": "The Arborist",
+      "biome": "ice",
+      "arrive": [
+        "LOG: Something is growing across the only way out. It branches.",
+        "QED: The Arborist keeps binary trees. Every branch holds a smaller tree, so every proof gives you two hypotheses.",
+        "QED: Everything you know goes into this one. I will be here. I will also be checking."
+      ],
+      "clear": [
+        "LOG: The way is open. Leaving the Kernel Spiral.",
+        "QED: Trees mirrored, measured and proved. You can fly now, Captain. I have it in writing."
+      ]
     }
   }
 }

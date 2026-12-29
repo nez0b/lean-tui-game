@@ -1,0 +1,42 @@
+title: Natural numbers stop at zero
+paint: accent = ◆; bad = ✗ wall; good = 0; star = -2; warn = dropped
+=== Subtraction is walking left. Start at 3, and take 5 steps.
+   3 - 5
+
+
+                                              start
+                                              ◆
+                      ○───────○───────○───────○───────○───────○
+                      0       1       2       3       4       5
+
+                      steps left:  5
+=== Three steps bring you to 0.
+   3 - 5
+
+                          3       2       1
+                      ◀───────◀───────◀───────
+                      ◆
+                      ○───────○───────○───────○───────○───────○
+                      0       1       2       3       4       5
+
+                      steps left:  2
+=== There is no Nat below 0. The last two steps are dropped, with no error.
+   3 - 5  =  0
+
+
+
+                      ◆
+                   ✗  ○───────○───────○───────○───────○───────○
+                wall  0       1       2       3       4       5
+
+                      steps left:  2   dropped
+=== Int has no wall. Say which type you mean, and the same walk ends at -2.
+   (3 - 5 : Int)  =  -2
+
+          5       4       3       2       1
+      ◀───────◀───────◀───────◀───────◀───────
+      ◆
+      ○───────○───────○───────○───────○───────○───────○───────○
+     -2      -1       0       1       2       3       4       5
+
+                      steps left:  0

@@ -1,0 +1,32 @@
+title: A power is a chain of factors
+paint: accent = a; star = pow_succ pow_zero; good = pow_add 1; accent2 = ×
+=== a ^ 3 is three copies of a, multiplied. The exponent counts the copies.
+   ┌───┐   ┌───┐   ┌───┐
+   │ a │ × │ a │ × │ a │
+   └───┘   └───┘   └───┘
+
+   a ^ 3
+=== One more in the exponent is one more copy, joined on the right. That is pow_succ.
+   ┌───┐   ┌───┐   ┌───┐   ┌───┐
+   │ a │ × │ a │ × │ a │ × │ a │
+   └───┘   └───┘   └───┘   └───┘
+
+   a ^ 3                 × a
+
+   pow_succ      m ^ succ n = m ^ n * m
+=== Join a chain of 3 to a chain of 2 and you have a chain of 5. So exponents add.
+   ┌───┐   ┌───┐   ┌───┐   ┌───┐   ┌───┐
+   │ a │ × │ a │ × │ a │ × │ a │ × │ a │
+   └───┘   └───┘   └───┘   └───┘   └───┘
+
+   a ^ 3                   a ^ 2
+
+   pow_add       a ^ (m + n) = a ^ m * a ^ n
+=== The empty chain has to be 1: joining it on must change nothing. That is why 0 ^ 0 = 1 too.
+   ┌───┐   ┌───┐   ┌───┐
+   │ a │ × │ a │ × │ a │ ×  1
+   └───┘   └───┘   └───┘
+
+   a ^ 3                    a ^ 0
+
+   pow_zero      m ^ 0 = 1

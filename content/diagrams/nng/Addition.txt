@@ -1,0 +1,28 @@
+title: Dig until the hypothesis shows up
+paint: goal = ⊢; good = hd ✓; accent = succ; star = rw
+=== Step case of 0 + n = n. hd is about 0 + d, but the goal is about 0 + succ d. Not a match yet.
+  ┌─ you already have ─────────┐
+  │ hd : 0 + d = d             │
+  └────────────────────────────┘
+
+   start                ⊢ 0 + succ d = succ d
+                          ▔▔▔▔▔▔▔▔▔▔
+                          hd does not fit here
+=== add_succ pulls the succ out. Now 0 + d is sitting there by itself, exactly as in hd.
+  ┌─ you already have ─────────┐
+  │ hd : 0 + d = d             │
+  └────────────────────────────┘
+
+   rw [add_succ]        ⊢ succ (0 + d) = succ d
+                                ▔▔▔▔▔
+                                hd fits here
+=== hd says 0 + d is d, so swap it. Most induction steps are this: unfold once, then use hd.
+  ┌─ you already have ─────────┐
+  │ hd : 0 + d = d             │
+  └────────────────────────────┘
+
+   rw [hd]              ⊢ succ d = succ d
+                               ▔
+                               was (0 + d)
+
+   same on both sides, so no goals ✓

@@ -1,0 +1,55 @@
+title: A statement is a type. A proof is a value of it.
+paint: accent = f Or.inl Or.inr; good = hp hq rfl True.intro 5; bad = nothing; accent2 = Nat
+=== 5 is a value of type Nat. In the same way, a proof is a value whose type is the statement.
+    5  :  Nat                        rfl  :  1 + 1 = 2
+
+    5 shows that Nat has a value     rfl shows that 1 + 1 = 2
+                                     has a proof
+=== True has a proof you can always write down. False has none, and that is what makes it false.
+    5  :  Nat                        rfl  :  1 + 1 = 2
+
+  ┌─ True and False ────────────┐
+  │ True.intro  :  True         │
+  │                             │
+  │ nothing   :  False          │
+  │ so False can not be built   │
+  └─────────────────────────────┘
+=== To prove P ∧ Q you hand over two proofs, packed as a pair.
+    5  :  Nat                        rfl  :  1 + 1 = 2
+
+  ┌─ True and False ────────────┐  ┌─ P ∧ Q  is a pair ──────────┐
+  │ True.intro  :  True         │  │ hp : P                      │
+  │                             │  │ hq : Q                      │
+  │ nothing   :  False          │  │                             │
+  │ so False can not be built   │  │ ⟨hp, hq⟩  :  P ∧ Q          │
+  └─────────────────────────────┘  └─────────────────────────────┘
+=== To prove P ∨ Q you hand over one proof, and say which side it is for.
+    5  :  Nat                        rfl  :  1 + 1 = 2
+
+  ┌─ True and False ────────────┐  ┌─ P ∧ Q  is a pair ──────────┐
+  │ True.intro  :  True         │  │ hp : P                      │
+  │                             │  │ hq : Q                      │
+  │ nothing   :  False          │  │                             │
+  │ so False can not be built   │  │ ⟨hp, hq⟩  :  P ∧ Q          │
+  └─────────────────────────────┘  └─────────────────────────────┘
+  ┌─ P ∨ Q  is one of two ──────┐
+  │ Or.inl hp  :  P ∨ Q         │
+  │ or                          │
+  │ Or.inr hq  :  P ∨ Q         │
+  │ one proof, plus which side  │
+  └─────────────────────────────┘
+=== A proof of P → Q is a function. Give it a proof of P and it returns a proof of Q.
+    5  :  Nat                        rfl  :  1 + 1 = 2
+
+  ┌─ True and False ────────────┐  ┌─ P ∧ Q  is a pair ──────────┐
+  │ True.intro  :  True         │  │ hp : P                      │
+  │                             │  │ hq : Q                      │
+  │ nothing   :  False          │  │                             │
+  │ so False can not be built   │  │ ⟨hp, hq⟩  :  P ∧ Q          │
+  └─────────────────────────────┘  └─────────────────────────────┘
+  ┌─ P ∨ Q  is one of two ──────┐  ┌─ P → Q  is a machine ───────┐
+  │ Or.inl hp  :  P ∨ Q         │  │ f  :  P → Q                 │
+  │ or                          │  │                             │
+  │ Or.inr hq  :  P ∨ Q         │  │ hp ───▶  f  ───▶  f hp      │
+  │ one proof, plus which side  │  │                   : Q       │
+  └─────────────────────────────┘  └─────────────────────────────┘

@@ -1,0 +1,35 @@
+title: A function is a machine with input slots
+paint: accent = add; accent2 = Nat; good = 2 3 5; warn = empty
+=== Read the type left to right. The last part is what comes out. The parts before it are input slots.
+   add  :  Nat → Nat → Nat
+
+
+                    ┌───────────────┐
+   slot 1  empty    │               │
+                    │               │
+                    │      add      │─────▶  Nat, once both are full
+                    │               │
+   slot 2  empty    │               │
+                    └───────────────┘
+=== Give it one input. No error: you get a smaller machine that is still waiting for the other.
+   add 2  :  Nat → Nat
+
+
+                    ┌───────────────┐
+   slot 1  2  ─────▶│               │
+                    │               │
+                    │      add      │─────▶  Nat once slot 2 is full
+                    │               │
+   slot 2  empty    │               │
+                    └───────────────┘
+=== Give it the second input and there are no arrows left. Out comes a plain Nat.
+   add 2 3  :  Nat
+
+
+                    ┌───────────────┐
+   slot 1  2  ─────▶│               │
+                    │               │
+                    │      add      │─────▶  5
+                    │               │
+   slot 2  3  ─────▶│               │
+                    └───────────────┘

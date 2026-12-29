@@ -1,0 +1,38 @@
+title: An operation is a table you can look things up in
+paint: good = ✓; accent = true; accent2 = false; star = decide rfl
+=== A type with a * is a magma, and that is all it says. Here is one: Bool, where * means "and".
+   a * b          b = true     b = false
+               ┌────────────┬────────────┐
+   a = true    │  true      │  false     │
+               ├────────────┼────────────┤
+   a = false   │  false     │  false     │
+               └────────────┴────────────┘
+=== To work out true * false, find the row, find the column, read the box. rfl does exactly this.
+   a * b          b = true     b = false
+               ┌────────────┬────────────┐
+   a = true    │  true      │  false ◀   │
+               ├────────────┼────────────┤
+   a = false   │  false     │  false     │
+               └────────────┴────────────┘
+
+   true * false = false      by rfl
+=== Is a * b = b * a? Swap row and column: the two marked boxes trade places. They agree.
+   a * b          b = true     b = false
+               ┌────────────┬────────────┐
+   a = true    │  true      │  false ◆   │
+               ├────────────┼────────────┤
+   a = false   │  false ◆   │  false     │
+               └────────────┴────────────┘
+
+   ∀ a b : Bool, a * b = b * a      by decide
+   4 pairs to check, all ✓
+=== Brackets need three letters, so 8 cases. decide tries every one. It can, because Bool is finite.
+   a * b          b = true     b = false
+               ┌────────────┬────────────┐
+   a = true    │  true      │  false     │
+               ├────────────┼────────────┤
+   a = false   │  false     │  false     │
+               └────────────┴────────────┘
+
+   ∀ a b c : Bool, a * b * c = a * (b * c)      by decide
+   8 triples to check, all ✓

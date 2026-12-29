@@ -1,0 +1,50 @@
+title: (a + b) * (a + b) is a square cut in four
+paint: accent = a; accent2 = b; star = rw; good = ✓; goal = ⊢
+=== A square with side a + b. You want its area in terms of a and b.
+                  a              b
+       ┌──────────────────────────────────┐
+   a   │                                  │
+       │                                  │
+       │        (a + b) * (a + b)         │
+   b   │                                  │
+       │                                  │
+       └──────────────────────────────────┘
+
+   start
+   ⊢ (a + b) * (a + b) = a * a + a * b + (a * b + b * b)
+=== left_distrib cuts along the second factor: one column for a, one for b.
+                  a              b
+       ┌────────────────────┬─────────────┐
+   a   │                    │             │
+       │                    │             │
+       │    (a + b) * a     │ (a + b) * b │
+   b   │                    │             │
+       │                    │             │
+       └────────────────────┴─────────────┘
+
+   rw [Ring.left_distrib]
+   ⊢ (a + b) * a + (a + b) * b = …
+=== right_distrib cuts the first factor. Four pieces. Look closely: b * a and a * b are not the same words.
+                  a              b
+       ┌────────────────────┬─────────────┐
+   a   │       a * a        │    a * b    │
+       │                    │             │
+       ├────────────────────┼─────────────┤
+   b   │       b * a        │    b * b    │
+       │                    │             │
+       └────────────────────┴─────────────┘
+
+   rw [Ring.right_distrib, Ring.right_distrib]
+   ⊢ a * a + b * a + (a * b + b * b) = …
+=== Only a commutative ring may turn b * a into a * b. For matrices you would have to stop one step earlier.
+                  a              b
+       ┌────────────────────┬─────────────┐
+   a   │       a * a        │    a * b    │
+       │                    │             │
+       ├────────────────────┼─────────────┤
+   b   │       a * b        │    b * b    │
+       │                    │             │
+       └────────────────────┴─────────────┘
+
+   rw [CommRing.mul_comm b a]
+   no goals ✓

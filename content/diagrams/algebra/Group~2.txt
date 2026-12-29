@@ -1,0 +1,38 @@
+title: Socks and shoes: undo in reverse order
+paint: goal = ⊢; accent = a b; accent2 = a⁻¹ b⁻¹; star = 1; good = ✓
+=== Claim: b⁻¹ * a⁻¹ undoes a * b. Put them in a row and see whether everything cancels.
+        ┌─────┐   ┌─────┐   ┌─────┐   ┌─────┐
+        │  a  │   │  b  │   │ b⁻¹ │   │ a⁻¹ │
+        └─────┘   └─────┘   └─────┘   └─────┘
+
+   start
+   ⊢ a * b * (b⁻¹ * a⁻¹) = 1
+
+   a is socks, b is shoes: to undo both, shoes come off first
+=== b meets b⁻¹ in the middle. That is why the order flips. With a⁻¹ first, nothing would touch.
+        ┌─────┐   ┌─────┐   ┌─────┐   ┌─────┐
+        │  a  │   │  b  │   │ b⁻¹ │   │ a⁻¹ │
+        └─────┘   └─────┘   └─────┘   └─────┘
+
+   rw [mul_assoc, ← mul_assoc b]
+   ⊢ a * (b * b⁻¹ * a⁻¹) = 1
+
+   a is socks, b is shoes: to undo both, shoes come off first
+=== The middle pair becomes 1.
+        ┌─────┐        ┌─────┐        ┌─────┐
+        │  a  │        │  1  │        │ a⁻¹ │
+        └─────┘        └─────┘        └─────┘
+
+   rw [Group.mul_inv_cancel]
+   ⊢ a * (1 * a⁻¹) = 1
+
+   a is socks, b is shoes: to undo both, shoes come off first
+=== The 1 drops out, a meets a⁻¹, and the row is gone. Hence (a * b)⁻¹ = b⁻¹ * a⁻¹.
+                       ┌─────┐
+                       │  1  │
+                       └─────┘
+
+   rw [one_mul, Group.mul_inv_cancel]
+   no goals ✓
+
+   a is socks, b is shoes: to undo both, shoes come off first

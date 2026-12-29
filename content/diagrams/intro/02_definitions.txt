@@ -1,0 +1,32 @@
+title: #check reads the label, #eval opens the box
+paint: accent = #check #eval; accent2 = Nat; good = 5
+=== One expression, two different questions you can ask about it.
+                        ┌──────────┐
+                    ┌──▶│  #check  │
+                    │   └──────────┘
+   ┌─────────────┐  │
+   │    2 + 3    │──┤
+   └─────────────┘  │
+                    │   ┌──────────┐
+                    └──▶│  #eval   │
+                        └──────────┘
+=== #check asks: what kind of thing is this? It answers with the type and does not calculate.
+                        ┌──────────┐
+                    ┌──▶│  #check  │ ──▶  2 + 3 : Nat
+                    │   └──────────┘      the label
+   ┌─────────────┐  │
+   │    2 + 3    │──┤
+   └─────────────┘  │
+                    │   ┌──────────┐
+                    └──▶│  #eval   │
+                        └──────────┘
+=== #eval asks: what does it come to? It runs the expression and prints the value.
+                        ┌──────────┐
+                    ┌──▶│  #check  │ ──▶  2 + 3 : Nat
+                    │   └──────────┘      the label
+   ┌─────────────┐  │
+   │    2 + 3    │──┤
+   └─────────────┘  │
+                    │   ┌──────────┐
+                    └──▶│  #eval   │ ──▶  5
+                        └──────────┘      the contents

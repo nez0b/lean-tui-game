@@ -1,0 +1,46 @@
+title: Peel one book off the front
+paint: accent = pageCount; good = ih; star = 120; accent2 = l1 l2 bs; warn = ?
+=== Two shelves of books, l1 = b :: bs and l2. Count the pages together, or shelf by shelf.
+           b          bs                     l2
+         ┌───────┐  ┌───────┐             ┌───────┐
+         │  120  │  │  80   │    ++       │  300  │
+         └───────┘  └───────┘             └───────┘
+
+   left    pageCount (l1 ++ l2)
+
+   right   pageCount l1 + pageCount l2
+
+   the same number  ?
+=== Take the first book off l1. Both counts lose the same 120 pages.
+     b                bs                     l2
+   ┌───────┐        ┌───────┐             ┌───────┐
+   │  120  │        │  80   │    ++       │  300  │
+   └───────┘        └───────┘             └───────┘
+
+   left    120 + pageCount (bs ++ l2)
+
+   right   120 + pageCount bs + pageCount l2
+
+   what is left is the same question, about a shorter shelf
+=== And the shorter question is already answered: that is what ih says.
+     b                bs                     l2
+   ┌───────┐        ┌───────┐             ┌───────┐
+   │  120  │        │  80   │    ++       │  300  │
+   └───────┘        └───────┘             └───────┘
+
+   left    120 + pageCount (bs ++ l2)
+
+   right   120 + pageCount bs + pageCount l2
+
+   ih :  pageCount (bs ++ l2) = pageCount bs + pageCount l2
+=== Use ih on the left side. Only the brackets differ now, and omega does not care about brackets.
+     b                bs                     l2
+   ┌───────┐        ┌───────┐             ┌───────┐
+   │  120  │        │  80   │    ++       │  300  │
+   └───────┘        └───────┘             └───────┘
+
+   left    120 + (pageCount bs + pageCount l2)
+
+   right   120 + pageCount bs + pageCount l2
+
+   the same number  ✓

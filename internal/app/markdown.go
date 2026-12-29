@@ -33,7 +33,7 @@ func (a *App) inline(text string, base tui.Style) []tui.Span {
 		case w[0] == '`':
 			add(strings.Trim(w, "`"), tui.FG(a.th.Accent).On(base.BG))
 		case strings.HasPrefix(w, "**"):
-			add(w[2:len(w)-2], tui.FG(a.th.Bright).On(base.BG).With(tui.Bold))
+			out = append(out, a.inline(w[2:len(w)-2], tui.FG(a.th.Bright).On(base.BG).With(tui.Bold))...)
 		case w[0] == '*':
 			add(w[1:len(w)-1], base.With(tui.Italic))
 		default:
@@ -154,7 +154,8 @@ func (a *App) markdown(src string, w int) []tui.Line {
 			for i+1 < len(lines) { // continuation lines
 				next := strings.TrimRight(lines[i+1], " ")
 				t := strings.TrimLeft(next, " ")
-				if t == "" || len(next)-len(t) <= listIndent && indentedLess(next, listIndent) || listMark.MatchString(next) || strings.HasPrefix(t, "```") || len(next)-len(t) >= hang+2 {
+				open := strings.Count(item, "`")%2 == 1 // `code` that goes on in the next line
+				if t == "" || strings.HasPrefix(t, "```") || !open && (indentedLess(next, listIndent) || listMark.MatchString(next) || len(next)-len(t) >= hang+2) {
 					break
 				}
 				item += " " + t

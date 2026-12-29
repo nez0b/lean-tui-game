@@ -1,0 +1,46 @@
+title: A bridge of rationals next to the reals
+paint: accent = q; accent2 = x; star = L ◆; good = ✓ μ; warn = η; dim = rationals: reals:
+=== x is a Cauchy sequence of reals. It should have a limit. So far you can only build one from rationals.
+              ┌───────┐                 ┌───────┐
+  rationals:  │   ?   │                 │   ?   │
+              └───────┘                 └───────┘
+
+              ┌───────┐                 ┌───────┐
+  reals:      │  x m  │ ◀── close ───▶  │  x n  │
+              └───────┘                 └───────┘
+
+   hx : IsCauchySeq x
+   want:  ∃ L, Converges x L
+=== So stand a rational next to each real. The further out you go, the closer it has to stand.
+              ┌───────┐                 ┌───────┐
+  rationals:  │  q m  │                 │  q n  │
+              └───┬───┘                 └───┬───┘
+                  │ < 1/(m+1)               │ < 1/(n+1)
+              ┌───┴───┐                 ┌───┴───┐
+  reals:      │  x m  │                 │  x n  │
+              └───────┘                 └───────┘
+
+   tolSeq k = 1/(k+1)      1, 1/2, 1/3, …
+   hqspec k : |x k - ofRat (q k)| < ofRat (tolSeq k)
+=== Is q Cauchy? Walk the long way round. Far enough out, 1/(m+1) is below μ, and three legs fit into ε.
+              ┌───────┐                 ┌───────┐
+  rationals:  │  q m  │ · · ·  ?  · · · │  q n  │
+              └───┬───┘                 └───┬───┘
+                  │ < μ                     │ < μ
+              ┌───┴───┐                 ┌───┴───┐
+  reals:      │  x m  │ ◀──── < η ────▶ │  x n  │
+              └───────┘                 └───────┘
+
+   q m → x m → x n → q n
+     μ   +   η   +   μ   =  ε      with  μ + μ = η,  η + η = ε   ✓
+=== Now q is a rational Cauchy sequence, so it defines a real L. Then x follows q there, in two legs.
+              ┌───────┐
+  rationals:  │  q k  │ ──── < η ────▶  ◆ L = mk q hqcauchy
+              └───┬───┘
+                  │ < η
+              ┌───┴───┐
+  reals:      │  x k  │
+              └───────┘
+
+   x k → q k → L
+     η   +   η   =  ε   ✓
