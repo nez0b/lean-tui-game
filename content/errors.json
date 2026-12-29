@@ -1,1 +1,639 @@
-[]
+[
+  {
+    "id": "indentation",
+    "title": "A line starts in the wrong column",
+    "match": "unexpected identifier; expected command|unexpected token '(·|have|show|calc|match|let|if)'; expected command|tabs are not allowed|(is being applied to the argument\\s+|[Uu]nknown identifier .)(exact|apply|intro|refine|rw|simp|constructor|cases|induction|obtain|omega|unfold|decide|linarith|ring)\\b",
+    "plain": "In a `by` block, every step starts in the same column. A line pushed further right is read as part of the line above. A line pulled further left ends the proof.",
+    "picture": [
+      "  have h := hp",
+      "    exact ⟨h, hq⟩     read as:  hp exact ⟨h, hq⟩   ✗",
+      "",
+      "  have h := hp",
+      "  exact ⟨h, hq⟩       two steps                    ✓"
+    ],
+    "try": [
+      "Line the step up with the one above it.",
+      "Under a bullet `·`, line later steps up with the first word after the bullet, not with the bullet itself.",
+      "Use spaces only. Lean does not accept tabs.",
+      "If it is the first line of a statement, check the first word: `theorem` or `example`. `lemma` needs Mathlib."
+    ],
+    "pack": "core",
+    "sample": "theorem both (P Q : Prop) (hp : P) (hq : Q) : P ∧ Q := by\n  have h := hp\n    exact ⟨h, hq⟩\n"
+  },
+  {
+    "id": "unexpected-token",
+    "title": "Lean could not read this line",
+    "match": "unexpected (token|identifier|end of input)|expected token",
+    "plain": "This is about spelling, not maths. Lean reads from left to right, met something that cannot come next, and stopped. The part after `expected` is what it was hoping for.",
+    "picture": [
+      "you wrote    rw h",
+      "                ▲",
+      "                Lean hoped for a [ here",
+      "it wants     rw [h]"
+    ],
+    "try": [
+      "Look at the marked spot, then just before it. The slip is often one symbol earlier.",
+      "`rw` takes its facts in square brackets: `rw [h]`.",
+      "Look for a missing `:=` before `by`, a bracket that is not closed, or `=` where `have` wants `:=`.",
+      "If the symbol is special notation, such as `∑`, the file that defines it must be imported."
+    ],
+    "pack": "core",
+    "sample": "theorem turn (a b : Nat) (h : a = b) : b = a := by\n  rw h\n"
+  },
+  {
+    "id": "unknown-tactic",
+    "title": "No tactic with this name",
+    "match": "unknown tactic",
+    "plain": "The first word on this line is not a tactic that Lean knows here. It may be misspelled, or it may come from Mathlib, which this file does not import.",
+    "picture": [
+      "always there     rw  simp  omega  grind  cases ...",
+      "with Mathlib     ring  linarith  norm_num  push_neg ...",
+      "",
+      "here             linarith, but no import   ✗"
+    ],
+    "try": [
+      "Check the spelling.",
+      "Without Mathlib, try `omega`, `simp` or `grind` in place of `linarith`, `ring` and `norm_num`.",
+      "A fact on its own is not a tactic: write `exact h`, not just `h`."
+    ],
+    "pack": "core",
+    "sample": "theorem grow (a b : Nat) (h : a ≤ b) : a ≤ b + 1 := by\n  linarith\n"
+  },
+  {
+    "id": "missing-import",
+    "title": "The imported file or namespace is not there",
+    "match": "unknown module prefix|of module \\S+ does not exist|unknown namespace",
+    "plain": "Lean could not find a file or a namespace that you named. The name may be misspelled, or the library may not be part of this mission.",
+    "picture": [
+      "import Mathlib.Data.Real.Sqrtt",
+      "                         ▲",
+      "                         no such file",
+      "import Mathlib.Data.Real.Sqrt      ✓"
+    ],
+    "try": [
+      "Check spelling and capitals. The name after `import` follows the folders of the library.",
+      "`open Finset` works only if an imported file defines `Finset`.",
+      "The first courses have no Mathlib at all. Use the lemmas that the lesson lists."
+    ],
+    "pack": "tcs",
+    "sample": "import Mathlib.Data.Real.Sqrtt\n\ntheorem fine : True := trivial\n"
+  },
+  {
+    "id": "ambiguous",
+    "title": "This name means two things",
+    "match": "[Aa]mbiguous term|overloaded, errors",
+    "plain": "Two namespaces are open, and both have something with this name. Lean cannot tell which one you want.",
+    "picture": [
+      "open A B       A.size ◀──┐",
+      "                         ├── size 3  ?",
+      "               B.size ◀──┘"
+    ],
+    "try": [
+      "Write the full name, such as `A.size`.",
+      "Open only what you need: `open A (size)`.",
+      "If the two take different types, state the type: `size (3 : Nat)`."
+    ],
+    "pack": "core",
+    "sample": "namespace A\ndef size (n : Nat) := n\nend A\n\nnamespace B\ndef size (n : Nat) := n + 1\nend B\n\nopen A B\n#check size 3\n"
+  },
+  {
+    "id": "unknown-constant",
+    "title": "Lean does not know this lemma",
+    "match": "[Uu]nknown constant",
+    "plain": "No lemma or definition with this full name exists in this file or in what it imports. It may be misspelled or renamed, or it may live in a file that is not imported.",
+    "picture": [
+      "your file ── imports ──▶  Nat.add_comm   Nat.succ   ...",
+      "",
+      "Nat.Prime  ?              not in there: it lives in Mathlib"
+    ],
+    "try": [
+      "Check the spelling, with its dots and underscores.",
+      "If it is a Mathlib lemma, the file needs the right `import` at the top. The first courses have no Mathlib.",
+      "Let Lean look for it: state the fact as a goal and run `exact?`.",
+      "Names change between versions. The Mathlib docs show the current one."
+    ],
+    "pack": "core",
+    "sample": "theorem prime_pos (p : Nat) (h : Nat.Prime p) : 1 < p := by\n  exact h.one_lt\n"
+  },
+  {
+    "id": "unknown-identifier",
+    "title": "Lean has not met this name",
+    "match": "[Uu]nknown identifier",
+    "plain": "Nothing in your bag or in the library has this name here. It may be misspelled, or it may exist only inside another branch of the proof.",
+    "picture": [
+      "bag     h : a = b",
+      "",
+      "exact h2.symm",
+      "      ▲",
+      "      there is no h2 in the bag"
+    ],
+    "try": [
+      "Compare it with the names in the bag, letter by letter.",
+      "A name with a dagger was made up by Lean, and you cannot type it. Choose your own in `intro`, `obtain` or `cases ... with`.",
+      "A name made under one bullet `·` is not visible under the next.",
+      "For a library lemma, use the full name, such as `Nat.add_comm`."
+    ],
+    "pack": "core",
+    "sample": "theorem turn (a b : Nat) (h : a = b) : b = a := by\n  exact h2.symm\n"
+  },
+  {
+    "id": "work-limit",
+    "title": "Lean hit its work limit",
+    "match": "\\(deterministic\\) timeout|maximum recursion depth has been reached",
+    "plain": "Each proof gets a fixed budget of work, and this one used it all. That does not mean the statement is false. Usually a tactic is searching too widely, or a long calculation is being unrolled step by step.",
+    "picture": [
+      "budget     ████████████████████   all used",
+      "progress   ██████░░░░░░░░░░░░░░   still working"
+    ],
+    "try": [
+      "Split off a smaller fact with `have` and prove that first.",
+      "Give the tactic less to do: `simp only [...]`, or `nlinarith` with exactly the facts it needs.",
+      "For big numbers, avoid `decide` and `rfl`. Use `omega`, or `norm_num` with Mathlib.",
+      "As a last resort, raise the limit: `set_option maxHeartbeats 400000 in` above the theorem."
+    ],
+    "pack": "core",
+    "sample": "def ack : Nat → Nat → Nat\n  | 0, n => n + 1\n  | m + 1, 0 => ack m 1\n  | m + 1, n + 1 => ack m (ack (m + 1) n)\n\nset_option maxHeartbeats 1000 in\ntheorem ack_value : ack 3 5 = 253 := by\n  simp [ack]\n"
+  },
+  {
+    "id": "motive",
+    "title": "This rewrite would break a type",
+    "match": "motive is not type correct",
+    "plain": "`rw` swaps every copy of the left side in the goal. Something else in the goal has a type that mentions the old term, so after the swap the statement would no longer make sense. (\"Motive\" is Lean's word for the goal with a hole where the term was.)",
+    "picture": [
+      "h : n = m       v : Fin n",
+      "",
+      "P n v  ──── rw [h] ───▶  P m v",
+      "                             ▲",
+      "                             v is still in Fin n, not Fin m"
+    ],
+    "try": [
+      "If one side of `h` is a plain variable, use `subst h`. It replaces the variable everywhere, bag included.",
+      "`cases h` does the same when `h` is an equation between variables.",
+      "Otherwise, rewrite earlier, before the dependent part appears in the goal."
+    ],
+    "pack": "core",
+    "sample": "theorem keep (n m : Nat) (h : n = m) (v : Fin n) (P : (k : Nat) → Fin k → Prop)\n    (hv : P n v) : P n v := by\n  rw [h]\n  exact hv\n"
+  },
+  {
+    "id": "rw-pattern",
+    "title": "`rw` cannot find the left side",
+    "match": "[Dd]id not find (an occurrence|instance) of the pattern",
+    "plain": "`rw [h]` looks in the goal for the left side of `h`, exactly as written. It is not there. Perhaps the right side is, or the same thing is written in another way.",
+    "picture": [
+      "h : a = b      rw [h] looks for   a",
+      "               goal               b + c = c + b",
+      "                                  ▲",
+      "                                  only b here: no match"
+    ],
+    "try": [
+      "Turn it around: `rw [← h]`.",
+      "Look at the goal now. An earlier step may already have used up the match.",
+      "If the term is hidden inside a definition, open that first with `unfold`.",
+      "Under `fun`, `∀` or `∑`, use `simp only [h]`. `rw` cannot reach inside."
+    ],
+    "pack": "core",
+    "sample": "theorem swap (a b c : Nat) (h : a = b) : b + c = c + b := by\n  rw [h]\n"
+  },
+  {
+    "id": "decide-false",
+    "title": "The statement is false",
+    "match": "Tactic .decide. proved that the proposition",
+    "plain": "`decide` ran the check to the end, and the answer was no. This exact statement cannot be proved by any tactic.",
+    "picture": [
+      "7 * 8 = 54",
+      "  │",
+      "  ▼  compute",
+      "56 = 54    ✗"
+    ],
+    "try": [
+      "Check the numbers, and the direction of any inequality.",
+      "If an earlier step produced this goal, go back. A wrong witness, or the wrong side of an `∨`, turns a true goal into a false one."
+    ],
+    "pack": "core",
+    "sample": "theorem product : 7 * 8 = 54 := by\n  decide\n"
+  },
+  {
+    "id": "decide-stuck",
+    "title": "`decide` cannot check this by running it",
+    "match": "Expected type must not contain free variables|failed to synthesize\\s+Decidable",
+    "plain": "`decide` settles a statement by running a finite check. Here there is a variable with no value, or there are infinitely many cases, or Lean has no check for this kind of statement.",
+    "picture": [
+      "∀ b : Bool, ...     2 cases          ✓",
+      "∀ n : Nat, ...      0, 1, 2, 3, …    ✗ never ends",
+      "n + 0 = n           which n?         ✗ no value"
+    ],
+    "try": [
+      "For a fact about every number, use `omega`, `simp` or `induction`.",
+      "If the variable has only a few possible values, as with `Bool`, use `decide +revert`.",
+      "To compare values of your own type, add `deriving DecidableEq` to its definition."
+    ],
+    "pack": "core",
+    "sample": "theorem add_nothing : ∀ n : Nat, n + 0 = n := by\n  decide\n"
+  },
+  {
+    "id": "rfl",
+    "title": "The two sides do not compute to the same thing",
+    "match": "Tactic .rfl. failed: The left-hand side|Not a definitional equality|[Tt]ype mismatch\\s+rfl\\s+has type",
+    "plain": "`rfl` works only when both sides become identical by unfolding and computing. These two may well be equal, but that needs a reason: a lemma or an argument.",
+    "picture": [
+      "2 + 2   ──▶  4  ◀──  4          same thing     rfl ✓",
+      "",
+      "a + b   ──▶     ✗     ◀──  b + a   needs a lemma"
+    ],
+    "try": [
+      "Use the lemma that says so: `exact Nat.add_comm a b`, or `rw [...]`.",
+      "For facts about whole numbers, try `omega`. To clear clutter, try `simp`.",
+      "If the function recurses on a variable, use `induction` on that variable."
+    ],
+    "pack": "core",
+    "sample": "theorem comm (a b : Nat) : a + b = b + a := by\n  rfl\n"
+  },
+  {
+    "id": "simp-no-progress",
+    "title": "`simp` found nothing to simplify",
+    "match": "\\bsimp(_all)?.? made no progress",
+    "plain": "`simp` rewrites with a library of known simplifications. None of them fits here. It does not use the facts in your bag unless you ask it to.",
+    "picture": [
+      "bag     h : a = b",
+      "goal    f a = f b",
+      "",
+      "simp        does not look at h   ✗",
+      "simp [h]    uses h               ✓"
+    ],
+    "try": [
+      "Hand it your facts: `simp [h]`, or `simp [*]` for everything in the bag.",
+      "If a definition is in the way, name it: `simp [myDef]`.",
+      "If the goal is already as simple as it gets, move on with `rw`, `exact` or `omega`."
+    ],
+    "pack": "core",
+    "sample": "theorem same (f : Nat → Nat) (a b : Nat) (h : a = b) : f a = f b := by\n  simp\n"
+  },
+  {
+    "id": "no-change",
+    "title": "That step changed nothing",
+    "match": "made no progress|did not make progress|tactic does nothing",
+    "plain": "The tactic found nothing to do, so the goal is the same as before. Often it was aimed at the goal, while the thing to change is in the bag.",
+    "picture": [
+      "bag     h : ¬y < x      ◀── the \"not\" is here",
+      "goal    x ≤ y           ◀── but push_neg looked here",
+      "",
+      "push_neg at h           now it looks in the bag ✓"
+    ],
+    "try": [
+      "To change a fact in the bag, say which one: `push_neg at h`.",
+      "Check that there is something to work on: a `¬` for `push_neg`, an `↑` for `push_cast`, a fraction for `field_simp`.",
+      "If neither applies, delete the line."
+    ],
+    "pack": "tcs",
+    "sample": "import Mathlib.Tactic\n\ntheorem keep (x y : ℝ) (h : ¬ y < x) : x ≤ y := by\n  push_neg\n  exact h\n"
+  },
+  {
+    "id": "linarith",
+    "title": "`linarith` found no way to add this up",
+    "match": "linarith failed",
+    "plain": "`linarith` supposes the goal is false and adds up the inequalities in your bag, looking for a contradiction. It found none. A fact is missing, or the goal needs a multiplication, which `linarith` does not do.",
+    "picture": [
+      "bag            x ≤ y",
+      "goal           y ≤ x",
+      "suppose not    x < y",
+      "",
+      "x ≤ y and x < y get along fine: no contradiction ✗"
+    ],
+    "try": [
+      "Which facts would you add up on paper? Check that each one is in the bag.",
+      "Pass in what is missing: `linarith [sq_nonneg (x - y)]`.",
+      "If unknowns are multiplied together, try `nlinarith` with a hint.",
+      "Test the statement with small numbers. It may be false as written."
+    ],
+    "pack": "tcs",
+    "sample": "import Mathlib.Tactic\n\ntheorem back (x y : ℝ) (h : x ≤ y) : y ≤ x := by\n  linarith\n"
+  },
+  {
+    "id": "omega",
+    "title": "`omega` cannot get there from these facts",
+    "match": "omega could not prove the goal",
+    "plain": "`omega` works with whole numbers, `+`, `-`, `≤`, `=`, and multiplying or dividing by fixed numbers. The goal does not follow from the facts it could read. The message often describes values that would break it.",
+    "picture": [
+      "bag     a ≤ b",
+      "goal    b ≤ a",
+      "",
+      "try     a = 0,  b = 1       bag ✓    goal ✗"
+    ],
+    "try": [
+      "If the message describes values, try some. They often show which fact is missing from the bag.",
+      "`a * b` is a black box to `omega`. Prove what you need about it first, with `have`.",
+      "If a fact is hidden inside a definition, `unfold` it first.",
+      "For real numbers, use `linarith`."
+    ],
+    "pack": "core",
+    "sample": "theorem back (a b : Nat) (h : a ≤ b) : b ≤ a := by\n  omega\n"
+  },
+  {
+    "id": "ring",
+    "title": "After expanding, the two sides still differ",
+    "match": "The .ring. tactic failed to close the goal",
+    "plain": "`ring` proves equations that hold for all values, by expanding both sides. Here something is left over. It never looks at the facts in your bag.",
+    "picture": [
+      "(x + y)^2     ──▶   x^2 + 2*x*y + y^2",
+      "                          ▲",
+      "                          left over",
+      "x^2 + y^2     ──▶   x^2         + y^2"
+    ],
+    "try": [
+      "Compare the two sides in the goal that is left. The difference shows the slip, or the missing fact.",
+      "If you need a fact from the bag, `rw [h]` first, or use `linarith`.",
+      "With division, run `field_simp` first, and have `x ≠ 0` in the bag.",
+      "For vectors, use `abel` or `module`."
+    ],
+    "pack": "tcs",
+    "sample": "import Mathlib.Tactic\n\ntheorem square (x y : ℝ) : (x + y) ^ 2 = x ^ 2 + y ^ 2 := by\n  ring\n"
+  },
+  {
+    "id": "grind",
+    "title": "`grind` ran out of moves",
+    "match": "grind.? failed",
+    "plain": "`grind` tried your facts, case splits and basic arithmetic, and could not finish. The long list under the message is its notebook: everything it believed when it gave up.",
+    "picture": [
+      "bag ──▶ grind ──▶  a ≤ b,  a + 1 ≤ b,  ...  stuck",
+      "          ▲",
+      "          a missing fact goes in here"
+    ],
+    "try": [
+      "Read the list for a fact that is missing, or one that should not be there.",
+      "Give it the lemma it lacks: `grind [lemma_name]`.",
+      "Take the first step yourself, such as `intro`, `cases` or `induction`, then call it again."
+    ],
+    "pack": "core",
+    "sample": "theorem back (a b : Nat) (h : a ≤ b) : b ≤ a := by\n  grind\n"
+  },
+  {
+    "id": "missing-cases",
+    "title": "A case is missing or misnamed",
+    "match": "Alternative .+ has not been provided|Invalid alternative name|Missing cases:\\s+\\S",
+    "plain": "Every way of building the value needs its own branch. One branch is missing here, or a branch has a name that Lean does not know.",
+    "picture": [
+      "n : Nat ──┬──▶ zero       | zero => rfl    ✓",
+      "          └──▶ succ k     (no branch)      ✗"
+    ],
+    "try": [
+      "Add the branch that the message names.",
+      "For `Nat` the branches are `zero` and `succ k ih`. For `∨` they are `inl h` and `inr h`.",
+      "With `match` on a number, `0` and `k + 1` together cover everything."
+    ],
+    "pack": "core",
+    "sample": "theorem zero_add_again (n : Nat) : 0 + n = n := by\n  induction n with\n  | zero => rfl\n"
+  },
+  {
+    "id": "termination",
+    "title": "Lean cannot see that this stops",
+    "match": "fail to show termination",
+    "plain": "A recursive function must call itself on something smaller, so that it always comes to an end. Lean could not see the argument shrinking.",
+    "picture": [
+      "f 3 ──▶ f 2 ──▶ f 1 ──▶ f 0      stops ✓",
+      "f 3 ──▶ f 4 ──▶ f 5 ──▶ …        never stops ✗"
+    ],
+    "try": [
+      "Check the recursive call. For numbers, match on `n + 1` and call on `n`. For lists, call on the tail.",
+      "If it shrinks in a less obvious way, say what shrinks: `termination_by n`, then `decreasing_by omega`.",
+      "A theorem cannot use itself as its own reason. Use `induction` and its `ih`."
+    ],
+    "pack": "core",
+    "sample": "def climb (n : Nat) : Nat := climb (n + 1)\n"
+  },
+  {
+    "id": "no-goals",
+    "title": "The proof was already finished",
+    "match": "[Nn]o goals to be solved",
+    "plain": "An earlier line closed the last goal, so there is nothing left for this step to do. `rw` often does this: after rewriting, it tries `rfl` by itself.",
+    "picture": [
+      "⊢ a = b",
+      "    │ rw [h]",
+      "    ▼",
+      "  b = b     closed by rw itself ✓",
+      "rfl         nothing left to do  ✗"
+    ],
+    "try": [
+      "Delete this line.",
+      "If you expected another goal, look one step up. Under a bullet `·` you see only the goal of that bullet."
+    ],
+    "pack": "core",
+    "sample": "theorem same (a b : Nat) (h : a = b) : a = b := by\n  rw [h]\n  rfl\n"
+  },
+  {
+    "id": "intro-too-many",
+    "title": "There is nothing left to introduce",
+    "match": "[Nn]o additional binders",
+    "plain": "`intro` moves a `∀` variable, or the part before a `→`, into the bag. The goal does not start with either of them now.",
+    "picture": [
+      "⊢ ∀ n, P n      intro n    ✓",
+      "⊢ P → Q         intro h    ✓",
+      "⊢ a = b         intro x    ✗  nothing in front"
+    ],
+    "try": [
+      "Count your names: one for each `∀` and each `→`.",
+      "What stands before the colon of the theorem is in the bag already. It needs no `intro`.",
+      "For `∃` use `refine ⟨w, ?_⟩` with your witness `w`, and for `∧` use `constructor`."
+    ],
+    "pack": "core",
+    "sample": "theorem comm (a b : Nat) : a + b = b + a := by\n  intro x\n  omega\n"
+  },
+  {
+    "id": "apply-mismatch",
+    "title": "This fact ends in something else",
+    "match": "could not unify the (conclusion|type) of",
+    "plain": "`apply f` works backwards, so the end of `f` has to match the goal. This one ends in a different statement.",
+    "picture": [
+      "goal    ⊢ R",
+      "f       P → Q",
+      "            ▲",
+      "            ends in Q, not in R"
+    ],
+    "try": [
+      "Compare what stands after the last arrow of the fact with the goal.",
+      "Perhaps you need it the other way round: `h.symm`, or `h.mp` and `h.mpr` for an `↔`.",
+      "If the fact helps without finishing, use it forwards: `have k := f hp`."
+    ],
+    "pack": "core",
+    "sample": "theorem miss (P Q R : Prop) (f : P → Q) (hr : R) : R := by\n  apply f\n"
+  },
+  {
+    "id": "type-unclear",
+    "title": "Lean needs to be told the type",
+    "match": "expected type of .+ could not be determined|is not known; cannot resolve field|don't know how to synthesize|[Ff]ailed to infer|typeclass instance problem is stuck",
+    "plain": "You left something for Lean to work out, such as a `_`, or what the brackets `⟨_, _⟩` should build. It looks at the surroundings for that, and here they do not say enough.",
+    "picture": [
+      "have h := ⟨3, rfl⟩                  a pair of what?  ✗",
+      "",
+      "have h : ∃ n, n = 3 := ⟨3, rfl⟩     now it is clear  ✓"
+    ],
+    "try": [
+      "Write the type: `have h : statement := ...`, or `(x : Nat)`.",
+      "Replace a `_` by the value you mean.",
+      "Use the term directly where its type is known, for example in `exact ⟨3, rfl⟩`."
+    ],
+    "pack": "core",
+    "sample": "theorem three : ∃ n : Nat, n = 3 := by\n  have h := ⟨3, rfl⟩\n  exact h\n"
+  },
+  {
+    "id": "invalid-field",
+    "title": "That dot leads nowhere",
+    "match": "Invalid field|Invalid projection",
+    "plain": "`x.name` asks for a part or a lemma that belongs to the type of `x`. This type has nothing with that name.",
+    "picture": [
+      "xs : List Nat      xs.length  ✓      xs.size  ✗",
+      "h  : P ∧ Q         h.1  h.2   ✓      h.3      ✗",
+      "f  : P → Q         f hp       ✓      f.1      ✗"
+    ],
+    "try": [
+      "Look at the type of the thing before the dot. The type decides which names are allowed.",
+      "A function has no parts. Feed it: `f hp`.",
+      "To open an `∃`, use `obtain ⟨x, hx⟩ := h`."
+    ],
+    "pack": "core",
+    "sample": "theorem count (xs : List Nat) : xs.size = xs.length := by\n  rfl\n"
+  },
+  {
+    "id": "function-expected",
+    "title": "This is not a function",
+    "match": "Function expected at",
+    "plain": "Two things side by side mean \"apply the first to the second\". The first one here is not a function, or it already has all the inputs it can take.",
+    "picture": [
+      "f : P → Q      f hp       ✓  feeds hp to f",
+      "hp : P         hp hq      ✗  hp takes no input"
+    ],
+    "try": [
+      "Look for a missing comma or bracket: `⟨hp, hq⟩`.",
+      "For multiplication, write the star: `2 * (n + 1)`.",
+      "Remove the extra input. The message shows which one it is."
+    ],
+    "pack": "core",
+    "sample": "theorem second (P Q : Prop) (hp : P) (hq : Q) : Q := by\n  exact hp hq\n"
+  },
+  {
+    "id": "argument-mismatch",
+    "title": "Wrong input for this function",
+    "match": "[Aa]pplication type mismatch",
+    "plain": "The function or lemma is fine, but one input has the wrong type. The message names the input, what it is, and what is wanted in that place.",
+    "picture": [
+      "f : P → Q       wants     P",
+      "",
+      "f hq            got       hq : Q    ✗",
+      "f hp            got       hp : P    ✓"
+    ],
+    "try": [
+      "Compare the two types in the message: `has type` is what you gave, `expected` is what is wanted.",
+      "Check the order of the inputs, and whether one was left out.",
+      "If a proof is wanted, a number will not do. Give a fact, such as `h : 0 < n`.",
+      "Two kinds of number need a conversion: `(n : ℝ)`."
+    ],
+    "pack": "core",
+    "sample": "theorem feed (P Q : Prop) (f : P → Q) (hq : Q) : Q := by\n  exact f hq\n"
+  },
+  {
+    "id": "type-mismatch",
+    "title": "This proves something else",
+    "match": "[Tt]ype mismatch",
+    "plain": "What you gave makes sense, but it is not what is asked for here. Read the message as two lines: what you have, and what is wanted.",
+    "picture": [
+      "you have     h : a = b",
+      "wanted           b = a",
+      "                 └───┘",
+      "                 same parts, other way round"
+    ],
+    "try": [
+      "If an equation is the wrong way round, use `h.symm`.",
+      "If it is nearly right, bring the two together first with `rw` or `simp`, or try `simpa using h`.",
+      "If only the `↑` signs differ, try `exact_mod_cast h`.",
+      "If it is a different statement altogether, check that you picked the right fact from the bag."
+    ],
+    "pack": "core",
+    "sample": "theorem turn (a b : Nat) (h : a = b) : b = a := by\n  exact h\n"
+  },
+  {
+    "id": "noncomputable",
+    "title": "This definition cannot be run",
+    "match": "not supported by code generator|marking (it|definition) as .noncomputable",
+    "plain": "The definition uses something Lean can reason about but not compute, such as dividing real numbers. It is still a good definition. It just needs a label that says so.",
+    "picture": [
+      "def half : ℝ := 1 / 2                    ✗",
+      "",
+      "noncomputable def half : ℝ := 1 / 2      ✓"
+    ],
+    "try": [
+      "Write `noncomputable def` instead of `def`.",
+      "For a whole file, put `noncomputable section` below the imports.",
+      "If you want to run it, use `ℚ` or `Float` instead of `ℝ`."
+    ],
+    "pack": "tcs",
+    "sample": "import Mathlib.Tactic\n\ndef half : ℝ := 1 / 2\n"
+  },
+  {
+    "id": "missing-instance",
+    "title": "This type does not come with that operation",
+    "match": "failed to synthesize",
+    "plain": "Symbols such as `+`, `≤` and `==` have to be set up for each type. Lean looked for that setup here and found none.",
+    "picture": [
+      "a b : Nat     a + b     Nat comes with +         ✓",
+      "a b : α       a + b     nothing is known of α    ✗"
+    ],
+    "try": [
+      "Ask for it in the statement: `[Add α]`, `[LE α]` or `[BEq α]`.",
+      "For a type of your own, write `deriving BEq` under it, or give an `instance`.",
+      "Check the spelling of the type. In a theorem statement, Lean takes an unknown type name as a new variable and does not complain.",
+      "With Mathlib, the setup may be in a file that is not imported yet."
+    ],
+    "pack": "core",
+    "sample": "def addTwo {α : Type} (a b : α) : α := a + b\n"
+  },
+  {
+    "id": "deprecated",
+    "title": "This name has been replaced",
+    "match": "has been deprecated",
+    "plain": "The lemma still works, but the library has a newer name for it, and the old one will be removed some day. This is a warning, not an error.",
+    "picture": [
+      "old_name  ──▶  new_name       same fact, new label"
+    ],
+    "try": [
+      "Use the name that the message suggests.",
+      "If it suggests none, `exact?` will usually find the current one."
+    ],
+    "pack": "core",
+    "sample": "theorem new_name (a b : Nat) : a + b = b + a := Nat.add_comm a b\n\n@[deprecated new_name (since := \"2025-01-01\")]\ntheorem old_name (a b : Nat) : a + b = b + a := new_name a b\n\ntheorem use_it (a b : Nat) : a + b = b + a := by\n  exact old_name a b\n"
+  },
+  {
+    "id": "sorry",
+    "title": "There is still a gap in this proof",
+    "match": "declaration uses .sorry",
+    "plain": "`sorry` asks Lean to accept a step without proof. The rest is checked as usual, but this result does not count as proved yet.",
+    "picture": [
+      "step 1 ✓ ─── sorry ─── step 3 ✓",
+      "               ▲",
+      "               \"take my word for it\""
+    ],
+    "try": [
+      "Replace the `sorry` with a real step.",
+      "It is fine to leave one in place while you work on another branch.",
+      "`#print axioms my_theorem` tells you whether anything it relies on has a gap: look for `sorryAx`."
+    ],
+    "pack": "core",
+    "sample": "theorem comm (a b : Nat) : a + b = b + a := by\n  sorry\n"
+  },
+  {
+    "id": "unsolved-goals",
+    "title": "Something is still left to prove",
+    "match": "unsolved goals",
+    "plain": "The proof, or one branch of it, ended before every goal was closed. The message shows the goal that is still open and the bag at that point.",
+    "picture": [
+      "⊢ P ∧ Q ──┬──▶ ⊢ P     exact hp     ✓",
+      "          └──▶ ⊢ Q     (still open)"
+    ],
+    "try": [
+      "If there are other errors, fix those first. This one often goes away with them.",
+      "Read the line that starts with `⊢`: that is what is left. Add steps for it.",
+      "If `constructor`, `cases` or `apply` made several goals, give each one its own bullet `·`.",
+      "If `⊢ False` is left, your facts must contradict each other, or an earlier step went wrong."
+    ],
+    "pack": "core",
+    "sample": "theorem both (P Q : Prop) (hp : P) (hq : Q) : P ∧ Q := by\n  constructor\n  · exact hp\n"
+  }
+]

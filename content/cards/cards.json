@@ -1,1 +1,1147 @@
-[]
+[
+  {
+    "id": "intro",
+    "name": "intro",
+    "family": "Goal moves",
+    "pack": "core",
+    "tagline": "Take what stands before the arrow and put it in your bag.",
+    "use": "When the goal starts with `∀` or has the form `P → Q`. It is the \"let n be given\" and \"assume P\" of a paper proof.",
+    "shape": [
+      "⊢ ∀ n, P n → Q n",
+      "    │ intro n hn",
+      "    ▼",
+      "n : Nat",
+      "hn : P n",
+      "⊢ Q n"
+    ],
+    "pitfalls": [
+      "If nothing stands before the arrow, Lean says there are no additional binders. Count your names.",
+      "`¬P` means `P → False`, so `intro h` works on it too, and the goal becomes `False`.",
+      "Pick the names yourself. A name Lean invents is marked with a dagger, and you cannot type it."
+    ],
+    "related": [
+      "exact",
+      "apply",
+      "have"
+    ],
+    "source": "example (P Q : Nat → Prop) (h : ∀ n, P n → Q n) : ∀ n, P n → Q n := by\n  intro n\n  intro hn\n  exact h n hn\n"
+  },
+  {
+    "id": "exact",
+    "name": "exact",
+    "family": "Goal moves",
+    "pack": "core",
+    "tagline": "Hand over the finished thing. The goal closes.",
+    "use": "When you can write down the whole answer: a fact from your bag, or a lemma with all its inputs filled in.",
+    "shape": [
+      "f : P → Q",
+      "hp : P",
+      "⊢ Q",
+      "    │ exact f hp",
+      "    ▼",
+      "no goals ✓"
+    ],
+    "pitfalls": [
+      "It must finish the goal completely. If a piece is missing, use `apply` or `refine`.",
+      "Function application needs no commas: `g (f hp)`, not `g(f, hp)`."
+    ],
+    "related": [
+      "apply",
+      "refine",
+      "assumption",
+      "exact?"
+    ],
+    "source": "example (P Q R : Prop) (f : P → Q) (g : Q → R) : P → R := by\n  intro hp\n  exact g (f hp)\n"
+  },
+  {
+    "id": "apply",
+    "name": "apply",
+    "family": "Goal moves",
+    "pack": "core",
+    "tagline": "Work backwards: to get Q, it is enough to get P.",
+    "use": "When a fact or lemma ends in exactly your goal, but you do not have its inputs yet. Each missing input becomes a new goal.",
+    "shape": [
+      "f : P → Q",
+      "⊢ Q",
+      "    │ apply f",
+      "    ▼",
+      "f : P → Q",
+      "⊢ P"
+    ],
+    "pitfalls": [
+      "The end of the lemma must match the goal, not its start. With `f : P → Q`, the goal must be `Q`.",
+      "The goal moves away from what you know. Check that the new goal is still true."
+    ],
+    "related": [
+      "exact",
+      "refine",
+      "have"
+    ],
+    "source": "example (P Q R : Prop) (f : P → Q) (g : Q → R) (hp : P) : R := by\n  apply g\n  apply f\n  exact hp\n"
+  },
+  {
+    "id": "refine",
+    "name": "refine / exists",
+    "family": "Goal moves",
+    "pack": "core",
+    "tagline": "Give the parts you have. Leave a ?_ for each part you owe.",
+    "use": "For `∃` and `∧` goals: name the witness now, prove its properties next. `exists 1` is the short form when only the witness is needed.",
+    "shape": [
+      "⊢ ∃ n, n < a ∧ 0 < n",
+      "    │ refine ⟨1, ?_, ?_⟩",
+      " ┌──┴──────┐",
+      " ▼         ▼",
+      "⊢ 1 < a   ⊢ 0 < 1"
+    ],
+    "pitfalls": [
+      "Write `?_`, not `_`. With `_` Lean tries to work the part out alone, and complains if it cannot.",
+      "Choose the witness with care. A wrong one leaves you with a goal that is false.",
+      "With Mathlib you will often see `use 1` for the same move."
+    ],
+    "related": [
+      "exact",
+      "constructor",
+      "obtain"
+    ],
+    "source": "example (a : Nat) (h : 3 < a) : ∃ n, n < a ∧ 0 < n := by\n  refine ⟨1, ?_, ?_⟩\n  · omega\n  · omega\n"
+  },
+  {
+    "id": "exfalso",
+    "name": "exfalso",
+    "family": "Goal moves",
+    "pack": "core",
+    "tagline": "Forget the goal. Show that the bag contradicts itself.",
+    "use": "When you are in an impossible case. From `False` everything follows, so the goal itself no longer matters.",
+    "shape": [
+      "h : ¬P",
+      "hp : P",
+      "⊢ Q",
+      "    │ exfalso",
+      "    ▼",
+      "⊢ False"
+    ],
+    "pitfalls": [
+      "You lose the old goal, so use it only when your facts really clash.",
+      "`h : ¬P` is a function into `False`: finish with `exact h hp`."
+    ],
+    "related": [
+      "contradiction",
+      "by_contra",
+      "omega"
+    ],
+    "source": "example (P Q : Prop) (h : ¬P) (hp : P) : Q := by\n  exfalso\n  exact h hp\n"
+  },
+  {
+    "id": "show",
+    "name": "show",
+    "family": "Goal moves",
+    "pack": "core",
+    "tagline": "Restate the goal in words you prefer.",
+    "use": "When the goal is hidden behind notation or a definition, and you want to see what it really says. It also helps the next reader.",
+    "shape": [
+      "⊢ ¬¬P",
+      "    │ show ¬P → False",
+      "    ▼",
+      "⊢ ¬P → False"
+    ],
+    "pitfalls": [
+      "The new wording must mean the same just by unfolding. For `a = b` against `b = a` you need `symm`.",
+      "It proves nothing on its own; it only changes how the goal is written."
+    ],
+    "related": [
+      "unfold",
+      "rfl",
+      "symm"
+    ],
+    "source": "example (P : Prop) (hp : P) : ¬¬P := by\n  show ¬P → False\n  intro hn\n  exact hn hp\n"
+  },
+  {
+    "id": "symm",
+    "name": "symm",
+    "family": "Goal moves",
+    "pack": "core",
+    "tagline": "Turn an equation around.",
+    "use": "When you have `a = b` and the goal says `b = a`. It works for `↔` as well.",
+    "shape": [
+      "h : a = b",
+      "⊢ b = a",
+      "    │ symm",
+      "    ▼",
+      "⊢ a = b"
+    ],
+    "pitfalls": [
+      "For a fact in the bag, write `h.symm` where you use it, or `symm at h`.",
+      "To rewrite from right to left you do not need it: `rw [← h]`."
+    ],
+    "related": [
+      "rw",
+      "exact",
+      "calc"
+    ],
+    "source": "example (a b : Nat) (h : a = b) : b = a := by\n  symm\n  exact h\n"
+  },
+  {
+    "id": "funext",
+    "name": "funext",
+    "family": "Goal moves",
+    "pack": "core",
+    "tagline": "Two functions are equal if they agree on every input.",
+    "use": "When the goal is `f = g` for functions. It hands you an arbitrary input and asks about the values.",
+    "shape": [
+      "⊢ f = g",
+      "    │ funext n",
+      "    ▼",
+      "n : Nat",
+      "⊢ f n = g n"
+    ],
+    "pitfalls": [
+      "Only for equations between functions. For sets, use `ext`.",
+      "Two inputs? Name both at once: `funext a b`."
+    ],
+    "related": [
+      "ext",
+      "congr",
+      "intro"
+    ],
+    "source": "example (f g : Nat → Nat) (h : ∀ n, f n = g n) : f = g := by\n  funext n\n  exact h n\n"
+  },
+  {
+    "id": "have",
+    "name": "have",
+    "family": "Bag moves",
+    "pack": "core",
+    "tagline": "Prove a small fact now, keep it in the bag for later.",
+    "use": "When the paper proof says \"note that ...\". Name the step, prove it, then use it like any other fact.",
+    "shape": [
+      "⊢ 0 < a * a",
+      "    │ have pos : 0 < a := by ...",
+      "    ▼",
+      "pos : 0 < a",
+      "⊢ 0 < a * a"
+    ],
+    "pitfalls": [
+      "The goal does not move. You still have to use the new fact.",
+      "`have` keeps the statement and forgets how it was made. To name a value, use `let` or `set`.",
+      "It needs `:=` before the proof, not `=`."
+    ],
+    "related": [
+      "obtain",
+      "specialize",
+      "exact",
+      "calc"
+    ],
+    "source": "example (a b : Nat) (h : a = b + 1) : 0 < a * a := by\n  have pos : 0 < a := by omega\n  exact Nat.mul_pos pos pos\n"
+  },
+  {
+    "id": "assumption",
+    "name": "assumption",
+    "family": "Bag moves",
+    "pack": "core",
+    "tagline": "The answer is already in the bag. Go and find it.",
+    "use": "When some fact in the bag is exactly the goal and you do not care which. It pairs well with `<;>`.",
+    "shape": [
+      "hp : P",
+      "hq : Q",
+      "⊢ P",
+      "    │ assumption",
+      "    ▼",
+      "no goals ✓"
+    ],
+    "pitfalls": [
+      "The fact must be the goal as it stands. It will not feed `h : ∀ n, P n` the number 3 for you.",
+      "It fails if the fact is there but written differently. Try `simpa using h`."
+    ],
+    "related": [
+      "exact",
+      "contradiction",
+      "repeat"
+    ],
+    "source": "example (P Q : Prop) (hp : P) : Q → P := by\n  intro hq\n  assumption\n"
+  },
+  {
+    "id": "contradiction",
+    "name": "contradiction",
+    "family": "Bag moves",
+    "pack": "core",
+    "tagline": "The bag holds a clash, so there is nothing to prove.",
+    "use": "When you can point at the clash: `h : P` next to `hn : ¬P`, a fact `False`, or something impossible such as `n + 1 = 0`.",
+    "shape": [
+      "hp : P",
+      "hn : ¬P",
+      "⊢ Q",
+      "    │ contradiction",
+      "    ▼",
+      "no goals ✓"
+    ],
+    "pitfalls": [
+      "It looks for a plain clash and does not combine facts. For `a < b` with `b < a`, use `omega`.",
+      "If you have to argue first, do that with `exfalso`."
+    ],
+    "related": [
+      "exfalso",
+      "omega",
+      "cases"
+    ],
+    "source": "example (P Q : Prop) (hp : P) : ¬P → Q := by\n  intro hn\n  contradiction\n"
+  },
+  {
+    "id": "specialize",
+    "name": "specialize",
+    "family": "Bag moves",
+    "pack": "tcs",
+    "tagline": "Feed a value to a \"for all\" fact in the bag.",
+    "use": "When `h` holds for every `n` and you only need it for one. The general fact is replaced by the special one.",
+    "shape": [
+      "h : ∀ n, 0 < f n",
+      "    │ specialize h 3",
+      "    ▼",
+      "h : 0 < f 3"
+    ],
+    "pitfalls": [
+      "The general `h` is gone afterwards. If you need it again, use `have h3 := h 3`.",
+      "Give the inputs in order, and no more than `h` can take."
+    ],
+    "related": [
+      "have",
+      "obtain",
+      "apply"
+    ],
+    "source": "import Mathlib.Tactic\n\nexample (f : ℕ → ℝ) (h : ∀ n, 0 < f n) : 0 ≤ f 3 := by\n  specialize h 3\n  exact le_of_lt h\n"
+  },
+  {
+    "id": "set",
+    "name": "set",
+    "family": "Bag moves",
+    "pack": "tcs",
+    "tagline": "Give a long expression a short name, everywhere at once.",
+    "use": "When the same expression keeps coming back, like the gap `x - y` in a regret bound. The goal and the bag both become shorter.",
+    "shape": [
+      "h : 0 ≤ x - y",
+      "⊢ (x - y) ^ 2 + (x - y) ≥ 0",
+      "    │ set d := x - y with hd",
+      "    ▼",
+      "h : 0 ≤ d",
+      "hd : d = x - y",
+      "⊢ d ^ 2 + d ≥ 0"
+    ],
+    "pitfalls": [
+      "It renames what is there now. An `x - y` that appears later keeps its long name.",
+      "Add `with hd` to keep the equation. You will want it to go back."
+    ],
+    "related": [
+      "have",
+      "rw",
+      "unfold"
+    ],
+    "source": "import Mathlib.Tactic\n\nexample (x y : ℝ) (h : 0 ≤ x - y) : (x - y) ^ 2 + (x - y) ≥ 0 := by\n  set d := x - y with hd\n  positivity\n"
+  },
+  {
+    "id": "constructor",
+    "name": "constructor",
+    "family": "Cases and splits",
+    "pack": "core",
+    "tagline": "Split \"P and Q\" into two smaller jobs.",
+    "use": "When the goal is `P ∧ Q` or `P ↔ Q`. Each half becomes its own goal; give each one a bullet.",
+    "shape": [
+      "⊢ P ∧ Q",
+      "    │ constructor",
+      " ┌──┴───┐",
+      " ▼      ▼",
+      "⊢ P    ⊢ Q"
+    ],
+    "pitfalls": [
+      "Start each half with `·`, so that Lean and you agree on which goal is being solved.",
+      "On `∃` it does not ask you for the witness first. Use `refine ⟨w, ?_⟩` there."
+    ],
+    "related": [
+      "refine",
+      "left",
+      "repeat"
+    ],
+    "source": "example (P Q : Prop) (hp : P) (hq : Q) : P ∧ Q := by\n  constructor\n  · exact hp\n  · exact hq\n"
+  },
+  {
+    "id": "left",
+    "name": "left / right",
+    "family": "Cases and splits",
+    "pack": "core",
+    "tagline": "Choose which side of an \"or\" you will prove.",
+    "use": "When the goal is `P ∨ Q` and you know which side holds.",
+    "shape": [
+      "⊢ P ∨ Q",
+      "    │ right",
+      "    ▼",
+      "⊢ Q"
+    ],
+    "pitfalls": [
+      "It is a commitment. Pick the wrong side and the goal may become false.",
+      "If the side depends on the case you are in, split first with `cases` or `by_cases`.",
+      "`P ∨ Q ∨ R` means `P ∨ (Q ∨ R)`: the middle one is `right`, then `left`."
+    ],
+    "related": [
+      "cases",
+      "by_cases",
+      "constructor"
+    ],
+    "source": "example (P Q R : Prop) (hq : Q) : P ∨ Q ∨ R := by\n  right\n  left\n  exact hq\n"
+  },
+  {
+    "id": "cases",
+    "name": "cases",
+    "family": "Cases and splits",
+    "pack": "core",
+    "tagline": "Ask how a fact came to be. Prove the goal once for each answer.",
+    "use": "When the bag holds `h : P ∨ Q`, or a value that can be built in several ways and you need no induction hypothesis.",
+    "shape": [
+      "h : P ∨ Q",
+      "⊢ R",
+      "    │ cases h with ...",
+      " ┌──┴───────┐",
+      " ▼          ▼",
+      "hp : P     hq : Q",
+      "⊢ R        ⊢ R"
+    ],
+    "pitfalls": [
+      "This splits what you have. To choose a side of the goal, use `left` or `right`.",
+      "The branches have fixed names: `inl` and `inr` for `∨`, `zero` and `succ k` for `Nat`.",
+      "Every branch needs a proof. For an impossible one, try `contradiction`."
+    ],
+    "related": [
+      "obtain",
+      "induction",
+      "by_cases",
+      "match"
+    ],
+    "source": "example (P Q : Prop) (h : P ∨ Q) : Q ∨ P := by\n  cases h with\n  | inl hp =>\n    right\n    exact hp\n  | inr hq =>\n    left\n    exact hq\n"
+  },
+  {
+    "id": "obtain",
+    "name": "obtain / rcases",
+    "family": "Cases and splits",
+    "pack": "core",
+    "tagline": "Open a packed fact and name what is inside.",
+    "use": "When the bag holds an `∃` or an `∧`. `obtain ⟨n, hn⟩ := h` is \"let n be such a number\"; `rcases h with ⟨n, hn⟩` is the same move.",
+    "shape": [
+      "h : ∃ n, P n ∧ Q n",
+      "    │ obtain ⟨n, hp, hq⟩ := h",
+      "    ▼",
+      "n : Nat",
+      "hp : P n",
+      "hq : Q n"
+    ],
+    "pitfalls": [
+      "The pattern must follow the shape: `⟨a, b⟩` for `∧` and `∃`, but `ha | hb` for `∨`.",
+      "Type the brackets as `\\<` and `\\>`. Round ones do not work here.",
+      "`h` is used up. Use `_` for a part you do not need."
+    ],
+    "related": [
+      "cases",
+      "have",
+      "refine"
+    ],
+    "source": "example (P Q : Nat → Prop) (h : ∃ n, P n ∧ Q n) : ∃ n, Q n := by\n  obtain ⟨n, _, hq⟩ := h\n  exact ⟨n, hq⟩\n"
+  },
+  {
+    "id": "by_cases",
+    "name": "by_cases",
+    "family": "Cases and splits",
+    "pack": "core",
+    "tagline": "Either P holds or it does not. Do both.",
+    "use": "When the argument depends on a yes/no question that nothing in the bag answers.",
+    "shape": [
+      "⊢ R",
+      "    │ by_cases hp : P",
+      " ┌──┴───────┐",
+      " ▼          ▼",
+      "hp : P     hp : ¬P",
+      "⊢ R        ⊢ R"
+    ],
+    "pitfalls": [
+      "Give the assumption a name (`hp :`), or you will not be able to refer to it.",
+      "If the bag already has `P ∨ Q`, use `cases` on that instead."
+    ],
+    "related": [
+      "cases",
+      "left",
+      "by_contra"
+    ],
+    "source": "example (P Q : Prop) (h : ¬P → Q) : P ∨ Q := by\n  by_cases hp : P\n  · exact Or.inl hp\n  · exact Or.inr (h hp)\n"
+  },
+  {
+    "id": "induction",
+    "name": "induction",
+    "family": "Cases and splits",
+    "pack": "core",
+    "tagline": "Prove it for zero, then climb one step at a time.",
+    "use": "When the claim is about every `n : Nat`, list or tree, and the case for `k + 1` leans on the case for `k`.",
+    "shape": [
+      "⊢ P n",
+      "    │ induction n with ...",
+      " ┌──┴───┐",
+      " ▼      ▼",
+      "⊢ P 0  ih : P k",
+      "       ⊢ P (k + 1)"
+    ],
+    "pitfalls": [
+      "If you never use `ih`, plain `cases` is enough.",
+      "To use `ih` with a different `m`, keep `m` general: `induction n generalizing m with`.",
+      "Induct on the variable that the definition recurses on. For `+` on `Nat` that is the number on the right."
+    ],
+    "related": [
+      "cases",
+      "match",
+      "rw",
+      "omega"
+    ],
+    "source": "example (n : Nat) : 0 + n = n := by\n  induction n with\n  | zero =>\n    rfl\n  | succ k ih =>\n    rw [← Nat.add_assoc]\n    rw [ih]\n"
+  },
+  {
+    "id": "match",
+    "name": "match",
+    "family": "Cases and splits",
+    "pack": "core",
+    "tagline": "Split by pattern, the way you write a recursive program.",
+    "use": "When you want to name the shapes yourself, such as `0` and `k + 1`, or look at two things at once.",
+    "shape": [
+      "h : n ≠ 0",
+      "    │ match n with",
+      " ┌──┴──────┐",
+      " ▼         ▼",
+      "h : 0 ≠ 0  h : k + 1 ≠ 0"
+    ],
+    "pitfalls": [
+      "The patterns must cover everything, or Lean reports missing cases.",
+      "There is no induction hypothesis here. Use `induction` if you need one."
+    ],
+    "related": [
+      "cases",
+      "induction",
+      "obtain"
+    ],
+    "source": "example (n : Nat) (h : n ≠ 0) : ∃ k, n = k + 1 := by\n  match n with\n  | 0 =>\n    contradiction\n  | k + 1 =>\n    exact ⟨k, rfl⟩\n"
+  },
+  {
+    "id": "repeat",
+    "name": "<;> / repeat",
+    "family": "Cases and splits",
+    "pack": "core",
+    "tagline": "One order for many goals.",
+    "use": "When a split leaves several goals with the same proof. `s <;> t` runs `t` on every goal that `s` makes, `all_goals t` on every open goal, and `repeat t` runs `t` until it fails.",
+    "shape": [
+      "⊢ (P ∧ Q) ∧ (Q ∧ P)",
+      "    │ constructor <;> constructor",
+      " ┌──┴─┬────┬────┐",
+      " ▼    ▼    ▼    ▼",
+      " ⊢ P  ⊢ Q  ⊢ Q  ⊢ P",
+      " └──┬─┴────┴────┘",
+      "    ▼ all_goals assumption",
+      "no goals ✓"
+    ],
+    "pitfalls": [
+      "`repeat` follows the first goal and can leave the others untouched. `repeat'` visits all of them.",
+      "Do not `repeat` a tactic that always succeeds. It has no reason to stop.",
+      "Write the long version first. Shorten it when it works."
+    ],
+    "related": [
+      "constructor",
+      "assumption",
+      "cases"
+    ],
+    "source": "example (P Q : Prop) (hp : P) (hq : Q) : (P ∧ Q) ∧ (Q ∧ P) := by\n  constructor <;> constructor\n  all_goals assumption\n"
+  },
+  {
+    "id": "by_contra",
+    "name": "by_contra",
+    "family": "Goal moves",
+    "pack": "tcs",
+    "tagline": "Suppose the claim is false, and look for trouble.",
+    "use": "When the negation gives you something to work with. A classic: to show `a ≤ b`, suppose `b < a` and use the gap.",
+    "shape": [
+      "⊢ a ≤ b",
+      "    │ by_contra hab",
+      "    ▼",
+      "hab : ¬a ≤ b",
+      "⊢ False"
+    ],
+    "pitfalls": [
+      "The new fact starts with `¬`. Run `push_neg at hab`, or write `by_contra! hab` to do both.",
+      "If the goal is already `¬P`, plain `intro h` is enough."
+    ],
+    "related": [
+      "push_neg",
+      "exfalso",
+      "by_cases"
+    ],
+    "source": "import Mathlib.Tactic\n\nexample (a b : ℝ) (h : ∀ ε > 0, a < b + ε) : a ≤ b := by\n  by_contra hab\n  push_neg at hab\n  have hb := h (a - b) (by linarith)\n  linarith\n"
+  },
+  {
+    "id": "ext",
+    "name": "ext",
+    "family": "Goal moves",
+    "pack": "tcs",
+    "tagline": "Two sets are equal if they have the same elements.",
+    "use": "When the goal is an equation between sets, finsets or functions. It hands you one element and asks about membership.",
+    "shape": [
+      "⊢ A ∩ B = B ∩ A",
+      "    │ ext x",
+      "    ▼",
+      "x : ℕ",
+      "⊢ x ∈ A ∩ B ↔ x ∈ B ∩ A"
+    ],
+    "pitfalls": [
+      "For sets the new goal is an `↔`. Split it with `constructor`, or finish with `simp`.",
+      "Name the element: `ext x`. Otherwise you cannot refer to it."
+    ],
+    "related": [
+      "funext",
+      "constructor",
+      "congr"
+    ],
+    "source": "import Mathlib.Tactic\n\nexample (A B : Set ℕ) : A ∩ B = B ∩ A := by\n  ext x\n  exact and_comm\n"
+  },
+  {
+    "id": "rfl",
+    "name": "rfl",
+    "family": "Rewriting",
+    "pack": "core",
+    "tagline": "Both sides are the same thing. Nothing to argue.",
+    "use": "When the two sides become identical just by unfolding definitions and computing.",
+    "shape": [
+      "⊢ n + 0 = n",
+      "    │ rfl",
+      "    ▼",
+      " n = n ✓",
+      "no goals"
+    ],
+    "pitfalls": [
+      "\"Equal\" is not enough. `n + 0 = n` works, but `0 + n = n` needs induction: `+` computes on its right side.",
+      "`rw` tries `rfl` by itself at the end, so a `rfl` after it is often one too many."
+    ],
+    "related": [
+      "rw",
+      "decide",
+      "show",
+      "simp"
+    ],
+    "source": "example : ∀ n : Nat, n + 0 = n := by\n  intro n\n  rfl\n"
+  },
+  {
+    "id": "rw",
+    "name": "rw",
+    "family": "Rewriting",
+    "pack": "core",
+    "tagline": "Swap one side of an equation for the other.",
+    "use": "When `h : a = b` and the goal mentions `a`. Every copy of `a` turns into `b`.",
+    "shape": [
+      "h : a = b",
+      "⊢ a + 1 = c + 1",
+      "    │ rw [h]",
+      "    ▼",
+      "⊢ b + 1 = c + 1"
+    ],
+    "pitfalls": [
+      "The left side must be in the goal as written. To go from right to left, use `rw [← h]`.",
+      "It tries `rfl` afterwards, so the goal may close without another step.",
+      "It cannot reach inside `fun`, `∀` or `∑`. Use `simp only [h]` there."
+    ],
+    "related": [
+      "simp",
+      "rfl",
+      "calc",
+      "symm"
+    ],
+    "source": "example (a b c : Nat) (h : a = b) (k : b = c) : a + 1 = c + 1 := by\n  rw [h]\n  rw [k]\n"
+  },
+  {
+    "id": "simp",
+    "name": "simp",
+    "family": "Rewriting",
+    "pack": "core",
+    "tagline": "Tidy up with every simplification Lean knows.",
+    "use": "When the goal is cluttered with things like `+ 0`, `++ []` or `∧ True`. Add your own facts in brackets: `simp [h]`.",
+    "shape": [
+      "⊢ (xs ++ []).length + n",
+      "    = xs.length",
+      "    │ simp",
+      "    ▼",
+      "⊢ n = 0"
+    ],
+    "pitfalls": [
+      "It does not look at your bag unless you say so: `simp [h]`, or `simp [*]` for everything.",
+      "In the middle of a proof, prefer `simp only [...]`. The full set changes between versions.",
+      "`simp?` prints the exact list it used, ready to paste."
+    ],
+    "related": [
+      "simpa",
+      "rw",
+      "unfold",
+      "grind"
+    ],
+    "source": "example (xs : List Nat) (n : Nat) (h : n = 0) : (xs ++ []).length + n = xs.length := by\n  simp\n  exact h\n"
+  },
+  {
+    "id": "unfold",
+    "name": "unfold",
+    "family": "Rewriting",
+    "pack": "core",
+    "tagline": "Replace a name by its definition.",
+    "use": "When the goal mentions something you defined and the proof depends on what is inside.",
+    "shape": [
+      "⊢ square n = 9",
+      "    │ unfold square",
+      "    ▼",
+      "⊢ n * n = 9"
+    ],
+    "pitfalls": [
+      "For a recursive function this can print a messy `match`. `simp only [f]` or `rw [f]` is often cleaner.",
+      "Use it once the definition matters, not before. A name is easier to read than its body."
+    ],
+    "related": [
+      "show",
+      "simp",
+      "rw"
+    ],
+    "source": "def square (n : Nat) : Nat := n * n\n\nexample (n : Nat) (h : n = 3) : square n = 9 := by\n  unfold square\n  rw [h]\n"
+  },
+  {
+    "id": "congr",
+    "name": "congr",
+    "family": "Rewriting",
+    "pack": "core",
+    "tagline": "Same function on both sides? Compare the inputs.",
+    "use": "When both sides have the same outer shape and differ only inside.",
+    "shape": [
+      "⊢ f (a + 1) = f (b + 1)",
+      "    │ congr 1",
+      "    ▼",
+      "⊢ a + 1 = b + 1"
+    ],
+    "pitfalls": [
+      "Plain `congr` digs as deep as it can. From `f (a + b) = f (b + a)` it asks for `a = b`, which is hopeless.",
+      "`congr 1` opens one layer only. Raise the number if you need more."
+    ],
+    "related": [
+      "funext",
+      "rw",
+      "gcongr"
+    ],
+    "source": "example (f : Nat → Nat) (a b : Nat) (h : a = b) : f (a + 1) = f (b + 1) := by\n  congr 1\n  omega\n"
+  },
+  {
+    "id": "calc",
+    "name": "calc",
+    "family": "Rewriting",
+    "pack": "core",
+    "tagline": "A chain of steps, laid out as on paper.",
+    "use": "When the proof is a chain such as `a < b ≤ c < d`. Each line gives one link and its reason.",
+    "shape": [
+      "a < b       := h",
+      "  │",
+      "_ ≤ c       := k",
+      "  │",
+      "_ < c + 1   := ...",
+      "════════════════════",
+      "a < c + 1"
+    ],
+    "pitfalls": [
+      "`_` stands for the right side of the line above. Do not write it out again.",
+      "The first left side and the last right side must match the goal.",
+      "Line the steps up in one column."
+    ],
+    "related": [
+      "rw",
+      "have",
+      "gcongr",
+      "linarith"
+    ],
+    "source": "example (a b c : Nat) (h : a < b) (k : b ≤ c) : a < c + 1 := by\n  calc a < b := h\n    _ ≤ c := k\n    _ < c + 1 := Nat.lt_succ_self c\n"
+  },
+  {
+    "id": "simpa",
+    "name": "simpa",
+    "family": "Rewriting",
+    "pack": "tcs",
+    "tagline": "Tidy both sides, then they match.",
+    "use": "When a fact in the bag is your goal up to clutter. `simpa using h` simplifies `h` and the goal, then compares.",
+    "shape": [
+      "h : a + 0 ≤ b * 1",
+      "⊢ a ≤ b",
+      "    │ simpa using h",
+      "    ▼",
+      " a ≤ b  matches  a ≤ b ✓",
+      "no goals"
+    ],
+    "pitfalls": [
+      "It has to finish the goal. If the two sides still differ, the error shows both after tidying.",
+      "Pass lemmas in brackets: `simpa [h2] using h`."
+    ],
+    "related": [
+      "simp",
+      "exact",
+      "assumption"
+    ],
+    "source": "import Mathlib.Tactic\n\nexample (a b : ℝ) : a + 0 ≤ b * 1 → a ≤ b := by\n  intro h\n  simpa using h\n"
+  },
+  {
+    "id": "push_neg",
+    "name": "push_neg",
+    "family": "Rewriting",
+    "pack": "tcs",
+    "tagline": "Move \"not\" inwards: not-for-all becomes there-is-one-not.",
+    "use": "When a fact or goal starts with `¬` in front of `∀`, `∃`, `≤` or `→`. The result is what you would write on paper.",
+    "shape": [
+      "h : ¬∀ n, f n ≤ 5",
+      "    │ push_neg at h",
+      "    ▼",
+      "h : ∃ n, 5 < f n"
+    ],
+    "pitfalls": [
+      "Say where: without `at h` it works on the goal.",
+      "`¬(P → Q)` becomes `P ∧ ¬Q`, not `P → ¬Q`."
+    ],
+    "related": [
+      "by_contra",
+      "obtain",
+      "simp"
+    ],
+    "source": "import Mathlib.Tactic\n\nexample (f : ℕ → ℕ) (h : ¬ ∀ n, f n ≤ 5) : ∃ n, 5 < f n := by\n  push_neg at h\n  exact h\n"
+  },
+  {
+    "id": "push_cast",
+    "name": "push_cast",
+    "family": "Rewriting",
+    "pack": "tcs",
+    "tagline": "Move the ↑ inwards, down to the variables.",
+    "use": "When whole numbers sit inside real ones. `↑` marks the change of type, and this pushes it past `+`, `*` and `^`.",
+    "shape": [
+      "⊢ x * 2 = ↑((a + b) * 2)",
+      "    │ push_cast",
+      "    ▼",
+      "⊢ x * 2 = (↑a + ↑b) * 2"
+    ],
+    "pitfalls": [
+      "It cannot pass a subtraction in `ℕ`, since `3 - 5 = 0` there. Give it `Nat.cast_sub h` with `h : a ≤ b`.",
+      "`norm_cast` goes the other way and gathers the arrows outside."
+    ],
+    "related": [
+      "norm_num",
+      "ring",
+      "rw"
+    ],
+    "source": "import Mathlib.Tactic\n\nexample (a b : ℕ) (x : ℝ) (h : x = a + b) : x * 2 = ((a + b) * 2 : ℕ) := by\n  push_cast\n  rw [h]\n"
+  },
+  {
+    "id": "omega",
+    "name": "omega",
+    "family": "Arithmetic",
+    "pack": "core",
+    "tagline": "Settles linear facts about whole numbers, using the bag.",
+    "use": "When the goal is about `Nat` or `Int` with `+`, `-`, `<`, `≤`, `=`, and multiplying or dividing by fixed numbers.",
+    "shape": [
+      "h : 2 * a < b",
+      "k : b ≤ a",
+      "⊢ False",
+      "    │ omega",
+      "    ▼",
+      "no goals ✓"
+    ],
+    "pitfalls": [
+      "`a * b` with two variables is a black box to it. Prove what you need about the product first.",
+      "It does not open your definitions. `unfold` them before you call it.",
+      "Whole numbers only. For reals use `linarith`."
+    ],
+    "related": [
+      "linarith",
+      "decide",
+      "grind",
+      "norm_num"
+    ],
+    "source": "example (a b : Nat) : 2 * a < b → ¬ (b ≤ a) := by\n  intro h\n  intro k\n  omega\n"
+  },
+  {
+    "id": "ring",
+    "name": "ring",
+    "family": "Arithmetic",
+    "pack": "tcs",
+    "tagline": "Proves identities by expanding both sides.",
+    "use": "When the two sides are equal for all values, by school algebra: squares of sums, regrouping, common factors.",
+    "shape": [
+      "⊢ x^2 + 2*x*y + y^2",
+      "    = (x + y)^2",
+      "    │ ring",
+      "    ▼",
+      "no goals ✓"
+    ],
+    "pitfalls": [
+      "It never looks at the bag. If you need `h : x + y = 1`, rewrite with it first.",
+      "It will not cancel `x / x`, since `x` might be 0. Use `field_simp` with `x ≠ 0`.",
+      "Equations only. For `≤`, use `linarith` or `nlinarith`."
+    ],
+    "related": [
+      "field_simp",
+      "abel",
+      "linarith",
+      "norm_num"
+    ],
+    "source": "import Mathlib.Tactic\n\nexample (x y : ℝ) (h : x + y = 1) : x ^ 2 + 2 * x * y + y ^ 2 = 1 := by\n  have sq : x ^ 2 + 2 * x * y + y ^ 2 = (x + y) ^ 2 := by\n    ring\n  rw [sq, h]\n  norm_num\n"
+  },
+  {
+    "id": "linarith",
+    "name": "linarith",
+    "family": "Arithmetic",
+    "pack": "tcs",
+    "tagline": "Adds up the inequalities in your bag.",
+    "use": "When the goal follows by adding known inequalities, each multiplied by a fixed number. Works for reals and other ordered fields.",
+    "shape": [
+      "h₁ : a ≤ b",
+      "h₂ : b < c",
+      "⊢ 2 * a < 2 * c",
+      "    │ linarith",
+      "    ▼",
+      "no goals ✓"
+    ],
+    "pitfalls": [
+      "It does not multiply facts together. For that, try `nlinarith`.",
+      "It will not fill in a `∀` for you. Pass the instance: `linarith [h 1 one_pos]`."
+    ],
+    "related": [
+      "nlinarith",
+      "omega",
+      "gcongr",
+      "positivity"
+    ],
+    "source": "import Mathlib.Tactic\n\nexample (a b c : ℝ) (h₁ : a ≤ b) : b < c → 2 * a < 2 * c := by\n  intro h₂\n  linarith\n"
+  },
+  {
+    "id": "nlinarith",
+    "name": "nlinarith",
+    "family": "Arithmetic",
+    "pack": "tcs",
+    "tagline": "linarith that also multiplies pairs of facts.",
+    "use": "When the goal has squares or products. Give it the key product as a hint, for example `nlinarith [sq_nonneg (x - y)]`.",
+    "shape": [
+      "h₀ : 0 ≤ p",
+      "h₁ : p ≤ 1",
+      "⊢ p ^ 2 ≤ p",
+      "    │ nlinarith",
+      "    ▼  uses  0 ≤ p * (1 - p)",
+      "no goals ✓"
+    ],
+    "pitfalls": [
+      "It searches, so it can be slow or miss. A good hint is worth more than a retry.",
+      "Find the hint on paper: which square or product, once expanded, gives the goal?",
+      "If it hits the time limit, split the claim with `have`."
+    ],
+    "related": [
+      "linarith",
+      "positivity",
+      "ring"
+    ],
+    "source": "import Mathlib.Tactic\n\nexample (p : ℝ) (h₀ : 0 ≤ p) : p ≤ 1 → p ^ 2 ≤ p := by\n  intro h₁\n  nlinarith\n"
+  },
+  {
+    "id": "positivity",
+    "name": "positivity",
+    "family": "Arithmetic",
+    "pack": "tcs",
+    "tagline": "Shows an expression is positive by looking at its parts.",
+    "use": "For goals `0 < e`, `0 ≤ e` or `e ≠ 0`, where `e` is built from positive things by `+`, `*`, `/`, powers and norms.",
+    "shape": [
+      "hx : 0 < x",
+      "⊢ 0 < x ^ 2 + x / 2",
+      "    │ positivity",
+      "    ▼",
+      "no goals ✓"
+    ],
+    "pitfalls": [
+      "It cannot see through a subtraction: `0 < x - y` needs `linarith`.",
+      "One side must be `0`, as in `0 ≤ e` or `e ≠ 0`. For `a ≤ b`, use `linarith` or `gcongr`."
+    ],
+    "related": [
+      "gcongr",
+      "nlinarith",
+      "field_simp"
+    ],
+    "source": "import Mathlib.Tactic\n\nexample (x : ℝ) : 0 < x → 0 < x ^ 2 + x / 2 := by\n  intro hx\n  positivity\n"
+  },
+  {
+    "id": "gcongr",
+    "name": "gcongr",
+    "family": "Arithmetic",
+    "pack": "tcs",
+    "tagline": "Same shape on both sides of ≤? Compare the parts that differ.",
+    "use": "When you want to replace one piece of a sum or product by something larger. It is the workhorse inside `calc` chains.",
+    "shape": [
+      "hc : 0 ≤ c",
+      "⊢ a * c + 1 ≤ b * c + 1",
+      "    │ gcongr",
+      "    ▼",
+      "⊢ a ≤ b"
+    ],
+    "pitfalls": [
+      "Both sides must have the same shape. `x ≤ y + 1` has no pattern to match.",
+      "It needs to know that factors are not negative. If it cannot tell, you get `0 ≤ c` as an extra goal."
+    ],
+    "related": [
+      "calc",
+      "positivity",
+      "linarith",
+      "congr"
+    ],
+    "source": "import Mathlib.Tactic\n\nexample (a b c : ℝ) (h : a + 1 ≤ b + 1) (hc : 0 ≤ c) : a * c + 1 ≤ b * c + 1 := by\n  gcongr\n  linarith\n"
+  },
+  {
+    "id": "norm_num",
+    "name": "norm_num",
+    "family": "Arithmetic",
+    "pack": "tcs",
+    "tagline": "Does sums with actual numbers.",
+    "use": "When only numerals are left: `1 / 3 + 1 / 6 = 1 / 2`, `(2 : ℝ) < 5`, or `Nat.Prime 97`.",
+    "shape": [
+      "⊢ 1 / 3 + 1 / 6 = 1 / 2",
+      "    │ norm_num",
+      "    ▼",
+      " 1 / 2 = 1 / 2 ✓",
+      "no goals"
+    ],
+    "pitfalls": [
+      "It does not use the inequalities in your bag. For `x < 1`, so `x < 2`, use `linarith`.",
+      "If it turns the goal into `False`, the numbers do not work out. Recheck the statement."
+    ],
+    "related": [
+      "simp",
+      "linarith",
+      "decide",
+      "ring"
+    ],
+    "source": "import Mathlib.Tactic\n\nexample (x : ℝ) (h : x = 1 / 3) : x + 1 / 6 = 1 / 2 := by\n  rw [h]\n  norm_num\n"
+  },
+  {
+    "id": "field_simp",
+    "name": "field_simp",
+    "family": "Arithmetic",
+    "pack": "tcs",
+    "tagline": "Clears the fractions, so that ring can finish.",
+    "use": "When the goal is an equation with division. It brings everything over a common denominator and cancels.",
+    "shape": [
+      "hx : x ≠ 0     hy : y ≠ 0",
+      "⊢ 1/x + 1/y = (x+y)/(x*y)",
+      "    │ field_simp",
+      "    ▼",
+      "⊢ y + x = x + y"
+    ],
+    "pitfalls": [
+      "It must know each denominator is not 0. Put `x ≠ 0` or `0 < x` in the bag first.",
+      "It clears, it does not always finish. `ring` is the usual next line."
+    ],
+    "related": [
+      "ring",
+      "positivity",
+      "norm_num"
+    ],
+    "source": "import Mathlib.Tactic\n\nexample (x y : ℝ) (hx : x ≠ 0) (hy : y ≠ 0) : 1 / x + 1 / y = (x + y) / (x * y) := by\n  field_simp\n  ring\n"
+  },
+  {
+    "id": "abel",
+    "name": "abel",
+    "family": "Arithmetic",
+    "pack": "tcs",
+    "tagline": "Regroups sums in any commutative group, vectors included.",
+    "use": "When the terms are vectors and `ring` does not apply, because there is no multiplication: only `+`, `-` and whole multiples.",
+    "shape": [
+      "⊢ y + z + x = x + y + z",
+      "    │ abel",
+      "    ▼",
+      "no goals ✓"
+    ],
+    "pitfalls": [
+      "It does not split `a • (x + y)` for a real number `a`. Use `module` for that.",
+      "Like `ring`, it ignores the bag."
+    ],
+    "related": [
+      "ring",
+      "rw",
+      "have"
+    ],
+    "source": "import Mathlib.Tactic\n\nexample {V : Type*} [AddCommGroup V] (x y z : V) (h : x + y = z) : y + z + x = z + z := by\n  have k : y + z + x = (x + y) + z := by\n    abel\n  rw [k, h]\n"
+  },
+  {
+    "id": "decide",
+    "name": "decide",
+    "family": "Search",
+    "pack": "core",
+    "tagline": "Lets Lean check a finite claim by running it.",
+    "use": "When the statement has no free variables and only finitely many cases: facts about `Bool`, or small concrete numbers.",
+    "shape": [
+      "⊢ ∀ x : Bool, (x || !x) = true",
+      "    │ decide",
+      "    ▼",
+      " x = true  ✓   x = false ✓",
+      "no goals"
+    ],
+    "pitfalls": [
+      "It cannot test all of `Nat`. Use `omega`, `simp` or `induction` for \"every n\".",
+      "It computes step by step, so big numbers hit the recursion limit.",
+      "If it says the claim is false, believe it."
+    ],
+    "related": [
+      "omega",
+      "rfl",
+      "norm_num"
+    ],
+    "source": "example : (∀ x : Bool, (x || !x) = true) ∧ ¬ (7 ∣ 30) := by\n  constructor\n  · decide\n  · decide\n"
+  },
+  {
+    "id": "grind",
+    "name": "grind",
+    "family": "Search",
+    "pack": "core",
+    "tagline": "A strong finisher: equalities, cases and arithmetic together.",
+    "use": "When the rest is routine but takes several small steps: use an equation here, split an `or` there, add two numbers.",
+    "shape": [
+      "h : a = b ∨ b = a",
+      "⊢ f a = f b",
+      "    │ grind",
+      "    ▼",
+      "no goals ✓"
+    ],
+    "pitfalls": [
+      "All or nothing: it closes the goal or fails with a long report.",
+      "It does not do induction. Start that yourself, then call it in each branch.",
+      "Give it a missing lemma in brackets: `grind [Nat.add_comm]`."
+    ],
+    "related": [
+      "simp",
+      "omega",
+      "exact?"
+    ],
+    "source": "example (f : Nat → Nat) (a b : Nat) : a = b ∨ b = a → f a = f b := by\n  intro h\n  grind\n"
+  },
+  {
+    "id": "exact?",
+    "name": "exact?",
+    "family": "Search",
+    "pack": "tcs",
+    "tagline": "Searches the library for the lemma that closes your goal.",
+    "use": "When you are sure the fact exists but do not know its name. State it cleanly, run this, then paste the answer.",
+    "shape": [
+      "h : a ≤ b",
+      "⊢ 0 ≤ b - a",
+      "    │ exact?",
+      "    ▼",
+      " Try this:",
+      "   exact sub_nonneg_of_le h"
+    ],
+    "pitfalls": [
+      "It is a search, not a proof step. Replace the line with what it finds; leaving it in is slow.",
+      "It looks for one lemma that finishes the job. Cut the goal down with `have` first.",
+      "It works without Mathlib too, but then there is far less to find."
+    ],
+    "related": [
+      "exact",
+      "apply",
+      "grind"
+    ],
+    "source": "import Mathlib.Tactic\n\nexample (a b : ℝ) : a ≤ b → 0 ≤ b - a := by\n  intro h\n  exact?\n"
+  }
+]
