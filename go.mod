@@ -9,4 +9,5 @@ require (
 	github.com/clipperhouse/uax29/v2 v2.7.0 // indirect
 	github.com/lucasb-eyer/go-colorful v1.5.0 // indirect
 	github.com/mattn/go-runewidth v0.0.34 // indirect
+	github.com/rivo/uniseg v0.4.7 // indirect
 )
