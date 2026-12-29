@@ -330,9 +330,9 @@
   },
   {
     "id": "ring",
-    "title": "After expanding, the two sides still differ",
+    "title": "`ring` could not finish by itself",
     "match": "The .ring. tactic failed to close the goal",
-    "plain": "`ring` proves equations that hold for all values, by expanding both sides. Here something is left over. It never looks at the facts in your bag.",
+    "plain": "`ring` proves equations that hold for all values, by expanding both sides. That was not enough here, so Lean tried `ring_nf`, which tidies up and may leave a goal. Neither looks at the facts in your bag.",
     "picture": [
       "(x + y)^2     ──▶   x^2 + 2*x*y + y^2",
       "                          ▲",
@@ -340,7 +340,8 @@
       "x^2 + y^2     ──▶   x^2         + y^2"
     ],
     "try": [
-      "Compare the two sides in the goal that is left. The difference shows the slip, or the missing fact.",
+      "If a goal is left, compare its two sides. The difference shows the slip, or the missing fact.",
+      "If Lean marks no error, `ring_nf` did finish: write that instead of `ring`.",
       "If you need a fact from the bag, `rw [h]` first, or use `linarith`.",
       "With division, run `field_simp` first, and have `x ≠ 0` in the bag.",
       "For vectors, use `abel` or `module`."
@@ -631,6 +632,7 @@
       "If there are other errors, fix those first. This one often goes away with them.",
       "Read the line that starts with `⊢`: that is what is left. Add steps for it.",
       "If `constructor`, `cases` or `apply` made several goals, give each one its own bullet `·`.",
+      "If `simp` or `ring` came last, this is what it could not finish. After `ring`, compare the two sides: the difference shows the slip.",
       "If `⊢ False` is left, your facts must contradict each other, or an earlier step went wrong."
     ],
     "pack": "core",

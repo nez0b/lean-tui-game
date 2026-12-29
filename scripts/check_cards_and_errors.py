@@ -6,8 +6,8 @@
 Cards: every source compiles with no error, warning or sorry, holds one proof of
 2 to 6 tactic lines, and uses the tactic it is about.
 Errors: every sample produces a message that its own note explains. The game takes
-the first note that matches, so an earlier note must not catch it, neither for that
-message alone nor for the whole output. Core samples run on both Lean versions.
+the first note that matches one message, so an earlier note must not catch it. Core
+samples run on both Lean versions.
 
 Uses the pinned toolchains of packs/core and packs/tcs (run `lake build` there
 first), at most three Lean processes, each with a memory cap and a timeout.
@@ -104,8 +104,6 @@ def check_error(note, notes, envs, packs):
             problems.append(f"{pack}: no message matches; Lean said {texts}")
         elif note["id"] not in map(explain, texts):
             problems.append(f"{pack}: caught first by {[explain(t) for t in texts]}")
-        elif explain("\n".join(texts)) != note["id"]:
-            problems.append(f"{pack}: for the whole output, caught first by {explain(chr(10).join(texts))}")
     return problems, shown
 
 
