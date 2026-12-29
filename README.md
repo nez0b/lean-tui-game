@@ -54,7 +54,7 @@ You write Lean on the left and see what is left to prove on the right, live. Whe
 | `F2` | tactic cards | `ctrl+r` | start over |
 | `F3` | replay your proof step by step | `ctrl+l` | show the whole file |
 | `F4` | solution | `ctrl+p` | go anywhere, search everything |
-| `F5` | next pane | `esc` | back to the map |
+| `F5` | next pane; the lesson widens while you read it | `esc` | back to the map |
 | `F6` / `F7` | guide / moving pictures | `?` | help (outside the editor) |
 
 Symbols are typed as in VS Code: `\to` gives →, `\R` gives ℝ, `\<` gives ⟨. `tab` picks

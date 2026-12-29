@@ -584,9 +584,17 @@ func (s *mission) Draw(a *App, c *tui.Canvas) {
 	if area.W() >= 116 {
 		lw := min(max(area.W()*31/100, 38), 72)
 		gw := min(max(area.W()*29/100, 34), 64)
+		if s.focus == onLesson && s.verdict == nil && lw < 72 { // reading: pictures need the room more than the goal does
+			lw, gw = 72, max(area.W()-72-48, 0)
+			if gw < 34 {
+				gw = 0
+			}
+		}
 		s.drawLesson(a, area.Sub(0, 0, lw, area.H()))
 		s.drawEditor(a, area.Sub(lw, 0, area.W()-lw-gw, area.H()), name, s.focus == onEditor)
-		s.drawRight(a, area.Sub(area.W()-gw, 0, gw, area.H()))
+		if gw > 0 {
+			s.drawRight(a, area.Sub(area.W()-gw, 0, gw, area.H()))
+		}
 	} else {
 		ph := area.H() * 46 / 100
 		pane := area.Sub(0, 0, area.W(), ph)

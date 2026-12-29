@@ -33,6 +33,24 @@ func TestMarkdown(t *testing.T) {
 	}
 }
 
+// Blocks wider than the pane keep their columns.
+func TestFitBlock(t *testing.T) {
+	a := &App{th: art.ThemeByID("")}
+	for _, c := range []struct{ name, src, want string }{
+		{"shared gaps shrink", "  ring          equations in rings\n  omega         linear facts",
+			"▎ ring    equations in rings\n▎ omega   linear facts\n"},
+		{"a cell wraps under its start", "  ring     equations that hold in rings\n  omega    linear facts",
+			"▎ ring    equations that hold\n▎         in rings\n▎ omega   linear facts\n"},
+		{"a cell without room goes below", "  let x ← safeDivide 10 2    -- x = 5\n  return x                   -- five",
+			"▎ let x ← safeDivide 10 2\n▎   -- x = 5\n▎ return x\n▎   -- five\n"},
+		{"what fits stays as it is", "  a        b\n     c", "▎ a        b\n▎    c\n"},
+	} {
+		if got := plain(a.markdown(c.src, 32)); got != c.want {
+			t.Errorf("%s:\n%s\nwant:\n%s", c.name, got, c.want)
+		}
+	}
+}
+
 // Every lesson, guide and hint is laid out without leftover marks.
 func TestLessonsReadWell(t *testing.T) {
 	a := &App{th: art.ThemeByID("")}
@@ -44,7 +62,32 @@ func TestLessonsReadWell(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	letters := func(ls []tui.Line) string { // all but blanks and drawn lines
+		var b strings.Builder
+		for _, l := range ls {
+			for _, r := range strings.TrimPrefix(l.Text(), "▎") {
+				if r != ' ' && r != '─' {
+					b.WriteRune(r)
+				}
+			}
+		}
+		return b.String()
+	}
 	look := func(where, src string) {
+		if !strings.Contains(src, "|--") && !strings.Contains(src, "| --") { // tables mix their cells when they wrap
+			whole := letters(a.markdown(src, 500))
+			for _, w := range []int{28, 32, 40} {
+				narrow := a.markdown(src, w)
+				if letters(narrow) != whole {
+					t.Errorf("%s: at %d columns something is missing", where, w)
+				}
+				for _, l := range narrow {
+					if l.Width() > w {
+						t.Errorf("%s: too wide for %d: %s", where, w, l.Text())
+					}
+				}
+			}
+		}
 		for _, l := range a.markdown(src, 60) {
 			if s := l.Text(); !strings.HasPrefix(s, "▎") && strings.ContainsAny(s, "`") {
 				t.Errorf("%s: %s", where, s)

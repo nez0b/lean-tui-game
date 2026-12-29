@@ -17,18 +17,18 @@
 │ ▎ theorem repeat_assum│  theorem use_second (P Q : Prop) : P → Q → Q := by                   │                       │
 │ ▎   : Prop) : P → P :=│    intro _hp                                                         │                       │
 │ ▎   intro h    -- intr│    intro hq                                                          │                       │
-│ ▎   hypothesis `h : P`│    exact hq                                                          │                       │
-│ ▎   exact h    -- clos│                                                                      │                       │
-│ ▎   goal with `h`     │  theorem compose (P Q R : Prop) : (P → Q) → (Q → R) → P → R := by    │                       │
-│                       │    intro hpq hqr hp                                                  │                       │
-│ Follow the proof state│    exact hqr (hpq hp)                                                │                       │
-│ example:              │                                                                      │                       │
-│ • Before intro h, the ╰──────────────────────────────────────────────────────────────────────╯                       │
+│ ▎              hypothe│    exact hq                                                          │                       │
+│ ▎              P`     │                                                                      │                       │
+│ ▎   exact h    -- clos│  theorem compose (P Q R : Prop) : (P → Q) → (Q → R) → P → R := by    │                       │
+│ ▎              goal wi│    intro hpq hqr hp                                                  │                       │
+│                       │    exact hqr (hpq hp)                                                │                       │
+│ Follow the proof state│                                                                      │                       │
+│ example:              ╰──────────────────────────────────────────────────────────────────────╯                       │
+│ • Before intro h, the goal is P  │ ││                                              ││                                │
 │   → P.                           │ ││                                              ││                                │
 │ • After intro h, you have an     │ ││                                              ││                                │
 │   assumption h : P, and the goal │ ││                                              ││                                │
 │   is P.                          │ ││                                              ││                                │
-│ • After exact h, no goals        │ ││                                              ││                                │
 ╰────────────────────────────────────╯╰──────────────────────────────────────────────╯╰────────────────────────────────╯
  ╭──┴──╮
  │ ◉ ◉ │  3 sorries to replace. ctrl+n jumps from one to the next.

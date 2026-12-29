@@ -679,3 +679,24 @@ func TestMonkey(t *testing.T) {
 		})
 	}
 }
+
+// The lesson takes more room while it is read, and gives it back.
+func TestLessonWidens(t *testing.T) {
+	d := start(t, nil).quiet()
+	d.a.w, d.a.h = 120, 36
+	s := d.open("berkeley/Lec1/first_proofs")
+	edge := func() int { return strings.Index(d.text(), "╮") }
+	narrow := edge()
+	for s.focus != onLesson {
+		d.press("f5")
+	}
+	if wide := edge(); wide <= narrow {
+		t.Errorf("the lesson pane ends at %d while it is read, at %d otherwise", wide, narrow)
+	}
+	for s.focus != onEditor {
+		d.press("f5")
+	}
+	if edge() != narrow {
+		t.Error("the lesson pane stays wide")
+	}
+}

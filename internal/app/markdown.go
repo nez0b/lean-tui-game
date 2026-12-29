@@ -78,18 +78,19 @@ func (a *App) markdown(src string, w int) []tui.Line {
 		}
 		ground := tui.Mix(th.Panel, th.Raised, 0.45)
 		blank()
-		for _, l := range editor.Colored(th, strings.Join(lines, "\n")) {
+		rows, hangs := fitBlock(lines, w-3)
+		for n, l := range editor.Colored(th, strings.Join(rows, "\n")) {
 			for i := range l {
 				if l[i].Style.BG == 0 {
 					l[i].Style.BG = ground
 				}
 			}
-			for i, r := range l.Wrap(w-4, 2) {
-				edge := "▎ "
-				if i > 0 {
-					edge = "▎ "
-				}
-				out = append(out, append(tui.Line{{Text: edge, Style: tui.Style{FG: th.Accent3, BG: ground}}}, r...))
+			hang := 2
+			if n < len(hangs) {
+				hang = hangs[n]
+			}
+			for _, r := range l.Wrap(w-3, hang) {
+				out = append(out, append(tui.Line{{Text: "▎ ", Style: tui.Style{FG: th.Accent3, BG: ground}}}, r...))
 			}
 		}
 		out = append(out, nil)
@@ -192,6 +193,122 @@ func (a *App) markdown(src string, w int) []tui.Line {
 	flush()
 	for len(out) > 0 && len(out[len(out)-1]) == 0 {
 		out = out[:len(out)-1]
+	}
+	return out
+}
+
+// fitBlock narrows a code block or a small picture to w columns without losing
+// its columns. Gaps that all lines share shrink first. What is still too wide
+// is laid out cell by cell: a cell wraps under its own start, and one without
+// room moves to the next row. It returns the rows and, for each, the indent
+// for the parts that Wrap breaks off.
+func fitBlock(lines []string, w int) (rows []string, hangs []int) {
+	const gap, room, step = 3, 12, 2 // spaces that part two cells; the least a cell can wrap in; plain indent
+	widest := 0
+	var text [][]rune
+	for _, l := range lines {
+		r := []rune(strings.TrimRight(l, " "))
+		text = append(text, r)
+		widest = max(widest, len(r))
+	}
+	if widest <= w {
+		return lines, nil
+	}
+	empty := 0 // shared blank columns up to here
+	for x := widest - 1; x >= 0; x-- {
+		blank := true
+		for _, r := range text {
+			blank = blank && (x >= len(r) || r[x] == ' ')
+		}
+		if !blank {
+			empty = 0
+			continue
+		}
+		if empty++; empty > gap {
+			for i, r := range text {
+				if x < len(r) {
+					text[i] = append(r[:x:x], r[x+1:]...)
+				}
+			}
+		}
+	}
+	last := 4 // where the text above hangs
+	for _, r := range text {
+		if len(r) <= w {
+			rows, hangs = append(rows, string(r)), append(hangs, step)
+			continue
+		}
+		row, starts := "", []int{}
+		put := func(at int, cell string) {
+			row += strings.Repeat(" ", max(at-tui.Width(row), 0)) + cell
+			starts = append(starts, at)
+		}
+		flush := func(hang int) {
+			if row != "" {
+				rows, hangs = append(rows, row), append(hangs, hang)
+				row = ""
+			}
+		}
+		for _, c := range cells(r, gap) {
+			size := len([]rune(c.text))
+			at := c.at
+			if at+size > w && at > w-room { // no room there: below, under a cell that has some
+				under := min(at, last)
+				if len(starts) > 0 {
+					flush(step)
+					under = starts[0] + step
+					for _, s := range starts[1:] {
+						if s+size <= w || s <= w-room {
+							under = s
+						}
+					}
+				}
+				at = under
+			}
+			if at < tui.Width(row) {
+				flush(step)
+			}
+			put(at, c.text)
+			if at+size > w {
+				hang := at
+				if len(starts) == 1 && (at == 0 || at != last) { // a line of its own, not one that goes on
+					hang += step
+				}
+				last = at
+				flush(hang)
+			}
+		}
+		if len(starts) > 1 {
+			last = starts[len(starts)-1]
+		}
+		flush(step)
+	}
+	return rows, hangs
+}
+
+type cell struct {
+	at   int
+	text string
+}
+
+// cells splits a line where at least gap spaces stand.
+func cells(line []rune, gap int) []cell {
+	var out []cell
+	for i := 0; i < len(line); {
+		if line[i] == ' ' {
+			i++
+			continue
+		}
+		end, blanks := i, 0
+		for j := i; j < len(line) && blanks < gap; j++ {
+			if line[j] == ' ' {
+				blanks++
+			} else {
+				end, blanks = j+1, 0
+			}
+		}
+		out = append(out, cell{i, string(line[i:end])})
+		i = end
 	}
 	return out
 }

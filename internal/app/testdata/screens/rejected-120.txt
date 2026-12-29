@@ -17,18 +17,18 @@
 │ ▎ theorem repeat_assumption (P   ┃ ││ 36 -- and `hp : P`, what can you feed to     ││   h.symm.                    ┃ │
 │ ▎   : Prop) : P → P := by        ┃ ││        `g` to obtain a proof of `R`?         ││ ▶ If it is nearly right,     ┃ │
 │ ▎   intro h    -- introduces     ┃ ││ 37 theorem compose (P Q R : Prop) : (P →     ││   bring the two together     ┃ │
-│ ▎   hypothesis `h : P`           ┃ ││        Q) → (Q → R) → P → R := by            ││   first with rw or simp, or  ┃ │
-│ ▎   exact h    -- closes the     ┃ ││ 38   sorry                                   ││   try simpa using h.         ┃ │
-│ ▎   goal with `h`                │ ││ 39                                           ││ ▶ If only the ↑ signs        ┃ │
-│                                  │ ││                                              ││   differ, try exact_mod_cast ┃ │
-│ Follow the proof state in this   │ ││                                              ││   h.                         ┃ │
-│ example:                         │ ││                                              ││ ▶ If it is a different       ┃ │
-│ • Before intro h, the goal is P  │ ││                                              ││   statement altogether,      │ │
-│   → P.                           │ ││                                              ││   check that you picked the  │ │
-│ • After intro h, you have an     │ ││                                              ││   right fact from the bag.   │ │
-│   assumption h : P, and the goal │ ││                                              ││                              │ │
-│   is P.                          │ ││                                              ││ Lean's words                 │ │
-│ • After exact h, no goals        │ ││                                              ││ Type mismatch                │ │
+│ ▎              hypothesis `h :   ┃ ││        Q) → (Q → R) → P → R := by            ││   first with rw or simp, or  ┃ │
+│ ▎              P`                │ ││ 38   sorry                                   ││   try simpa using h.         ┃ │
+│ ▎   exact h    -- closes the     │ ││ 39                                           ││ ▶ If only the ↑ signs        ┃ │
+│ ▎              goal with `h`     │ ││                                              ││   differ, try exact_mod_cast ┃ │
+│                                  │ ││                                              ││   h.                         ┃ │
+│ Follow the proof state in this   │ ││                                              ││ ▶ If it is a different       ┃ │
+│ example:                         │ ││                                              ││   statement altogether,      │ │
+│ • Before intro h, the goal is P  │ ││                                              ││   check that you picked the  │ │
+│   → P.                           │ ││                                              ││   right fact from the bag.   │ │
+│ • After intro h, you have an     │ ││                                              ││                              │ │
+│   assumption h : P, and the goal │ ││                                              ││ Lean's words                 │ │
+│   is P.                          │ ││                                              ││ Type mismatch                │ │
 ╰────────────────────────────────────╯╰──────────────────────────────────────────────╯╰────────────────────────────────╯
  ╭──┴──╮
  │ ◉_◉ │  Lean stops at the marked line. The goal panel explains why.

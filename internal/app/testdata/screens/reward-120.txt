@@ -17,18 +17,18 @@
 │ ▎ theorem repeat_assum│                           intro and exact                            │.                    ┃ │
 │ ▎   : Prop) : P → P :=│                                                                      │is nearly right,     ┃ │
 │ ▎   intro h    -- intr│                               ★   ☆   ☆                              │the two together     ┃ │
-│ ▎   hypothesis `h : P`│                                +15 XP                                │with rw or simp, or  ┃ │
-│ ▎   exact h    -- clos│                                                                      │mpa using h.         ┃ │
-│ ▎   goal with `h`     │   ● Planet Tactica is fully charted.                                 │y the ↑ signs        ┃ │
-│                       │   · Start over with ctrl+r, without help, to win all three stars.    │, try exact_mod_cast ┃ │
-│ Follow the proof state│                                                                      │                     ┃ │
-│ example:              │      Next mission      Stay here      Replay the proof      Map      │is a different       ┃ │
-│ • Before intro h, the ╰──────────────────────────────────────────────────────────────────────╯ent altogether,      │ │
-│   → P.                           │ ││                                              ││   check that you picked the  │ │
-│ • After intro h, you have an     │ ││                                              ││   right fact from the bag.   │ │
-│   assumption h : P, and the goal │ ││                                              ││                              │ │
-│   is P.                          │ ││                                              ││ Lean's words                 │ │
-│ • After exact h, no goals        │ ││                                              ││ Type mismatch                │ │
+│ ▎              hypothe│                                +15 XP                                │with rw or simp, or  ┃ │
+│ ▎              P`     │                                                                      │mpa using h.         ┃ │
+│ ▎   exact h    -- clos│   ● Planet Tactica is fully charted.                                 │y the ↑ signs        ┃ │
+│ ▎              goal wi│   · Start over with ctrl+r, without help, to win all three stars.    │, try exact_mod_cast ┃ │
+│                       │                                                                      │                     ┃ │
+│ Follow the proof state│      Next mission      Stay here      Replay the proof      Map      │is a different       ┃ │
+│ example:              ╰──────────────────────────────────────────────────────────────────────╯ent altogether,      │ │
+│ • Before intro h, the goal is P  │ ││                                              ││   check that you picked the  │ │
+│   → P.                           │ ││                                              ││   right fact from the bag.   │ │
+│ • After intro h, you have an     │ ││                                              ││                              │ │
+│   assumption h : P, and the goal │ ││                                              ││ Lean's words                 │ │
+│   is P.                          │ ││                                              ││ Type mismatch                │ │
 ╰────────────────────────────────────╯╰──────────────────────────────────────────────╯╰────────────────────────────────╯
  ╭──┴──╮
  │ ^ ^ │  Lean accepts it. So do I.

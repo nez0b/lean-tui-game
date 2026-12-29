@@ -37,6 +37,9 @@ func main() {
 		}
 		jobs = append(jobs, m)
 	}
+	if len(jobs) == 0 {
+		exitOn(fmt.Errorf("no mission is called %q", want))
+	}
 	began := time.Now()
 	var mu sync.Mutex
 	problems := 0
@@ -72,7 +75,7 @@ func main() {
 	close(queue)
 	wg.Wait()
 	fmt.Printf("%d missions, %d problems, %s\n", len(jobs), problems, time.Since(began).Round(time.Second))
-	if problems > 0 || len(jobs) == 0 {
+	if problems > 0 {
 		os.Exit(1)
 	}
 }

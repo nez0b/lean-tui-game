@@ -41,7 +41,7 @@ func (c *Canvas) PutLine(x, y int, l Line) int {
 // rows start with indent spaces. A word that is too long is broken.
 func (l Line) Wrap(w, indent int) []Line {
 	w = max(w, 8)
-	indent = min(indent, w/2)
+	indent = min(indent, max(w/2, w-12))
 	var rows []Line
 	var row Line
 	used := 0

@@ -528,7 +528,7 @@ const helpText = "" +
 	"| `F1`, `F4` | Hint, solution. They cost stars; starting over wins them back |\n" +
 	"| `F2`, `F6`, `F7` | Tactic cards, guide of this planet, its pictures |\n" +
 	"| `F3` | Replay your proof line by line |\n" +
-	"| `F5` | Move between editor, lesson and goal |\n" +
+	"| `F5` | Move between editor, lesson and goal. The lesson widens while you read it |\n" +
 	"| `ctrl+e` | Open the file in `$VISUAL`, `$EDITOR` or nvim |\n" +
 	"| `ctrl+l` | Show the whole file, with imports and the lesson |\n" +
 	"| `ctrl+r` | Start over |\n\n" +

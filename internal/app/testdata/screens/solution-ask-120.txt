@@ -17,9 +17,10 @@
 │ ▎ theorem repeat_assumption │  rebuilding it from memory is a fair way to learn:       │                             │
 │ ▎   : Prop) : P → P := by   │  start over afterwards for all three.                    │                             │
 │ ▎   intro h    -- introduces│                                                          │                             │
-│ ▎   hypothesis `h : P`      │                                                          │                             │
-│ ▎   exact h    -- closes the│                   Open it      Not yet                   │                             │
-│ ▎   goal with `h`           ╰──────────────────────────────────────────────────────────╯                             │
+│ ▎              hypothesis `h│                                                          │                             │
+│ ▎              P`           │                   Open it      Not yet                   │                             │
+│ ▎   exact h    -- closes the╰──────────────────────────────────────────────────────────╯                             │
+│ ▎              goal with `h`     │ ││                                              ││                                │
 │                                  │ ││                                              ││                                │
 │ Follow the proof state in this   │ ││                                              ││                                │
 │ example:                         │ ││                                              ││                                │
@@ -28,7 +29,6 @@
 │ • After intro h, you have an     │ ││                                              ││                                │
 │   assumption h : P, and the goal │ ││                                              ││                                │
 │   is P.                          │ ││                                              ││                                │
-│ • After exact h, no goals        │ ││                                              ││                                │
 ╰────────────────────────────────────╯╰──────────────────────────────────────────────╯╰────────────────────────────────╯
  ╭──┴──╮
  │ ◉ ◉ │  3 sorries to replace. ctrl+n jumps from one to the next.

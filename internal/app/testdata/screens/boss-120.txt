@@ -20,15 +20,15 @@
 │ go to zero.                      │ ││ 58     simpa using ((hc.tendsto z).comp     ┃││                                │
 │                                  │ ││            hlim).add                        ┃││                                │
 │ ▎ ε = 1, 1/2, 1/3, ...           │ ││ 59       (tendsto_one_div_add_atTop_nhds_ze ┃││                                │
-│ ▎   gives pairs  (p 0, q 0),     │ ││              ro_nat.comp hφ.tendsto_atTop)  ┃││                                │
-│ ▎   (p 1, q 1), (p 2, q 2),      │ ││ 60   have hsaddle : ∀ p' ∈ stdSimplex ℝ ι,  ┃││                                │
-│ ▎   ...                          │ ││          ∀ q' ∈ stdSimplex ℝ κ,             ┃││                                │
-│                                  │ ││ 61       z.1 ⬝ᵥ A *ᵥ q' ≤ p' ⬝ᵥ A *ᵥ z.2    ┃││                                │
-│ The pairs live in a compact set, │ ││              := by                          ┃││                                │
-│ so a subsequence φ converges to  │ ││ 62     intro p' hp' q' hq'                  ┃││                                │
-│ a pair z that still consists of  │ ││ 63     sorry                                ┃││                                │
-│ mixed strategies. Payoffs are    │ ││ 64   sorry                                  ┃││                                │
-│ continuous, so in                │ ││ 65                                          ┃││                                │
+│ ▎   gives pairs  (p 0, q 0), (p  │ ││              ro_nat.comp hφ.tendsto_atTop)  ┃││                                │
+│ ▎   1, q 1), (p 2, q 2), ...     │ ││ 60   have hsaddle : ∀ p' ∈ stdSimplex ℝ ι,  ┃││                                │
+│                                  │ ││          ∀ q' ∈ stdSimplex ℝ κ,             ┃││                                │
+│ The pairs live in a compact set, │ ││ 61       z.1 ⬝ᵥ A *ᵥ q' ≤ p' ⬝ᵥ A *ᵥ z.2    ┃││                                │
+│ so a subsequence φ converges to  │ ││              := by                          ┃││                                │
+│ a pair z that still consists of  │ ││ 62     intro p' hp' q' hq'                  ┃││                                │
+│ mixed strategies. Payoffs are    │ ││ 63     sorry                                ┃││                                │
+│ continuous, so in                │ ││ 64   sorry                                  ┃││                                │
+│                                  │ ││ 65                                          ┃││                                │
 ╰────────────────────────────────────╯╰──────────────────────────────────────────────╯╰────────────────────────────────╯
  ╭──┴──╮
  │ ◉ ◉ │  This one ties the whole planet together. Each sorry you close takes a piece off it.

@@ -58,3 +58,5 @@ Tests had missed all of these, because each page was correct on its own terms:
 - A wrong plain value (`"hi"` where a number belongs) was explained as a wrong *proof*.
 - Titles of error notes were cut off, and `^N` was offered with no `sorry` left.
 - The hint for φ was `\Gf`, the shortest name but not one anybody knows. It is `\phi` now.
+- Aligned two-column notes fell apart in the narrow lesson pane (90 of the 134 Mathlib missions have some).
+  `fitBlock` now wraps each cell under its own start, and the lesson widens while it is read (`F5`).

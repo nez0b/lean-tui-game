@@ -97,6 +97,11 @@ func TestShots(t *testing.T) {
 			s = d.open("berkeley/Lec4/sensitivity_on_a_path")
 			d.listen("a Berkeley goal", func() bool { return s.have && len(s.goals.Goals) > 0 })
 			shot("mission-berkeley")
+			for s.focus != onLesson {
+				d.press("f5")
+			}
+			shot("lesson-berkeley")
+			d.press("f5")
 			d.press("f7", "right", "right", "right")
 			shot("pictures-berkeley")
 			d.press("esc", "f6")

@@ -17,18 +17,18 @@
 │ ▎ theorem repeat_assu│              │   h : P      │ ◀────────── │  ⊢ P         │             │                      │
 │ ▎   : Prop) : P → P :│              │              │             │              │             │                      │
 │ ▎   intro h    -- int│              └──────────────┘             └──────────────┘             │                      │
-│ ▎   hypothesis `h : P│                                                                        │                      │
+│ ▎              hypoth│                                                                        │                      │
+│ ▎              P`    │                                                                        │                      │
 │ ▎   exact h    -- clo│                                                                        │                      │
-│ ▎   goal with `h`    │                                                                        │                      │
+│ ▎              goal w│                                                                        │                      │
 │                      │                                                                        │                      │
-│ Follow the proof stat│                                                                        │                      │
-│ example:             │                     ◀  ○ ● ○   ○ ○ ○   ○ ○ ○ ○   ▶                     │                      │
-│ • Before intro h, the╰────────────────────────────────────────────────────────────────────────╯                      │
+│ Follow the proof stat│                     ◀  ○ ● ○   ○ ○ ○   ○ ○ ○ ○   ▶                     │                      │
+│ example:             ╰────────────────────────────────────────────────────────────────────────╯                      │
+│ • Before intro h, the goal is P  │ ││                                              ││                                │
 │   → P.                           │ ││                                              ││                                │
 │ • After intro h, you have an     │ ││                                              ││                                │
 │   assumption h : P, and the goal │ ││                                              ││                                │
 │   is P.                          │ ││                                              ││                                │
-│ • After exact h, no goals        │ ││                                              ││                                │
 ╰────────────────────────────────────╯╰──────────────────────────────────────────────╯╰────────────────────────────────╯
  ╭──┴──╮
  │ ◉ ◉ │  3 sorries to replace. ctrl+n jumps from one to the next.

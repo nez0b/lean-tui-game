@@ -17,9 +17,10 @@
 │ ▎ theorem repeat_ass│  exact closes the goal with a term of the right type. Start with         │                     │
 │ ▎   : Prop) : P → P │  intro, end with exact.                                                  │                     │
 │ ▎   intro h    -- in│                                                                          │                     │
-│ ▎   hypothesis `h : │                                                                          │                     │
-│ ▎   exact h    -- cl│                               Back to work                               │                     │
-│ ▎   goal with `h`   ╰──────────────────────────────────────────────────────────────────────────╯                     │
+│ ▎              hypot│                                                                          │                     │
+│ ▎              P`   │                               Back to work                               │                     │
+│ ▎   exact h    -- cl╰──────────────────────────────────────────────────────────────────────────╯                     │
+│ ▎              goal with `h`     │ ││                                              ││                                │
 │                                  │ ││                                              ││                                │
 │ Follow the proof state in this   │ ││                                              ││                                │
 │ example:                         │ ││                                              ││                                │
@@ -28,7 +29,6 @@
 │ • After intro h, you have an     │ ││                                              ││                                │
 │   assumption h : P, and the goal │ ││                                              ││                                │
 │   is P.                          │ ││                                              ││                                │
-│ • After exact h, no goals        │ ││                                              ││                                │
 ╰────────────────────────────────────╯╰──────────────────────────────────────────────╯╰────────────────────────────────╯
  ╭──┴──╮
  │ ◉ ◉ │  3 sorries to replace. ctrl+n jumps from one to the next.

@@ -17,18 +17,18 @@
 │ ▎ theorem repeat_assu│  Enumerations  inductive1                            Inductive Types   │                      │
 │ ▎   : Prop) : P → P :│  Recursive Types  inductive3                         Inductive Types   │                      │
 │ ▎   intro h    -- int│  Data-Carrying Constructors  inductive2              Inductive Types   │                      │
-│ ▎   hypothesis `h : P│  Rearranging commutative products  comm_re…  Commutative Group World   │                      │
+│ ▎              hypoth│  Rearranging commutative products  comm_re…  Commutative Group World   │                      │
+│ ▎              P`    │                                                                        │                      │
 │ ▎   exact h    -- clo│                                                                        │                      │
-│ ▎   goal with `h`    │                                                                        │                      │
+│ ▎              goal w│                                                                        │                      │
 │                      │                                                                        │                      │
 │ Follow the proof stat│                                                                        │                      │
 │ example:             │                                                                        │                      │
 │ • Before intro h, the│                                                                        │                      │
 │   → P.               │                                                                        │                      │
 │ • After intro h, you │                                                                        │                      │
-│   assumption h : P, a│                                                                        │                      │
-│   is P.              ╰────────────────────────────────────────────────────────────────────────╯                      │
-│ • After exact h, no goals        │ ││                                              ││                                │
+│   assumption h : P, a╰────────────────────────────────────────────────────────────────────────╯                      │
+│   is P.                          │ ││                                              ││                                │
 ╰────────────────────────────────────╯╰──────────────────────────────────────────────╯╰────────────────────────────────╯
  ╭──┴──╮
  │ ◉ ◉ │  3 sorries to replace. ctrl+n jumps from one to the next.
