@@ -20,5 +20,5 @@
 │ 35 -- Name the three assumptions in order. If `f : P → Q`, `g : Q → R`,     ││
 │ 36 -- and `hp : P`, what can you feed to `g` to obtain a proof of `R`?      ││
 ╰──────────────────────────────────────────────────────────────────────────────╯
- ◉ ◉  3 sorries to replace. ctrl+n jumps from one to the next.
+ ◉ ◉  2 sorries left. ctrl+n jumps from one to the next.
   ^S Check   F1 Hint   F2 Cards   F3 Replay   F4 Solution   ^P All commands

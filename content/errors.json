@@ -21,6 +21,23 @@
     "sample": "theorem both (P Q : Prop) (hp : P) (hq : Q) : P ∧ Q := by\n  have h := hp\n    exact ⟨h, hq⟩\n"
   },
   {
+    "id": "unterminated",
+    "title": "Something was opened and never closed",
+    "match": "unterminated (string|comment)|missing end of character literal",
+    "plain": "Text needs a quote on both sides, and a comment that starts with `/-` needs a `-/`. Without the closing mark, Lean reads the rest of the file as part of it.",
+    "picture": [
+      "\"hello        one quote: the text never ends",
+      "\"hello\"       two quotes: a String"
+    ],
+    "try": [
+      "Go to the marked line and add the missing `\"` at the end of the text.",
+      "To write a quote inside a text, put a backslash before it: `\"say \\\"hi\\\"\"`.",
+      "If a comment is open, close it with `-/`."
+    ],
+    "pack": "core",
+    "sample": "def greeting : String := \"hello\n"
+  },
+  {
     "id": "unexpected-token",
     "title": "Lean could not read this line",
     "match": "unexpected (token|identifier|end of input)|expected token",
@@ -529,6 +546,26 @@
     ],
     "pack": "core",
     "sample": "theorem feed (P Q : Prop) (f : P → Q) (hq : Q) : Q := by\n  exact f hq\n"
+  },
+  {
+    "id": "value-mismatch",
+    "title": "This is a different kind of value",
+    "match": "[Tt]ype mismatch\\s[^⊢]*has type\\s+(String|Char|Bool|Nat|Int|Float|Unit|ℕ|ℤ|ℚ|ℝ|(List|Option|Array) .+)\\s+but is expected to have type\\s+(String|Char|Bool|Nat|Int|Float|Unit|ℕ|ℤ|ℚ|ℝ|(List|Option|Array) .+)\\s*$",
+    "plain": "Every value has a type, and this slot takes another one. In the message, `has type` is what you wrote and `expected` is what fits here.",
+    "picture": [
+      "you wrote    \"seven\"  : String",
+      "the slot     ___      : Nat",
+      "",
+      "fits         7        : Nat"
+    ],
+    "try": [
+      "Write a value of the expected type. Text has quotes: `\"7\"` is a String, `7` is a Nat.",
+      "If the type annotation is what is wrong, change that instead. Keep the types that a mission asks for.",
+      "To turn one kind into another, use a function: `toString 7`, `[7]`, `some 7`.",
+      "Between kinds of number, write the type you want: `(n : Int)`."
+    ],
+    "pack": "core",
+    "sample": "def favorite : Nat := \"seven\"\n"
   },
   {
     "id": "type-mismatch",

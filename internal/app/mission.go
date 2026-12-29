@@ -186,12 +186,23 @@ func (s *mission) Update(a *App, msg any) tea.Cmd {
 	return nil
 }
 
-// touch reacts to an edit: it counts the holes left.
+// touch reacts to an edit: it counts the holes left, and says so if that changed.
 func (s *mission) touch(a *App) {
 	s.touched = a.t
 	n := len(curriculum.Holes(s.ed.Text()))
 	if n < s.holes {
 		s.hits = a.t
+	}
+	if n != s.holes {
+		s.mood = art.Calm
+		switch n {
+		case 0:
+			s.quip = "No `sorry` left. `ctrl+s` asks Lean for the verdict."
+		case 1:
+			s.quip = "One `sorry` left."
+		default:
+			s.quip = fmt.Sprintf("%d sorries left. `ctrl+n` jumps from one to the next.", n)
+		}
 	}
 	s.holes = n
 }

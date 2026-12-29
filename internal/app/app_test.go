@@ -135,6 +135,19 @@ func TestHintsAndSolutionCostStars(t *testing.T) {
 	})
 }
 
+func TestQEDCountsSorries(t *testing.T) {
+	d := start(t, nil).quiet()
+	d.open("intro/00_intro/intro1")
+	d.see("One sorry to replace")
+	d.press("ctrl+n")
+	d.write(`"Hello, Lean!"`)
+	d.see("No sorry left. ctrl+s asks Lean for the verdict.")
+	for range 14 {
+		d.press("ctrl+z")
+	}
+	d.see("One sorry left.")
+}
+
 func TestVerdicts(t *testing.T) {
 	bad := lean.Diagnostic{Start: lean.Pos{Line: 28, Col: 2}, End: lean.Pos{Line: 28, Col: 7}, Severity: lean.Error, Message: "unknown identifier 'foo'"}
 	for _, x := range []struct {

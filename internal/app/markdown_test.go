@@ -66,3 +66,15 @@ func TestLessonsReadWell(t *testing.T) {
 		}
 	}
 }
+
+// Every error note fits the narrowest goal pane, and none shows its marks.
+func TestErrorNotesFit(t *testing.T) {
+	a := start(t, nil).a
+	for _, n := range a.Lib.Errors {
+		for _, l := range a.noteLines(&n, 28) {
+			if text := l.Text(); tui.Width(text) > 28 || strings.Contains(text, "`") {
+				t.Errorf("%s: %q", n.ID, text)
+			}
+		}
+	}
+}

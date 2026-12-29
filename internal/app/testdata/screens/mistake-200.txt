@@ -45,6 +45,6 @@
 │                                                            ││                                                                              ││                                                        │
 ╰────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────╯
  ╭──┴──╮
- │ ◉ ◉ │  3 sorries to replace. ctrl+n jumps from one to the next.
+ │ ◉ ◉ │  2 sorries left. ctrl+n jumps from one to the next.
  ╰┬───┬╯
   ^S Check   F1 Hint   F2 Cards   F3 Replay   F4 Solution   F5 Switch pane   F6 Guide   F7 Picture   ^N Next sorry   ^E Editor   ^R Start over   esc Map   ^P All commands

@@ -7,6 +7,7 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 
+	"leanvoyage/content"
 	"leanvoyage/internal/curriculum"
 	"leanvoyage/internal/editor"
 	"leanvoyage/internal/engine"
@@ -370,12 +371,16 @@ func (b *bench) goalPane(a *App, w int) []tui.Line {
 			return append([]tui.Line{{{Text: "✓ No goals here", Style: tui.FG(th.Good).With(tui.Bold)}}, nil},
 				words("This branch of the proof is complete.")...)
 		}
-		return []tui.Line{{{Text: "Nothing to prove at the cursor.", Style: dim}}, nil,
-			{{Text: "^N", Style: tui.FG(th.Accent).With(tui.Bold)}, {Text: " jumps to the next sorry.", Style: dim}}}
+		out := append(tui.Line{{Text: "Nothing to prove at the cursor.", Style: dim}}.Wrap(w, 0), nil)
+		if len(curriculum.Holes(b.ed.Text())) == 0 {
+			return out[:len(out)-1]
+		}
+		next := tui.Line{{Text: "^N", Style: tui.FG(th.Accent).With(tui.Bold)}, {Text: " jumps to the next sorry.", Style: dim}}
+		return append(out, next.Wrap(w, 0)...)
 	}
 	var out []tui.Line
 	if !b.goals.InProof {
-		out = append(out, tui.Line{{Text: "A term of this type goes here", Style: dim.With(tui.Italic)}})
+		out = append(out, tui.Line{{Text: "A term of this type goes here", Style: dim.With(tui.Italic)}}.Wrap(w, 0)...)
 	}
 	age := a.t - b.since
 	return append(out, a.goalLines(b.goals, w, func(f string) tui.Color {
@@ -418,25 +423,32 @@ func (b *bench) messageLines(a *App, m *editor.Mark, w int) []tui.Line {
 	}
 	out = append(out, head)
 	if note := a.Lib.Explain(m.Message); note != nil {
-		out = append(out, tui.Line{{Text: note.Title, Style: tui.FG(th.Bright).With(tui.Bold)}})
-		out = append(out, a.markdown(note.Plain, w)...)
-		if len(note.Picture) > 0 && widest(note.Picture) <= w {
-			out = append(out, nil)
-			for _, p := range note.Picture {
-				out = append(out, tui.Line{{Text: p, Style: tui.FG(th.Accent3)}})
-			}
-		}
-		for i, t := range note.Try {
-			if i == 0 {
-				out = append(out, nil)
-			}
-			l := append(tui.Line{{Text: "▶ ", Style: tui.FG(th.Good)}}, a.inline(t, tui.FG(th.Text))...)
-			out = append(out, l.Wrap(w, 2)...)
-		}
+		out = append(out, a.noteLines(note, w)...)
 		out = append(out, nil, tui.Line{{Text: "Lean's words", Style: tui.FG(th.Dim).With(tui.Italic)}})
 	}
 	for _, l := range strings.Split(strings.TrimSpace(m.Message), "\n") {
 		out = append(out, tui.Line{{Text: l, Style: tui.FG(th.Dim)}}.Wrap(w, 2)...)
+	}
+	return out
+}
+
+// noteLines lays out an error note: what is wrong, a picture, what to try.
+func (a *App) noteLines(note *content.ErrorNote, w int) []tui.Line {
+	th := a.th
+	out := tui.Line(a.inline(note.Title, tui.FG(th.Bright).With(tui.Bold))).Wrap(w, 0)
+	out = append(out, a.markdown(note.Plain, w)...)
+	if len(note.Picture) > 0 && widest(note.Picture) <= w {
+		out = append(out, nil)
+		for _, p := range note.Picture {
+			out = append(out, tui.Line{{Text: p, Style: tui.FG(th.Accent3)}})
+		}
+	}
+	for i, t := range note.Try {
+		if i == 0 {
+			out = append(out, nil)
+		}
+		l := append(tui.Line{{Text: "▶ ", Style: tui.FG(th.Good)}}, a.inline(t, tui.FG(th.Text))...)
+		out = append(out, l.Wrap(w, 2)...)
 	}
 	return out
 }

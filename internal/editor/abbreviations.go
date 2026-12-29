@@ -26,6 +26,8 @@ var handy = map[string]string{
 	"∉": "notin", "∑": "sum", "∏": "prod", "⁻": "-", "¹": "1", "₀": "0", "₁": "1", "₂": "2", "²": "^2", "·": ".", "×": "x", "∘": "o", "⊢": "|-",
 	"▸": "t", "∅": "empty", "⊆": "sub", "∩": "i", "∪": "un", "∣": "|", "≡": "==", "↦": "mapsto", "∞": "inf", "∂": "pd", "⦃": "{{", "⦄": "}}",
 	"η": "eta", "μ": "mu", "σ": "s", "∇": "grad", "𝓝": "nhds",
+	"δ": "delta", "ζ": "zeta", "θ": "theta", "ι": "iota", "κ": "kappa", "ν": "nu", "ξ": "xi", "ρ": "rho", "τ": "tau", "φ": "phi", "χ": "chi",
+	"ψ": "psi", "ω": "omega", "Δ": "Delta", "Θ": "Theta", "Λ": "Lambda", "Σ": "Sigma", "Φ": "Phi", "Ψ": "Psi", "Ω": "Omega",
 }
 
 var load = sync.OnceValue(func() *table {
