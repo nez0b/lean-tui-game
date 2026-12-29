@@ -14,6 +14,18 @@ var plain = map[rune]byte{
 	'·': '.', '•': '*', '…': '~', '⋮': ':', '⋯': '.', '›': '>', '‹': '<', '⏎': '<', '⌁': '~',
 }
 
+// plainCell is how one cell looks in plain mode. Code stays as it is written,
+// and the half blocks of pictures become one cell of the average colour.
+func plainCell(text string, s Style) (string, Style) {
+	if s.Attr&Exact != 0 {
+		return text, s
+	}
+	if (text == "▀" || text == "▄") && s.FG != 0 && s.BG != 0 {
+		return " ", Style{BG: Mix(s.FG, s.BG, 0.5)}
+	}
+	return toASCII(text), s
+}
+
 func toASCII(text string) string {
 	for i, r := range text {
 		if i > 0 || r < 0x80 {

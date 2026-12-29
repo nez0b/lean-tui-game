@@ -41,7 +41,7 @@ func main() {
 		px.Flush()
 	}
 	art.Burst(c.Sub(30, 52, 90, 10), th, 0.8, 1)
-	if err := os.WriteFile(flag.Arg(0), []byte(c.HTML()), 0o644); err != nil {
+	if err := os.WriteFile(flag.Arg(0), []byte(c.HTML(false)), 0o644); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}

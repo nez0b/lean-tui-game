@@ -24,7 +24,9 @@ type Mark struct {
 }
 
 // Color is how a kind of code looks in a theme.
-func Color(th *art.Theme, k Kind) tui.Style {
+func Color(th *art.Theme, k Kind) tui.Style { return color(th, k).With(tui.Exact) }
+
+func color(th *art.Theme, k Kind) tui.Style {
 	switch k {
 	case Keyword:
 		return tui.FG(th.Keyword)
@@ -146,10 +148,13 @@ func (e *Editor) Draw(c *tui.Canvas, th *art.Theme, focused bool) (x, y int, ok 
 				}
 			}
 			if marked && !p.before(from) && p.before(to) {
+				if style.BG == th.Warn { // a sorry: its dark letters would vanish
+					style.FG = th.Warn
+				}
 				style.BG = tui.Mix(th.Raised, th.Accent, 0.30)
 			}
 			if e.abbreviation != nil && r.line == e.cur.Line && col >= e.abbreviation.Col && col < e.cur.Col {
-				style = tui.FG(th.Accent).With(tui.Underline)
+				style = tui.FG(th.Accent).With(tui.Underline | tui.Exact)
 			}
 			x = c.Draw(x, y, string(line[col]), style)
 		}

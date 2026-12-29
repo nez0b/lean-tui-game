@@ -61,6 +61,7 @@ const (
 	Underline
 	Curly // a wavy underline where the terminal has one
 	Strike
+	Exact // code: plain mode must not swap its symbols
 )
 
 type Style struct {
@@ -349,15 +350,15 @@ func (c *Canvas) Render(ascii bool) string {
 			if d.text == "" {
 				continue
 			}
-			if d.style != now {
-				writeStyle(&b, d.style)
-				now = d.style
-			}
+			text, style := d.text, d.style
 			if ascii {
-				b.WriteString(toASCII(d.text))
-			} else {
-				b.WriteString(d.text)
+				text, style = plainCell(text, style)
 			}
+			if style != now {
+				writeStyle(&b, style)
+				now = style
+			}
+			b.WriteString(text)
 		}
 		b.WriteString("\x1b[m")
 	}

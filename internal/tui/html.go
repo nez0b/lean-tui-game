@@ -8,7 +8,7 @@ import (
 
 // HTML renders the grid as a web page with cells of 10 by 20 pixels, for
 // screenshots.
-func (c *Canvas) HTML() string {
+func (c *Canvas) HTML(ascii bool) string {
 	var b strings.Builder
 	css := func(col Color, fallback string) string {
 		if col == 0 {
@@ -24,8 +24,11 @@ i{position:absolute;font:16.6px/20px Menlo,"STIX Two Math","Apple Symbols",monos
 			if d.text == "" {
 				continue
 			}
-			s := d.style
-			fg, bg, text := css(s.FG, "#ddd"), css(s.BG, "#000"), d.text
+			glyph, s := d.text, d.style
+			if ascii {
+				glyph, s = plainCell(glyph, s)
+			}
+			fg, bg, text := css(s.FG, "#ddd"), css(s.BG, "#000"), glyph
 			switch text { // draw blocks as shapes: fonts leave hairline gaps
 			case "▀":
 				bg, text = "linear-gradient("+fg+" 50%,"+bg+" 50%)", " "

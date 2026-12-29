@@ -114,3 +114,19 @@ func TestMixAndGradient(t *testing.T) {
 		t.Error("gradient")
 	}
 }
+
+func TestPlainModeKeepsCode(t *testing.T) {
+	c := New(12, 1)
+	c.Draw(0, 0, "· x", FG(0xffffff).With(Exact))
+	c.Draw(5, 0, "· ★", FG(0xffffff))
+	c.Draw(9, 0, "▀", Style{FG: 0xff0000, BG: 0x0000ff})
+	got := c.Render(true)
+	for _, want := range []string{"· x", ". *"} {
+		if !strings.Contains(got, want) {
+			t.Errorf("%q is missing from %q", want, got)
+		}
+	}
+	if strings.ContainsAny(got, "▀★") {
+		t.Errorf("drawing symbols are left in %q", got)
+	}
+}

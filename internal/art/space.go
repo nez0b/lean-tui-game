@@ -286,7 +286,7 @@ func Burst(c *tui.Canvas, th *Theme, age float64, seed int) {
 		x := float64(c.W())/2 + math.Cos(a)*v*(1-math.Exp(-1.6*age))*1.6
 		y := float64(c.H())/2 + (math.Sin(a)*v*(1-math.Exp(-1.6*age))+3.5*age*age)*0.6
 		life := 1.4 + 1.6*hash(i, seed, 3)
-		if xi, yi := int(x), int(y); age < life && c.Blank(xi, yi) {
+		if xi, yi := int(x), int(y); age < life && c.Blank(xi, yi) && c.Blank(xi-1, yi) && c.Blank(xi+1, yi) {
 			c.Draw(xi, yi, glyphs[i%len(glyphs)], tui.FG(tui.Mix(cols[i%len(cols)], c.BG(xi, yi), age/life)))
 		}
 	}
