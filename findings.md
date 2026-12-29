@@ -16,4 +16,45 @@
   `pset1.lean`). Read them with `git show`, not from a checkout. The pairs have the same content.
 - **Live goals with Mathlib** (measured on v4.35.0): 7.6 s to the first goal with narrow imports, 21 s with
   all of Mathlib; then instant, and 0.2 s from an edit to its error.
-- `brew install vhs` would upgrade 8 unrelated packages, so VHS is built locally with Go.
+- `brew install vhs` would upgrade 8 unrelated packages, so it is not used. Pictures of the pages
+  come from Chrome without a window (`scripts/shots.sh`).
+
+## 2026-12-29: building the game
+
+- **Own colouring for Lean** instead of the Chroma library: the editor needs to know about holes,
+  `\to` input and half-typed lines, which a general highlighter does not.
+- **All pages live in `internal/app`**, not in a `screens` package of their own: they push and pop
+  each other, so separate packages would import each other in a circle.
+- **Axioms are checked per course.** Leanlings accepts any axiom. Here a proof may only use Lean's
+  three standard ones and those its own course postulates.
+
+## 2026-12-29: the Berkeley course
+
+- **All ten exercises without an official solution are proved** (five in Lecture 4, five in
+  Lecture 6). 21 missions are marked unofficial: these, and others whose theorem or proof is ours.
+- **Mistakes found in the course notes**, put right in the guides and missions:
+  - Lecture 5 calls "D + 1 colours are enough" Brooks' theorem, which is stronger (D colours, with exceptions).
+  - Lecture 6: on a tie the decoder keeps the first word; a comment says the last. Erasures are
+    "exactly twice as easy" as errors only for odd distances. Repetition codes of odd length are perfect too.
+  - Lecture 8: the Lean file states Partition with a target `T` that the problem does not have.
+  - Lecture 8, Exercise 2 asks for a counterexample, but there is none. The mission
+    `reduction_without_bound` proves the opposite.
+- **Statements that differ a little from the course:** Lecture 1's `Rectangle` uses natural numbers.
+  Lecture 5's theorems on walks take two facts as hypotheses, and `PSet3/debts_paid` proves both.
+- **Left out:** `hammingWeight` (Lecture 6); `insert_perm`, `insert_sorted`, `length_ret_insert`
+  (Lecture 7); `SATtoColor` (Lecture 8).
+- Fermat and Collatz are the only `sorry`s in the reference answers. That mission is an open problem and gives no stars.
+
+## 2026-12-29: the endgame
+
+- **Minimax without Hedge.** Both players run projected online gradient descent on the simplex; their
+  average play is almost a saddle point; compactness turns "almost" into von Neumann's theorem. No extra assumptions.
+
+## 2026-12-29: what playing by hand found
+
+Tests had missed all of these, because each page was correct on its own terms:
+
+- QED kept saying "3 sorries to replace" after one was gone.
+- A wrong plain value (`"hi"` where a number belongs) was explained as a wrong *proof*.
+- Titles of error notes were cut off, and `^N` was offered with no `sorry` left.
+- The hint for φ was `\Gf`, the shortest name but not one anybody knows. It is `\phi` now.

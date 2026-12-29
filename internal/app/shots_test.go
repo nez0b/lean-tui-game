@@ -91,6 +91,16 @@ func TestShots(t *testing.T) {
 			shot("blueprint-boss")
 			d.press("?")
 			shot("help")
+			d.press("esc")
+			d.do(d.a.home(newGalaxy(d.a), newSystem(d.a, d.a.Cat.Course("berkeley"), nil)))
+			shot("system-berkeley")
+			s = d.open("berkeley/Lec4/sensitivity_on_a_path")
+			d.listen("a Berkeley goal", func() bool { return s.have && len(s.goals.Goals) > 0 })
+			shot("mission-berkeley")
+			d.press("f7", "right", "right", "right")
+			shot("pictures-berkeley")
+			d.press("esc", "f6")
+			shot("codex-berkeley")
 
 			// A mistake, its explanation, and the win.
 			s = d.open("intro/10_tactics/tactics1")
