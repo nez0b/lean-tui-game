@@ -37,8 +37,8 @@
   - Lecture 6: on a tie the decoder keeps the first word; a comment says the last. Erasures are
     "exactly twice as easy" as errors only for odd distances. Repetition codes of odd length are perfect too.
   - Lecture 8: the Lean file states Partition with a target `T` that the problem does not have.
-  - Lecture 8, Exercise 2 asks for a counterexample, but there is none. The mission
-    `reduction_without_bound` proves the opposite.
+  - Lecture 8, Exercise 2 asks for a counterexample, but there is none. The theorem
+    `reduction_without_bound` (mission `no_bound_needed`) proves the opposite.
 - **Statements that differ a little from the course:** Lecture 1's `Rectangle` uses natural numbers.
   Lecture 5's theorems on walks take two facts as hypotheses, and `PSet3/debts_paid` proves both.
 - **Left out:** `hammingWeight` (Lecture 6); `insert_perm`, `insert_sorted`, `length_ret_insert`
