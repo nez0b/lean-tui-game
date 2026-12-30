@@ -10,7 +10,7 @@
 | 6 Berkeley galaxy | done: 11 units, 90 missions |
 | 7 Endgame galaxy and Lab | done: 5 units, 44 missions |
 | 8 Polish | done: tests, visual review, a hand-played session, docs, images |
-| 9 Publishing | README, credits, licence and Linux done; the GitHub codespace is still to be tried |
+| 9 Publishing | pushed to GitHub on 2026-12-30 with README, credits and licence; works on Linux (ARM); the GitHub codespace is still to be tried |
 
 348 missions in all, 33 of them bosses. 105 pictures, 44 tactic cards, 36 error notes.
 
