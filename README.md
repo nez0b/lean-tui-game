@@ -127,8 +127,8 @@ account, and about 60 hours a month are free.
    stops by itself after 30 idle minutes. Your files should still be there next time (GitHub
    keeps them; we have not tested it with this game).
 
-This is for the four galaxies without Mathlib (214 missions). The other two do not fit in the
-8 GB of memory of the free 2-core machine; play them on your own computer.
+This is for the four galaxies without Mathlib (214 missions). The other two do not run on the
+free 2-core machine; play them on your own computer.
 [docs/browser-play.md](docs/browser-play.md) has the costs and the other ways. A real web
 page without a login is possible too: 213 of these 214 missions already pass in a browser tab.
 It is not built yet.

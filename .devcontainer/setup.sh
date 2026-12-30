@@ -13,6 +13,6 @@ if ! grep -q "Lean Voyage" ~/.bashrc; then
 
 # Lean Voyage
 echo "Type  voyage  to play. If it wants more room: Maximize Panel, left of the × at the top right."
-echo "The two Mathlib galaxies need more than 8 GB of memory: play them on your own computer."
+echo "The two Mathlib galaxies do not run on this small machine: play them on your own computer."
 NOTE
 fi

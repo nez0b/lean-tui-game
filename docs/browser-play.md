@@ -111,7 +111,7 @@ is what was measured on 2026-12-30.
  ┌──────────────────────┐          ┌──────────────────────────────────────┐
  │ the game     3 MB    │ ───────► │ the game ──► a terminal in the page  │
  │ courses      1 MB    │  once,   │    │                                 │
- │ Lean    about 60 MB  │  then    │    └──► Lean (WebAssembly): goals,   │
+ │ Lean        53 MB    │  then    │    └──► Lean (WebAssembly): goals,   │
  │ Mathlib part,        │  cached  │         checks                       │
  │   only when needed   │          │                                      │
  └──────────────────────┘          │ browser storage: save, answers       │
@@ -120,7 +120,7 @@ is what was measured on 2026-12-30.
 
 ### Do the missions work there?
 
-The reference solutions were run in Chrome 146 on the public page of
+The reference solutions were run in Chrome 146 (an older version; 159 is current) on the public page of
 [QED64](https://github.com/FawadHa1der/QED64) (MIT licence, Lean 4.37). Nothing in them was
 changed, although this game uses Lean 4.28 and 4.30.
 
@@ -131,7 +131,7 @@ changed, although this game uses Lean 4.28 and 4.30.
 
 - **Fast enough:** half of the checks took under 0.5 seconds with the small Mathlib. A wrong
   proof was rejected.
-- **The 31 failures** are mostly names that newer Mathlib versions changed. One lemma,
+- **The 31 failures** are mostly lemmas whose name or arguments changed in newer Mathlib versions. One lemma,
   `inner_gradient_left`, explains 17 of them, and one moved file explains 4. The last galaxy is
   hit hardest: 18 of its 44 missions pass.
 - **Stack is the weak spot.** A browser gives Lean far less room for deeply nested work. In a
@@ -152,16 +152,19 @@ The page can keep the save and the answers in the browser. They are small. The l
 
 ### How much of Mathlib is needed?
 
-The missions need 2,849 of Mathlib's 7,648 files (37%), counting everything their imports pull in.
+**No, the game does not need the full Mathlib.** Its missions need 2,849 of 7,648 files (37%),
+counting everything their imports pull in: 2.2 GB on disk instead of 5.4.
 
 | | Files | On disk | Packed |
 |---|---|---|---|
-| All of Mathlib | 7,648 | 5.4 GB | 664 MB (QED64's browser format) |
+| All of Mathlib | 7,648 | 5.4 GB | not measured |
 | What the missions need | 2,849 | 2.2 GB | 600 MB with everything kept, perhaps 200 MB with only the main files (not tried) |
 | The same without the catch-all `Mathlib.Tactic` | 2,231 | 1.7 GB | 490 MB with everything kept |
-| QED64's ready-made part | 2,462 | 1.2 GB in its own format | 326 MB |
+| QED64's ready-made part | 2,462 of 8,712 | 1.2 GB in its own format | 326 MB |
+| QED64's version of all of Mathlib | 8,712 | 2.3 GB in its own format | 664 MB |
 
-(Rows 2 and 3: Lean 4.28; "packed" includes the small packages Mathlib depends on.)
+(Rows 1 to 3: this game's Mathlib, for Lean 4.28; "packed" includes the small packages Mathlib
+depends on. QED64 uses a newer, larger Mathlib.)
 
 - QED64's part does not fit this game: it lacks gradients, strong convexity, Hamming distance,
   finite fields and graph colouring. A part made for this game is needed, and would be of
@@ -170,22 +173,26 @@ The missions need 2,849 of Mathlib's 7,648 files (37%), counting everything thei
   loads only what a file imports anyway.
 - The Lab imports all of Mathlib. With a part it would have to import less.
 - **On your own computer** the same idea works: `lake exe cache get` accepts a list of files and
-  fetches only those. Not tried here yet.
+  fetches only those and what they import. Not tried here yet.
 
 ### The limits of GitHub Pages
 
 | Limit | Without Mathlib | With a Mathlib part |
 |---|---|---|
-| Site up to 1 GB | about 60 MB (estimate) | about 500 MB (estimate); all of Mathlib is close to the limit |
+| Site up to 1 GB | about 60 MB | about 500 MB (estimate); all of Mathlib is close to the limit |
 | About 100 GB of traffic a month | roughly 1,600 first visits | roughly 250 first visits |
 | 100 MB per file | cut files into pieces, as QED64 does | same |
 | No special headers (COOP, COEP) | a small script in the page can add them | same |
 | Memory in the player's tab | not measured | about 2.5 GB, 3.8 GB with all of Mathlib |
 
-Lean with threads needs those two headers. The workaround is
+The 60 MB are for QED64's build, the one tested here: 22 MB for Lean if it is packed (gzip),
+31 MB for its core library, 4 MB for the game. QED64's own site sends Lean unpacked, which
+makes it 150 MB.
+
+Lean with threads, as in QED64, needs those two headers. The workaround is
 [coi-serviceworker](https://github.com/gzuidhof/coi-serviceworker); on
 [a GitHub Pages site that uses it](https://tomayac.github.io/blogccasion-demos/coi-serviceworker/)
-Chrome 146 did allow the shared memory that QED64 needs. QED64 itself has not been tried on
+Chrome 146 did allow the shared memory that QED64 needs. The page reloads itself once for this. QED64 itself has not been tried on
 GitHub Pages, and its documents advise against it. It needs Chrome or Edge 133, or Firefox 134;
 Safari cannot run it.
 
@@ -194,8 +201,8 @@ Safari cannot run it.
 | Build | Good | Not so good |
 |---|---|---|
 | [QED64](https://github.com/FawadHa1der/QED64) | live goals, made to be built into other pages, MIT | needs the headers, no Safari |
-| [xeus-lean](https://github.com/Verilean/xeus-lean) | already on GitHub Pages, and has our Lean 4.28 with all of Mathlib | small proofs without Mathlib work; with all of Mathlib loaded, our first check was not done after 3 minutes, with the tab at 11 GB |
-| [browser-lean](https://github.com/live-codes/browser-lean) | small (47 MB), no headers needed | licence unclear; not tried with our missions |
+| [xeus-lean](https://github.com/Verilean/xeus-lean) | already on GitHub Pages, and has our Lean 4.28 with all of Mathlib | small proofs without Mathlib work; with all of Mathlib loaded, our first check was not done after 3 minutes, with the tab at 11 GB. It can also load parts of Mathlib; not tried |
+| [browser-lean](https://github.com/live-codes/browser-lean) | 47 MB by its own numbers, no headers needed | licence unclear; not tried with our missions |
 | [lean4-wasm-in-browser](https://github.com/cauli/lean4-wasm-in-browser) | runs the Natural Number Game without a server | not tried with our missions |
 
 ### What has to be built
