@@ -41,9 +41,10 @@ bin/voyage             # play
 ```
 
 You need [Go](https://go.dev) and [elan](https://lean-lang.org/install) (Lean's version
-manager), on macOS or Linux. Setup downloads Mathlib, about 8 GB on disk;
-`scripts/setup.sh core` skips it, and the first four galaxies work without it. To start the
-game from anywhere, link it into your path: `ln -s "$PWD/bin/voyage" /usr/local/bin/voyage`.
+manager), on macOS or Linux. Everything together takes about 13 GB on disk, 10 of them for
+Mathlib and the Lean version it needs. `scripts/setup.sh core` skips those, and the first
+four galaxies work without them. To start the game from anywhere, link it into your path:
+`ln -s "$PWD/bin/voyage" /usr/local/bin/voyage`.
 
 A window of 120 × 36 or more shows lesson, editor and goal side by side. The smallest
 size is 76 × 22. On a computer with 8 GB of memory, start it with `VOYAGE_LEAN_MB=3500`.
@@ -79,11 +80,14 @@ You write Lean in the middle and see what is left to prove on the right, live. W
 |---|---|
 | ![Tactic card](docs/images/card.png) | ![Proof replay](docs/images/replay.png) |
 | **Tactic cards:** what `intro`, `rw`, `induction`, `gcongr` and 40 others do to a goal. | **Replay:** any proof, one line at a time, with the goals Lean reports. |
-| ![Moving picture](docs/images/picture.png) | ![Blueprint](docs/images/blueprint.png) |
-| **Pictures:** at least one small flip book for each planet. | **Blueprints:** the lemmas behind each big theorem, lighting up as you prove them. |
+| ![Moving picture](docs/images/picture.png) | ![Error note](docs/images/error-note.png) |
+| **Pictures:** at least one small flip book for each planet. | **Error notes:** Lean's messages in plain words, with things to try. |
 
-There are also **error notes** (Lean's messages in plain words, with things to try) and the
-**Lab** (a blank page with Mathlib and live goals, for theorems of your own).
+**Blueprints** show the lemmas behind each big theorem, lighting up as you prove them:
+
+![Blueprint of von Neumann's minimax theorem](docs/images/blueprint.png)
+
+And the **Lab** is a blank page with Mathlib and live goals, for theorems of your own.
 
 ## Keys
 

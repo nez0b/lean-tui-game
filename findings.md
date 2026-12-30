@@ -72,4 +72,5 @@ Tests had missed all of these, because each page was correct on its own terms:
 - **VS Code in the browser takes keys for itself** (`ctrl+p`, `ctrl+e`, `F1`). One setting,
   `sendKeybindingsToShell`, gives them back. The browser's own keys, like `ctrl+n` on Windows and
   Linux, cannot be given back, so `F8` does the same.
+- **Disk:** Mathlib adds 10 GB (7.3 for its files, 2.6 for its Lean version), the rest needs 3.
 - **A public page needs one computer per player**, because Lean code can run any program.

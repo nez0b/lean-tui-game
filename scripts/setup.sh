@@ -28,7 +28,7 @@ echo "== Courses without Mathlib ($(cat packs/core/lean-toolchain))"
 if [ "$what" != core ]; then
   if [ ! -d packs/tcs/.lake/packages/mathlib ]; then
     free=$(df -Pk . | awk 'NR==2 {print int($4 / 1048576)}')
-    echo "== Mathlib comes next: about 8 GB on disk ($free GB are free)."
+    echo "== Mathlib comes next: about 10 GB on disk ($free GB are free)."
     [ "$free" -ge 12 ] || { echo "Not enough room. Play the first four galaxies for now." >&2; exit 1; }
   fi
   echo "== Courses with Mathlib ($(cat packs/tcs/lean-toolchain))"

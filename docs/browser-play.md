@@ -5,8 +5,8 @@ Researched in December 2026. Prices and limits change; the links lead to the cur
 ## Why it is not just a web page
 
 The game is a program that starts other programs. For every check it runs Lean, and it keeps
-a Lean server open for the live goals. With Mathlib that takes about 3 GB of memory and 8 GB
-of disk. So there has to be a real computer behind the browser tab.
+a Lean server open for the live goals. With Mathlib that takes 3 to 4 GB of memory and about
+13 GB of disk. So there has to be a real computer behind the browser tab.
 
 It also has to be a computer *per player*. Lean code can run any program (`#eval` is enough),
 `ctrl+e` opens an editor that can start a shell, and there is one save file per copy of the
@@ -43,7 +43,8 @@ browser. It belongs to the player: their login, their quota, their save.
   ([billing](https://docs.github.com/en/billing/concepts/product-billing/github-codespaces))
 - **The machine:** 2 cores, 8 GB of memory, 32 GB of disk.
 - **What is ready at the start:** the 214 missions without Mathlib. `scripts/setup.sh` adds
-  the other 134. They fit, but use up the free storage faster.
+  the other 134. That brings the codespace to about 13 GB, so keeping it for a month uses up
+  nearly all of the free 15 GB-months. Without Mathlib it is about 3 GB.
 - **Stop it when you are done** (*Codespaces: Stop Current Codespace*, or
   [github.com/codespaces](https://github.com/codespaces)). It also stops by itself after 30
   idle minutes. The save stays until the codespace is deleted, which GitHub does after 30
@@ -76,7 +77,7 @@ Still to be built for it:
 - a place for saves, because the container's disk is gone after it sleeps;
 - protection against people who use the free machine for something else: no network from
   inside, a time limit, a check against bots;
-- an image of about 10 GB with both Lean versions and Mathlib, or a small one with the first
+- an image of about 13 GB with both Lean versions and Mathlib, or a small one with the first
   four galaxies only.
 
 The missions import only 1.7 GB of Mathlib's files. The Lab imports all of Mathlib, so a
@@ -84,8 +85,9 @@ trimmed image would have to leave the Lab out.
 
 ### A web terminal on your own computer
 
-`ttyd -W -i lo0 bin/voyage` (on Linux `-i lo`) shows the game at `http://127.0.0.1:7681`.
-That is fine for yourself. Do not open it to the internet: whoever can reach it can run programs as you.
+`ttyd -W -i lo bin/voyage` shows the game at `http://127.0.0.1:7681`, for this computer only.
+(Tried on Linux. On a Mac the network name should be `lo0` instead of `lo`.) That is fine for
+yourself. Do not open it to the internet: whoever can reach it can run programs as you.
 
 ### WebAssembly
 
