@@ -26,6 +26,15 @@ type Env struct {
 	Timeout  time.Duration
 }
 
+// memoryCap is the memory one Lean process may use, in MB; the server may use
+// twice as much. VOYAGE_LEAN_MB lowers it for machines with little memory.
+func memoryCap() int {
+	if mb, err := strconv.Atoi(os.Getenv("VOYAGE_LEAN_MB")); err == nil && mb > 0 {
+		return mb
+	}
+	return 6000
+}
+
 // ErrNotReady means the toolchain or the compiled libraries are missing.
 var ErrNotReady = errors.New("this course pack is not set up yet: run scripts/setup.sh")
 
@@ -62,7 +71,7 @@ func Resolve(ctx context.Context, dir string) (*Env, error) {
 	if err != nil {
 		return nil, fmt.Errorf("lake env failed: %v: %s", err, strings.TrimSpace(stderr.String()))
 	}
-	return &Env{Dir: dir, Lean: filepath.Join(bin, "lean"), Path: strings.TrimSpace(string(out)), MemoryMB: 6000, Timeout: 90 * time.Second}, nil
+	return &Env{Dir: dir, Lean: filepath.Join(bin, "lean"), Path: strings.TrimSpace(string(out)), MemoryMB: memoryCap(), Timeout: 90 * time.Second}, nil
 }
 
 // command prepares a Lean process in its own process group, so that stopping

@@ -230,7 +230,7 @@ func (s *mission) key(a *App, k Key) tea.Cmd {
 		return a.push(newCodex(a, s.m.Unit))
 	case "f7":
 		return a.push(newPictures(a, s.m.Unit))
-	case "ctrl+n":
+	case "ctrl+n", "f8":
 		if !s.nextHole() {
 			a.say("No sorry left. Press ctrl+s to check.", art.Happy)
 		}

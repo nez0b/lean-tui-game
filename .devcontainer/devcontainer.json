@@ -1,0 +1,24 @@
+// Play in the browser with GitHub Codespaces. See docs/browser-play.md.
+{
+  "name": "Lean Voyage",
+  // GitHub's default image: already on their machines, and its size does not
+  // count against a player's free storage.
+  "image": "mcr.microsoft.com/devcontainers/universal:linux",
+  "hostRequirements": { "cpus": 2, "memory": "8gb" },
+  "containerEnv": {
+    // The default limits suit a bigger computer than the 8 GB one here.
+    "VOYAGE_LEAN_MB": "2500"
+  },
+  "onCreateCommand": ".devcontainer/setup.sh",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        // Give the game its keys: ctrl+p, ctrl+e, F1 and so on.
+        "terminal.integrated.sendKeybindingsToShell": true,
+        // And the whole page instead of a strip at the bottom.
+        "terminal.integrated.defaultLocation": "editor",
+        "workbench.startupEditor": "none"
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+#!/bin/bash
+# Prepares a new codespace: Lean's version manager, the game, and the courses
+# that need no Mathlib. Safe to run again.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if [ ! -x "$HOME/.elan/bin/elan" ]; then
+  curl -fsSL https://raw.githubusercontent.com/leanprover/elan/v4.5.0/elan-init.sh | sh -s -- -y --default-toolchain none
+fi
+scripts/setup.sh core
+sudo ln -sf "$PWD/bin/voyage" /usr/local/bin/voyage
+if ! grep -q "Lean Voyage" ~/.bashrc; then
+  cat >> ~/.bashrc <<'NOTE'
+
+# Lean Voyage
+echo "Type  voyage  to play. More courses (Mathlib, about 8 GB):  scripts/setup.sh"
+NOTE
+fi

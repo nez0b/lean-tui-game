@@ -139,7 +139,7 @@ func TestQEDCountsSorries(t *testing.T) {
 	d := start(t, nil).quiet()
 	d.open("intro/00_intro/intro1")
 	d.see("One sorry to replace")
-	d.press("ctrl+n")
+	d.press("f8") // the same as ctrl+n, which some browsers keep for themselves
 	d.write(`"Hello, Lean!"`)
 	d.see("No sorry left. ctrl+s asks Lean for the verdict.")
 	for range 14 {
@@ -448,6 +448,7 @@ func TestLab(t *testing.T) {
 	d.want("labPage")
 	d.see("theorem first")
 	path := d.a.top().(*labPage).file.path
+	d.press("f8") // onto the sorry
 	d.write("exact ⟨hp, hq⟩")
 	d.press("esc")
 	if raw, err := os.ReadFile(path); err != nil || !strings.Contains(string(raw), "exact ⟨hp, hq⟩") {
@@ -629,7 +630,7 @@ func openAll(t *testing.T, mine func(i int) bool) {
 // Random keys and clicks must never crash the game or lose the player.
 func TestMonkey(t *testing.T) {
 	keys := strings.Fields("up down left right enter esc tab shift+tab space backspace delete home end pgup pgdown " +
-		"f1 f2 f3 f4 f5 f6 f7 ctrl+s ctrl+n ctrl+e ctrl+r ctrl+l ctrl+p ctrl+a ctrl+c ctrl+x ctrl+v ctrl+z ctrl+y ctrl+/ " +
+		"f1 f2 f3 f4 f5 f6 f7 f8 ctrl+s ctrl+n ctrl+e ctrl+r ctrl+l ctrl+p ctrl+a ctrl+c ctrl+x ctrl+v ctrl+z ctrl+y ctrl+/ " +
 		"shift+left shift+right shift+up shift+down alt+up alt+down ctrl+left ctrl+right a b h j k l n p r d ? \\ ( ⟨ → 1 t o")
 	n := 1500
 	if testing.Short() {

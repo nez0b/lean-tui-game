@@ -524,7 +524,7 @@ const helpText = "" +
 	"## On a mission\n\n" +
 	"| Key | What it does |\n|---|---|\n" +
 	"| `ctrl+s` | Check your proof |\n" +
-	"| `ctrl+n` | Jump to the next `sorry` |\n" +
+	"| `ctrl+n` or `F8` | Jump to the next `sorry`. Some browsers keep `ctrl+n` for themselves |\n" +
 	"| `F1`, `F4` | Hint, solution. They cost stars; starting over wins them back |\n" +
 	"| `F2`, `F6`, `F7` | Tactic cards, guide of this planet, its pictures |\n" +
 	"| `F3` | Replay your proof line by line |\n" +

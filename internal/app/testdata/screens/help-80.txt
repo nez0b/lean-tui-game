@@ -13,12 +13,12 @@
  │                                                                          │ │
  │ On a mission                                                             │ │
  │                                                                          │ │
- │ Key        │ What it does                                                │ │
- │ ───────────┼──────────────────────────────────────────────────────────── │ │
- │ ctrl+s     │ Check your proof                                            │ │
- │ ctrl+n     │ Jump to the next sorry                                      │ │
- │ F1, F4     │ Hint, solution. They cost stars; starting over wins them    │ │
- │            │ back                                                        │ │
+ │ Key          │ What it does                                              │ │
+ │ ─────────────┼────────────────────────────────────────────────────────── │ │
+ │ ctrl+s       │ Check your proof                                          │ │
+ │ ctrl+n or F8 │ Jump to the next sorry. Some browsers keep ctrl+n for     │ │
+ │              │ themselves                                                │ │
+ │ F1, F4       │ Hint, solution. They cost stars; starting over wins them  │ │
  ╰────────────────────────────────────────────────────────────────────────────╯
 
   ↑↓ Scroll   esc Close

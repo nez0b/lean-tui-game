@@ -101,6 +101,15 @@ func TestCheckPointsAtTheRightCharacter(t *testing.T) {
 	}
 }
 
+func TestMemoryCap(t *testing.T) {
+	for set, want := range map[string]int{"": 6000, "2500": 2500, "lots": 6000, "-1": 6000, "0": 6000} {
+		t.Setenv("VOYAGE_LEAN_MB", set)
+		if got := memoryCap(); got != want {
+			t.Errorf("VOYAGE_LEAN_MB=%q gives %d MB, want %d", set, got, want)
+		}
+	}
+}
+
 func TestRunawaysAreStopped(t *testing.T) {
 	e := *packEnv(t, "core")
 	e.MemoryMB, e.Timeout = 1500, 20*time.Second

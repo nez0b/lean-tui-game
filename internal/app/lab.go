@@ -331,7 +331,7 @@ func (s *labPage) Update(a *App, msg any) tea.Cmd {
 		case "f5":
 			s.onGoal = !s.onGoal
 			return nil
-		case "ctrl+n":
+		case "ctrl+n", "f8":
 			s.nextHole()
 			s.onGoal = false
 			s.sync(a)
