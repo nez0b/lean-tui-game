@@ -42,6 +42,8 @@ browser. It belongs to the player: their login, their quota, their save.
   given GitHub a way to pay. Otherwise it simply stops.
   ([billing](https://docs.github.com/en/billing/concepts/product-billing/github-codespaces))
 - **The machine:** 2 cores, 8 GB of memory, 32 GB of disk.
+- **The first start takes about 4 minutes:** 1.5 to download the image, the rest to fetch Lean
+  and build.
 - **What is ready at the start:** the 214 missions without Mathlib. `scripts/setup.sh` adds
   the other 134. That brings the codespace to about 13 GB, so keeping it for a month uses up
   nearly all of the free 15 GB-months. Without Mathlib it is about 3 GB.
@@ -56,7 +58,8 @@ These parts of the setup are there for the browser:
 |---|---|
 | `terminal.integrated.sendKeybindingsToShell` | VS Code would keep `ctrl+p`, `ctrl+e`, `F1` and others for itself |
 | `terminal.integrated.minimumContrastRatio` | VS Code would change the game's colours |
-| `terminal.integrated.defaultLocation`, `workbench.secondarySideBar.defaultVisibility` | the game gets most of the page, not a strip at the bottom |
+| `workbench.panel.opensMaximized`, `terminal.integrated.defaultLocation`, `workbench.secondarySideBar.defaultVisibility` | the game gets most of the page, not a strip at the bottom |
+| a small image with Go (`devcontainers/go`) | GitHub's default image took 8 minutes to download and left no room for Lean on the 32 GB disk |
 | `VOYAGE_LEAN_MB=3500` | the usual limit, 6000, is meant for bigger machines |
 
 No setting can free a key that the browser itself keeps. On Windows and Linux `ctrl+n` opens

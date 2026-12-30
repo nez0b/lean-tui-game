@@ -72,5 +72,11 @@ Tests had missed all of these, because each page was correct on its own terms:
 - **VS Code in the browser takes keys for itself** (`ctrl+p`, `ctrl+e`, `F1`). One setting,
   `sendKeybindingsToShell`, gives them back. The browser's own keys, like `ctrl+n` on Windows and
   Linux, cannot be given back, so `F8` does the same.
+- **GitHub's default codespace image does not work for us.** It is said to be on their machines already.
+  On ours it was not: 8 minutes to download, and with it the 32 GB disk was too full for Lean. The setup
+  failed and GitHub started a bare rescue system. The small Go image is up in 4 minutes. A test on our own
+  small image had not shown this.
+- **VS Code starts with a strip of 70 by 14 for the terminal,** too small for the game. It now opens at
+  full size, and the "enlarge the window" message says what to click.
 - **Disk:** Mathlib adds 10 GB (7.3 for its files, 2.6 for its Lean version), the rest needs 3.
 - **A public page needs one computer per player**, because Lean code can run any program.

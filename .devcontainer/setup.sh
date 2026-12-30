@@ -12,6 +12,7 @@ if ! grep -q "Lean Voyage" ~/.bashrc; then
   cat >> ~/.bashrc <<'NOTE'
 
 # Lean Voyage
-echo "Type  voyage  to play. More courses (Mathlib, about 10 GB):  scripts/setup.sh"
+echo "Type  voyage  to play. If it wants more room: Maximize Panel, left of the × at the top right."
+echo "More courses (Mathlib, about 10 GB):  scripts/setup.sh"
 NOTE
 fi

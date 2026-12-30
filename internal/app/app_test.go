@@ -701,3 +701,16 @@ func TestLessonWidens(t *testing.T) {
 		t.Error("the lesson pane stays wide")
 	}
 }
+
+// A window that is too small says so, and in VS Code also what to click.
+func TestTooSmall(t *testing.T) {
+	d := start(t, nil).quiet()
+	d.a.w, d.a.h = 40, 14 // the terminal strip VS Code starts with is 70 by 14
+	t.Setenv("TERM_PROGRAM", "")
+	d.see("Please enlarge the window")
+	if strings.Contains(d.text(), "Maximize Panel") {
+		t.Error("VS Code's button is mentioned outside VS Code")
+	}
+	t.Setenv("TERM_PROGRAM", "vscode")
+	d.see("Please enlarge the window", "Click Maximize Panel, left of the ×", "and close the Chat and Explorer bars.")
+}

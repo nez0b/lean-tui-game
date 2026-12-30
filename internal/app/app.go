@@ -6,6 +6,7 @@ import (
 	"context"
 	"fmt"
 	"image/color"
+	"os"
 	"slices"
 	"strings"
 	"time"
@@ -365,6 +366,11 @@ func (a *App) Frame() *tui.Canvas {
 	if a.w < MinW || a.h < MinH {
 		c.Fill(a.th.BG)
 		c.PutCenter(a.h/2, tui.Fit(fmt.Sprintf("Please enlarge the window to %d x %d", MinW, MinH), a.w), tui.FG(a.th.Warn))
+		if os.Getenv("TERM_PROGRAM") == "vscode" { // also VS Code in the browser
+			for i, line := range []string{"Click Maximize Panel, left of the ×", "at the top right of this terminal,", "and close the Chat and Explorer bars."} {
+				c.PutCenter(a.h/2+2+i, tui.Fit(line, a.w), tui.FG(a.th.Dim))
+			}
+		}
 		a.zones = nil
 		return c
 	}
