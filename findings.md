@@ -60,3 +60,16 @@ Tests had missed all of these, because each page was correct on its own terms:
 - The hint for φ was `\Gf`, the shortest name but not one anybody knows. It is `\phi` now.
 - Aligned two-column notes fell apart in the narrow lesson pane (90 of the 134 Mathlib missions have some).
   `fitBlock` now wraps each cell under its own start, and the lesson widens while it is read (`F5`).
+
+## 2026-12-30: Linux, small computers, the browser
+
+- **Linux works.** Two tests assumed Mathlib was installed and waited a minute before failing; they
+  are skipped now where it is not. Nothing in the game itself had to change.
+- **How much memory Lean needs:** a Mathlib mission peaks at 2.8 to 2.9 GB, but only about 0.5 GB of
+  that is its own. A limit of 2500 MB stopped correct proofs; 3500 is right for an 8 GB computer.
+- **Many cores and little memory do not go together.** With 14 cores and 8 GB, `lake build` started 14
+  Lean processes and spent its time swapping. Four cores were fine.
+- **VS Code in the browser takes keys for itself** (`ctrl+p`, `ctrl+e`, `F1`). One setting,
+  `sendKeybindingsToShell`, gives them back. The browser's own keys, like `ctrl+n` on Windows and
+  Linux, cannot be given back, so `F8` does the same.
+- **A public page needs one computer per player**, because Lean code can run any program.

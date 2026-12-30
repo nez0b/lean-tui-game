@@ -11,5 +11,8 @@ Things left out or worth doing later.
 - 80 columns: a message in the corner can cover the top edge of the reward box.
 
 **Project**
-- Add a remote.
-- Try it on Linux.
+- A public page with a *Play* button and no login: one container per visitor. What it takes is in `docs/browser-play.md`.
+- Lean in the browser (WebAssembly), starting with the four galaxies without Mathlib. Same document.
+- Automatic tests on GitHub for every push.
+- Prebuilt codespaces: a faster first start, but they use the owner's storage.
+- Try a Linux computer with an Intel or AMD processor and Mathlib; so far only ARM was tried.

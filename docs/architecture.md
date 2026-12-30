@@ -49,11 +49,20 @@ runs one server at a time and switches when you change galaxies. Loading Mathlib
 seconds, so the server starts when you highlight a mission on the map. Each Lean process
 has a memory limit and a time limit; a server that grows too big is restarted.
 
+The limit is 6000 MB for a check and twice that for the server. `VOYAGE_LEAN_MB` changes
+it; 3500 suits a computer with 8 GB. Less than about 3000 breaks the Mathlib missions: each
+Lean process shows 2.9 GB, though all but 0.5 GB is Mathlib's files, shared between them.
+
 ## Your files
 
 A mission is copied to `packs/<pack>/workspace/` when it is first opened. `paper.go`
 remembers what was on disk at the last look. If only the disk changed, the game takes
 the new version; if both changed, it asks.
+
+## In a browser
+
+`.devcontainer/` prepares a GitHub codespace: Lean's version manager, the game, and the
+courses without Mathlib. `docs/browser-play.md` has the reasons and the other ways.
 
 ## Tests
 

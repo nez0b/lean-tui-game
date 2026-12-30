@@ -78,6 +78,7 @@ exact hqr (hpq hp)`)
 
 func TestPlayOptimization(t *testing.T) {
 	t.Parallel()
+	needMathlib(t)
 	d := start(t, realEngine(t)).quiet()
 	d.open("optimization/Regret/ogd_step")
 	d.goal("⊢ inner ℝ g (x - u)", "η : ℝ")
@@ -91,6 +92,7 @@ func TestPlayOptimization(t *testing.T) {
 
 func TestPlayLab(t *testing.T) {
 	t.Parallel()
+	needMathlib(t)
 	d := start(t, realEngine(t))
 	d.do(d.a.home(newLab(d.a)))
 	d.press("enter")

@@ -273,6 +273,13 @@ func (d *drive) shot(name string) {
 	}
 }
 
+// needMathlib skips a test where only the courses without Mathlib are set up.
+func needMathlib(t *testing.T) {
+	if _, err := os.Stat("../../packs/tcs/.lake/build/lib/lean"); err != nil {
+		t.Skip("needs the Mathlib courses: scripts/setup.sh")
+	}
+}
+
 func realEngine(t *testing.T) Lean {
 	if testing.Short() {
 		t.Skip("needs Lean")

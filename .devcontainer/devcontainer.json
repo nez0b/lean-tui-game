@@ -6,8 +6,9 @@
   "image": "mcr.microsoft.com/devcontainers/universal:linux",
   "hostRequirements": { "cpus": 2, "memory": "8gb" },
   "containerEnv": {
-    // The default limits suit a bigger computer than the 8 GB one here.
-    "VOYAGE_LEAN_MB": "2500"
+    // The usual limit, 6000, suits a bigger computer than the 8 GB one here.
+    // A Mathlib mission needs about 2900, most of it shared between processes.
+    "VOYAGE_LEAN_MB": "3500"
   },
   "onCreateCommand": ".devcontainer/setup.sh",
   "customizations": {
@@ -17,7 +18,10 @@
         "terminal.integrated.sendKeybindingsToShell": true,
         // And the whole page instead of a strip at the bottom.
         "terminal.integrated.defaultLocation": "editor",
-        "workbench.startupEditor": "none"
+        "workbench.secondarySideBar.defaultVisibility": "hidden",
+        "workbench.startupEditor": "none",
+        // The game picks its own colours; VS Code would change them for contrast.
+        "terminal.integrated.minimumContrastRatio": 1
       }
     }
   }
