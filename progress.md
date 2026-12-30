@@ -10,17 +10,20 @@
 | 6 Berkeley galaxy | done: 11 units, 90 missions |
 | 7 Endgame galaxy and Lab | done: 5 units, 44 missions |
 | 8 Polish | done: tests, visual review, a hand-played session, docs, images |
+| 9 Publishing | README, credits, licence and Linux done; the GitHub codespace is still to be tried |
 
 348 missions in all, 33 of them bosses. 105 pictures, 44 tactic cards, 36 error notes.
 
-## Last full check (2026-12-29)
+## Last full check (2026-12-30)
 
 | Check | Result |
 |---|---|
-| Every template fails, every solution passes (`cmd/verify`) | 348 missions, 0 problems |
+| Every template fails, every solution passes (`cmd/verify`), with a memory limit of 3500 MB | 348 missions, 0 problems |
 | Statements of the Mathlib missions unchanged and provable | 0 problems |
 | `go vet`, `go test -race ./...` with real Lean | pass |
 | Built game in a real terminal, launch to quit (`terminal_test.sh`) | pass |
 | Stories, pictures, cards, error notes | 0 problems |
-| Setup from a fresh clone | works |
+| Setup from a fresh clone, macOS and Linux | works |
+| Linux (Ubuntu 24.04, ARM, 4 cores, 8 GB, in a container): tests, real terminal, the 134 Mathlib missions | pass |
+| Web version of VS Code with the codespace's settings: keys, two missions solved, one of them with Mathlib | works |
 | Played by hand | Planet Sorry, `PSet3/debts_paid`, von Neumann's theorem |

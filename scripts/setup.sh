@@ -1,10 +1,14 @@
 #!/bin/bash
 # Get everything ready to play. Safe to run again: finished steps are quick.
-#   scripts/setup.sh           both course packs
+#   scripts/setup.sh           everything
 #   scripts/setup.sh core      only the courses without Mathlib (small download)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 what=${1:-all}
+case "$what" in
+  all | core) ;;
+  *) echo "Unknown: $what. Use scripts/setup.sh, or scripts/setup.sh core to skip Mathlib." >&2; exit 1 ;;
+esac
 need() { command -v "$1" >/dev/null || { echo "$1 is missing. To install it: $2" >&2; exit 1; }; }
 PATH="$PATH:$HOME/.elan/bin" # where elan lives before the shell is restarted
 if [ "$(uname)" = Darwin ]; then
