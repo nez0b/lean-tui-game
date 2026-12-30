@@ -11,8 +11,9 @@ Things left out or worth doing later.
 - 80 columns: a message in the corner can cover the top edge of the reward box.
 
 **Project**
-- A public page with a *Play* button and no login: one container per visitor. What it takes is in `docs/browser-play.md`.
-- Lean in the browser (WebAssembly), starting with the four galaxies without Mathlib. Same document.
+- A public page on GitHub Pages, with Lean inside the browser. Possible; the steps are in `docs/browser-play.md`. Order: the 214 missions without Mathlib, then a Mathlib part made for this game and repairs for 31 missions.
+- A smaller Mathlib download for `scripts/setup.sh`: `lake exe cache get` with only the files the missions need (37%). The Lab, which imports all of Mathlib, needs an answer first.
+- Codespace: check that the save survives a stop and a restart.
 - Automatic tests on GitHub for every push.
 - Prebuilt codespaces: a faster first start, but they use the owner's storage.
 - Try a Linux computer with an Intel or AMD processor and Mathlib; so far only ARM was tried.

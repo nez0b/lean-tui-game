@@ -10,7 +10,8 @@
 | 6 Berkeley galaxy | done: 11 units, 90 missions |
 | 7 Endgame galaxy and Lab | done: 5 units, 44 missions |
 | 8 Polish | done: tests, visual review, a hand-played session, docs, images |
-| 9 Publishing | pushed to GitHub on 2026-12-30 with README, credits and licence; works on Linux (ARM); the GitHub codespace is still to be tried |
+| 9 Publishing | pushed to GitHub on 2026-12-30 with README, credits and licence; works on Linux (ARM); works in a GitHub codespace, without Mathlib |
+| 10 Web page without a server | looked into on 2026-12-30: possible on GitHub Pages, not started |
 
 348 missions in all, 33 of them bosses. 105 pictures, 44 tactic cards, 36 error notes.
 
@@ -26,4 +27,8 @@
 | Setup from a fresh clone, macOS and Linux | works |
 | Linux (Ubuntu 24.04, ARM, 4 cores, 8 GB, in a container): tests, real terminal, the 134 Mathlib missions | pass |
 | Web version of VS Code with the codespace's settings: keys, two missions solved, one of them with Mathlib | works |
+| GitHub codespace (2 cores, 8 GB, x86): the 214 missions without Mathlib, Go tests, all keys pressed by hand | pass |
+| The same with Mathlib | not usable, too little memory |
+| Save after a codespace restart; a new codespace with the final settings | not tested |
+| Solutions inside a browser tab (QED64, Chrome 146) | 213 of 214 without Mathlib, 103 of 134 with |
 | Played by hand | Planet Sorry, `PSet3/debts_paid`, von Neumann's theorem |

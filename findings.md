@@ -76,7 +76,30 @@ Tests had missed all of these, because each page was correct on its own terms:
   On ours it was not: 8 minutes to download, and with it the 32 GB disk was too full for Lean. The setup
   failed and GitHub started a bare rescue system. The small Go image is up in 4 minutes. A test on our own
   small image had not shown this.
+- **Mathlib and a codespace with 8 GB do not get along,** although 8 GB were enough in a container on the
+  Mac. In a codespace the disk is a file (a loop device without direct I/O), so Lean's files seem to be
+  kept in memory twice. One Lean process re-read 8.5 GB in 25 seconds and was not done. The 214 missions
+  without Mathlib run well.
 - **VS Code starts with a strip of 70 by 14 for the terminal,** too small for the game. It now opens at
   full size, and the "enlarge the window" message says what to click.
 - **Disk:** Mathlib adds 10 GB (7.3 for its files, 2.6 for its Lean version), the rest needs 3.
-- **A public page needs one computer per player**, because Lean code can run any program.
+- **A public page needs one computer per player**, because Lean code can run any program. (Unless
+  Lean runs inside the player's own browser, see below.)
+
+## 2026-12-30: Lean inside the browser, and a smaller Mathlib
+
+Tables, sizes and sources are in `docs/browser-play.md`.
+
+- **It works better than expected.** On QED64's public page (Lean 4.37) 213 of 214 core missions and
+  103 of 134 Mathlib missions pass with their solutions unchanged.
+- **The core missions do not care about the Lean version:** all 214 also pass on the Mac with 4.33.1
+  and 4.37.1. The Mathlib missions do: 31 fail, 17 of them because of one lemma
+  (`inner_gradient_left`) and 4 because the graph colouring file moved.
+- **Stack, not memory or speed, is the weak spot.** The same text can fail once and pass the next time.
+  A restart of Lean helps. A first test had made this look much worse than it is: every text
+  carried the course's helper files with it, and one overflow spilled into the next text.
+- **GitHub Pages can get the special headers after all.** A service worker adds them; seen working on a
+  github.io page in Chrome 146.
+- **The missions need 37% of Mathlib** (2,849 of 7,648 files). `Mathlib.Tactic` alone pulls in 2,813.
+- **A lead, not checked for our missions:** a Lean file in the new `module` style peaked at 1.8 GB instead
+  of 3.0 GB for the same proof.

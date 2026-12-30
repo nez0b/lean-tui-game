@@ -62,7 +62,8 @@ the new version; if both changed, it asks.
 ## In a browser
 
 `.devcontainer/` prepares a GitHub codespace: Lean's version manager, the game, and the
-courses without Mathlib. `docs/browser-play.md` has the reasons and the other ways.
+courses without Mathlib. `docs/browser-play.md` has the reasons and the other ways,
+including a web page without a server.
 
 ## Tests
 

@@ -115,10 +115,23 @@ both sides changed.
 
 ## In the browser
 
-The game starts Lean on a real computer, so it cannot be a plain web page. GitHub Codespaces
-can lend you that computer: the repository has a setup for it in `.devcontainer/`. **It has
-not been tried on GitHub yet.** [docs/browser-play.md](docs/browser-play.md) explains the
-costs, the other ways, and what a public site would take.
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/nez0b/lean-tui-game)
+
+The game starts Lean as a program, so it needs a real computer. This button lends you one: a
+small machine of your own at GitHub, shown as VS Code in a browser tab. You need a GitHub
+account, and about 60 hours a month are free.
+
+1. Press the button and create the codespace. The first start takes about 4 minutes.
+2. Type `voyage` in the terminal.
+3. When you are done, stop it at [github.com/codespaces](https://github.com/codespaces). It also
+   stops by itself after 30 idle minutes. Your files should still be there next time (GitHub
+   keeps them; we have not tested it with this game).
+
+This is for the four galaxies without Mathlib (214 missions). The other two do not fit in the
+8 GB of memory of the free 2-core machine; play them on your own computer.
+[docs/browser-play.md](docs/browser-play.md) has the costs and the other ways. A real web
+page without a login is possible too: 213 of these 214 missions already pass in a browser tab.
+It is not built yet.
 
 ## Two places meant for you
 
