@@ -1,5 +1,8 @@
 # Third-party material
 
+The MIT licence in the main folder covers what is new in this project. Everything listed
+here keeps its own licence and copyright.
+
 | What | Where it is used | Source and commit | Licence |
 |---|---|---|---|
 | leanlings | `packs/core/` | [SamuelSchlesinger/leanlings](https://github.com/SamuelSchlesinger/leanlings) `5907eb8` | MIT (`packs/core/LICENSE`) |
