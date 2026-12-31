@@ -11,7 +11,7 @@
 | 7 Endgame galaxy and Lab | done: 5 units, 44 missions |
 | 8 Polish | done: tests, visual review, a hand-played session, docs, images |
 | 9 Publishing | pushed to GitHub on 2026-12-30 with README, credits and licence; works on Linux (ARM); works in a GitHub codespace, without Mathlib |
-| 10 Browser version, 214 missions without Mathlib | done on 2026-12-31: https://nez0b.github.io/lean-tui-game/ |
+| 10 Web page without a server | looked into on 2026-12-30: possible on GitHub Pages, not started |
 
 348 missions in all, 33 of them bosses. 105 pictures, 44 tactic cards, 36 error notes.
 
