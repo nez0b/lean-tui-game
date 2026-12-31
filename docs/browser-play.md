@@ -2,12 +2,12 @@
 
 Researched in December 2026. Prices and limits change; the links lead to the current ones.
 
-## Why the game needs a computer today
+## Why the full game needs a computer
 
 The game is a program that starts other programs. For every check it runs Lean, and it keeps
 a Lean server open for the live goals. With Mathlib that takes 3 to 4 GB of memory and about
-13 GB of disk. So as it is now, there has to be a real computer behind the browser tab.
-(Lean can also run inside the tab: see
+13 GB of disk. So the full game needs a real computer behind the browser tab.
+(Without Mathlib, Lean can run inside the tab: see
 [A real web page](#a-real-web-page-github-pages-no-server).)
 
 It also has to be a computer *per player*. Lean code can run any program (`#eval` is enough),
@@ -32,7 +32,7 @@ game. Two strangers on one machine could read and break each other's things.
 | A container per visitor, for example Cloudflare | $5 a month and about $0.08 to $0.22 per hour played (own estimate) | nothing, no login | works for everything, but costs money and care |
 | A Hugging Face Space | $9 a month | nothing | no: visitors share one container |
 | A web terminal on your own computer | nothing | nothing | for yourself only |
-| **GitHub Pages, with Lean inside the browser** | nothing | about 60 MB at the first visit, far more with Mathlib | **possible, not built yet**; the best way to a public page |
+| **GitHub Pages, with Lean inside the browser** | nothing | about 60 MB at the first visit, far more with Mathlib | **built**, for the 214 missions without Mathlib: [play it](https://nez0b.github.io/lean-tui-game/) |
 
 ### GitHub Codespaces
 
@@ -101,22 +101,25 @@ yourself. Do not open it to the internet: whoever can reach it can run programs 
 
 ## A real web page: GitHub Pages, no server
 
-**Yes, this is possible.** Lean itself can run inside the browser tab, as WebAssembly. Then
-there is no server, no login, no cost and nothing to protect. It is not built yet; what follows
-is what was measured on 2026-12-30.
+**Built on 2026-12-31**, for the 214 missions without Mathlib. It is an extra: the full game stays
+the one for the terminal. How it works is in [architecture.md](architecture.md#the-browser-version).
 
-```
- GitHub Pages (only files)          the player's browser tab
+| Checked in Chrome 146 | Result |
+|---|---|
+| 214 reference solutions, with the game's own checker | all pass, at the first try |
+| 214 starting files, and the same with an unknown name for each `sorry` | all rejected; same messages at the same places as normal Lean 4.30 |
+| `sorry`, a changed statement, an own axiom, `native_decide` | rejected |
+| Time for a check | half are done in 0.5 s, the slowest took 2 s |
+| Memory of the tab | 1 to 1.3 GB |
+| An endless loop, too little stack, too little memory | the check ends with a message, and the next one works |
 
- ┌──────────────────────┐          ┌──────────────────────────────────────┐
- │ the game     3 MB    │ ───────► │ the game ──► a terminal in the page  │
- │ courses      1 MB    │  once,   │    │                                 │
- │ Lean        53 MB    │  then    │    └──► Lean (WebAssembly): goals,   │
- │ Mathlib part,        │  cached  │         checks                       │
- │   only when needed   │          │                                      │
- └──────────────────────┘          │ browser storage: save, answers       │
-                                   └──────────────────────────────────────┘
-```
+To build it yourself: `scripts/build-web.sh` (needs Go and Node), then `scripts/web_test.py`.
+
+**Limits:** no Safari and no phones. Firefox should work from version 134, but was not tried.
+One tab at a time. Some browser shortcuts win over the game's: use `F8` instead of `ctrl+n`, and
+never `ctrl+w`.
+
+What follows is the research from 2026-12-30 that led to it. The parts about Mathlib are still open.
 
 ### Do the missions work there?
 
@@ -205,16 +208,6 @@ Safari cannot run it.
 | [browser-lean](https://github.com/live-codes/browser-lean) | 47 MB by its own numbers, no headers needed | licence unclear; not tried with our missions |
 | [lean4-wasm-in-browser](https://github.com/cauli/lean4-wasm-in-browser) | runs the Natural Number Game without a server | not tried with our missions |
 
-### What has to be built
+### What Mathlib in the browser would take
 
-1. **The game in the browser.** It already compiles (11 MB, 2.9 MB packed) after one small
-   change. It has not been run there yet.
-2. **Files.** About 26 places in 8 files read or write the disk. They need a layer that uses
-   browser storage instead.
-3. **Lean.** The game starts Lean as a separate program in three places: goals, checks and
-   program output. In the browser it has to talk to the Lean in the page.
-4. **The screen.** A terminal in the page, for example [xterm.js](https://xtermjs.org).
-5. **Later, for Mathlib:** a part of Mathlib made for this game, and repairs for the 31 missions.
-
-**Recommendation:** first the 214 missions without Mathlib. They are a small download and all
-but one work today. Mathlib comes after that, if the first version is pleasant to play.
+A part of Mathlib made for this game, a place for its files, and repairs for the 31 missions.

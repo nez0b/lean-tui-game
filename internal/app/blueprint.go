@@ -244,7 +244,11 @@ func (s *blueprint) Draw(a *App, c *tui.Canvas) {
 	th, t := a.th, a.scene()
 	if s.plan == nil {
 		box := a.panel(c, "Blueprints", true)
-		for i, l := range tui.WrapText("Blueprints show how a boss theorem is built from lemmas. They appear once a galaxy with linked missions is installed.", box.W()-2) {
+		why := "They appear once a galaxy with linked missions is installed."
+		if inBrowser {
+			why = "They belong to the Mathlib galaxies, which only the full game has."
+		}
+		for i, l := range tui.WrapText("Blueprints show how a boss theorem is built from lemmas. "+why, box.W()-2) {
 			box.Draw(1, 1+i, l, tui.FG(th.Text))
 		}
 		return

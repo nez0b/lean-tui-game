@@ -59,11 +59,39 @@ A mission is copied to `packs/<pack>/workspace/` when it is first opened. `paper
 remembers what was on disk at the last look. If only the disk changed, the game takes
 the new version; if both changed, it asks.
 
-## In a browser
+## In a codespace
 
 `.devcontainer/` prepares a GitHub codespace: Lean's version manager, the game, and the
-courses without Mathlib. `docs/browser-play.md` has the reasons and the other ways,
-including a web page without a server.
+courses without Mathlib. `docs/browser-play.md` has the reasons and the other ways.
+
+## The browser version
+
+The same game, compiled to WebAssembly, for the 214 missions without Mathlib. Everything for it
+is in `web/`, `cmd/voyage-web`, `internal/lean/process_js.go` and `scripts/build-web.sh`.
+
+```
+ ┌─ browser tab ─────────────────────────────────────────────────┐
+ │ web/src/screen.ts        the game (Go)       web/src/files.ts │
+ │ xterm.js  ◄── screen ──  cmd/voyage-web ──►  fs calls:        │
+ │           ─── keys ───►        │             courses: memory  │
+ │                                │             save, answers:   │
+ │                                ▼             localStorage     │
+ │ web/src/lean.ts   ◄─ messages ─ internal/lean/process_js.go   │
+ │ QED64: Lean 4.37 in a worker                                  │
+ └───────────────────────────────────────────────────────────────┘
+```
+
+- **One Lean for goals and checks.** `process_js.go` lends it to a check and then gives the
+  player's text back. The rules for a verdict are the shared ones in `check.go`.
+- **Course files are placed above the player's text**, because there are no compiled ones. Their
+  proofs are left out (`web/helpers`): each theorem is an axiom with the same statement, and those
+  names do not count as cheating. Line numbers are shifted back.
+- **The helpers are one big command.** Lean nests every command of a file one level deeper, and
+  about 200 fill the browser's stack. A small macro runs them in a loop instead.
+- **When Lean runs out of stack or stops**, `recoverFrom` in `recovery.go` says whether to try
+  again, restart Lean or give up.
+- **`web/src/isolate-sw.js`** adds the headers that shared memory needs, which GitHub Pages does
+  not send. It also removes the note that a file is packed, because QED64 refuses such files.
 
 ## Tests
 
@@ -77,6 +105,7 @@ scripts/shots.sh /tmp/shots                    pictures of every page, to look t
 go run ./cmd/verify [course[/unit]]            every template fails, every solution passes
 go run ./cmd/contentlint -complete             stories, pictures, cards, error notes
 go run ./cmd/capture -check                    cards still show what Lean says
+WEB_TAGS=webtest scripts/build-web.sh, then scripts/web_test.py URL    the browser version
 python3 scripts/tcs_pack.py contracts --check  statements of the Mathlib missions
 ```
 

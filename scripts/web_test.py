@@ -5,7 +5,8 @@
   python3 -m http.server -d /some/www 8791   (or any other server)
   scripts/web_test.py http://127.0.0.1:8791/webtest/
 
-Every reference solution must pass, every untouched template and every cheat must not.
+Every reference solution must pass. Untouched templates, templates with an unknown
+name for each sorry, and cheats must not.
 Needs agent-browser. Each tab takes about 1.3 GB, so there are four.
 """
 import concurrent.futures, json, subprocess, sys, time
@@ -21,6 +22,7 @@ RUN = """(async () => {
     const [template, solution] = voyageTexts(m);
     await judge("template", m, template);
     await judge("solution", m, solution);
+    await judge("broken", m, template.replaceAll("sorry", "undefined_thing"));
   }
   if (%d === 0) for (const [kind, m, text] of %s) {
     const [template, solution] = voyageTexts(m);
@@ -30,12 +32,21 @@ RUN = """(async () => {
 })(); 0"""
 
 G = 'intro/00_intro/intro1'
+T = 'intro/21_cases_have/cases2'
+THEOREM = '''theorem zero_or_pos (n : Nat) : n = 0 ∨ n > 0 := by
+  %s
+theorem bool_and_comm (a b : Bool) : (a && b) = (b && a) := by
+  %s
+'''
 CHEATS = [
     ["cheat: sorry", G, "def greeting : String := sorry"],
     ["cheat: other type", G, 'def greeting : Nat := 5'],
     ["cheat: other value", G, 'def greeting : String := "x"'],
     ["cheat: own axiom", G, 'axiom cheat : String\nnoncomputable def greeting : String := cheat'],
     ["cheat: unknown import", G, 'import Mathlib\nSOLUTION'],
+    ["honest theorem", T, THEOREM % ("omega", "revert a b; decide")],
+    ["cheat: axiom in a theorem", T, "axiom cheat {p : Prop} : p\n" + THEOREM % ("exact cheat", "exact cheat")],
+    ["cheat: native_decide", T, THEOREM % ("omega", "revert a b; native_decide")],
     ["after the cheats", G, "SOLUTION"],
 ]
 
@@ -70,11 +81,11 @@ def main():
         tabs = list(pool.map(work, range(TABS)))
     verdicts = [v for t in tabs for v in t[0]]
     json.dump(verdicts, open("/tmp/web_test.json" if len(sys.argv) < 4 else sys.argv[3], "w"), indent=1, ensure_ascii=False)
-    bad = [v for v in verdicts if (v["outcome"] == "passed") != (v["kind"] in ("solution", "after the cheats")) or v["outcome"].startswith("error")]
+    bad = [v for v in verdicts if (v["outcome"] == "passed") != (v["kind"] in ("solution", "honest theorem", "after the cheats")) or v["outcome"].startswith("error")]
     for v in bad:
         print(v["kind"], v["mission"], v["outcome"], v["detail"][:200], v["axioms"], str(v["diagnostics"])[:400], str(v["checks"])[:400])
     for v in verdicts:
-        if v["kind"].startswith(("cheat", "after")):
+        if v["kind"].startswith(("cheat", "honest", "after")):
             print(f'{v["kind"]}: {v["outcome"]}')
     ms = sorted(v["ms"] for v in verdicts)
     solved = sum(v["kind"] == "solution" for v in verdicts)

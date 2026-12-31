@@ -103,3 +103,19 @@ Tables, sizes and sources are in `docs/browser-play.md`.
 - **The missions need 37% of Mathlib** (2,849 of 7,648 files). `Mathlib.Tactic` alone pulls in 2,813.
 - **A lead, not checked for our missions:** a Lean file in the new `module` style peaked at 1.8 GB instead
   of 3.0 GB for the same proof.
+
+## 2026-12-31: building the browser version
+
+- **The stack problem had one cause.** With one thread, Lean handles each command of a file one level
+  deeper than the one before, so about 200 helper commands filled the stack. As a single command
+  that expands to a list, 600 are fine. After that all 214 solutions pass at the first try,
+  `Real/add_laws` too.
+- **Helper theorems are named axioms, not one marker axiom.** With their true statements they
+  prove nothing new, so `exact?` cannot use them to cheat.
+- **GitHub Pages packs files on the way** (`Content-Encoding: gzip`), and QED64 refuses those. The
+  service worker removes the header.
+- **coi-serviceworker 0.1.7 lost a race** at the first visit: the page reloaded before the worker was
+  active. Our own small version waits for it.
+- **Lean 4.37 in the browser and 4.30 on the Mac agree** in place and wording of every message for
+  428 wrong or unfinished texts.
+- **Bubble Tea sends bare line feeds** when it has no real terminal; xterm.js needs `convertEol`.

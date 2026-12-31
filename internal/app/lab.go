@@ -164,7 +164,7 @@ func (s *lab) Draw(a *App, c *tui.Canvas) {
 	art.Sky(c, th, a.scene(), 41)
 	w := min(c.W()-4, 84)
 	box := a.panel(c.Sub((c.W()-w)/2, 1, w, c.H()-2), "Lab", true)
-	for i, l := range tui.WrapText("State your own theorems here. Pages stay on disk between visits, and Lean shows live goals as you type.", box.W()-2) {
+	for i, l := range tui.WrapText("State your own theorems here. Pages stay between visits, and Lean shows live goals as you type.", box.W()-2) {
 		box.Draw(1, i, l, tui.FG(th.Dim))
 	}
 	opts := s.options(a)

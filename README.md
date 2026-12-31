@@ -115,10 +115,17 @@ both sides changed.
 
 ## In the browser
 
+**[Play in the browser](https://nez0b.github.io/lean-tui-game/)**: 214 of the 348 missions, no
+install and no login. It needs a recent Chrome, Edge or Firefox on a computer, and about 60 MB
+at the first visit. Lean runs inside the page, and your progress stays in that browser; the
+*Export* button saves it as a file. The other 134 missions need Mathlib, so they are only in
+the full game above.
+
+### Or on a machine at GitHub
+
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/nez0b/lean-tui-game)
 
-The game starts Lean as a program, so it needs a real computer. This button lends you one: a
-small machine of your own at GitHub, shown as VS Code in a browser tab. You need a GitHub
+This button lends you a computer for the terminal game: a small machine of your own at GitHub, shown as VS Code in a browser tab. You need a GitHub
 account, and about 60 hours a month are free.
 
 1. Press the button and create the codespace. The first start takes about 4 minutes.
@@ -129,9 +136,7 @@ account, and about 60 hours a month are free.
 
 This is for the four galaxies without Mathlib (214 missions). The other two do not run on the
 free 2-core machine; play them on your own computer.
-[docs/browser-play.md](docs/browser-play.md) has the costs and the other ways. A real web
-page without a login is possible too: 213 of these 214 missions already pass in a browser tab.
-It is not built yet.
+[docs/browser-play.md](docs/browser-play.md) has the costs and the other ways.
 
 ## Two places meant for you
 
@@ -147,7 +152,7 @@ Both work as they are; both are a matter of taste.
 |---|---|
 | `docs/architecture.md` | how the parts fit together, and how to test them |
 | `docs/content-formats.md` | adding missions, pictures, cards and story |
-| `docs/browser-play.md` | playing in a browser, and what a public site would take |
+| `docs/browser-play.md` | the browser version, codespaces, and other ways |
 | `scripts/sync-upstream` | what changed in the original courses since the copy here |
 | `findings.md`, `progress.md`, `TODOs.md` | the project's log |
 
@@ -170,6 +175,9 @@ This game stands on other people's work.
   **[CSLib](https://github.com/leanprover/cslib)** (`TimeM`, by Sorrachai Yingchareonthawornhcai
   and Eric Wieser) and the symbol table of
   **[vscode-lean4](https://github.com/leanprover/vscode-lean4)**. Apache-2.0.
+- **[QED64](https://github.com/FawadHa1der/QED64)** by its authors runs Lean 4 inside a browser tab,
+  and **[xterm.js](https://xtermjs.org)** draws the terminal there. Both MIT. The browser version
+  stands on them.
 - **[Bubble Tea](https://github.com/charmbracelet/bubbletea)** by Charm draws the screen. MIT.
 
 None of them took part in this game or endorses it, and its mistakes are not theirs. Commits and
