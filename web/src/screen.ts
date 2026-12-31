@@ -68,7 +68,11 @@ export function openScreen(box: HTMLElement, on: { started(): void; ended(): voi
     cols: term.cols, rows: term.rows,
     write: (bytes: Uint8Array) => term.write(bytes),
     started() { on.started(); term.focus(); },
-    ended: on.ended,
+    ended() {
+      // The game is over; nothing reads these any more.
+      g.voyageKeys = g.voyageResize = g.voyageFromLean = undefined;
+      on.ended();
+    },
     failed: on.failed,
   };
   g.voyageTerminal = term; // for tests

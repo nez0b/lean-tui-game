@@ -57,7 +57,6 @@ func run() error {
 		return err
 	}
 	eng := engine.New()
-	defer eng.Close()
 
 	if forTests != nil {
 		forTests(cat, eng)
@@ -95,6 +94,7 @@ func run() error {
 	if _, err = p.Run(); err != nil {
 		return fmt.Errorf("the game stopped: %w", err)
 	}
+	eng.Close()
 	page.Call("ended")
-	return nil
+	select {} // leaving would make timers that are still running fail in the page
 }
