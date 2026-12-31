@@ -11,7 +11,7 @@
 | 7 Endgame galaxy and Lab | done: 5 units, 44 missions |
 | 8 Polish | done: tests, visual review, a hand-played session, docs, images |
 | 9 Publishing | pushed to GitHub on 2026-12-30 with README, credits and licence; works on Linux (ARM); works in a GitHub codespace, without Mathlib |
-| 10 Web page without a server | looked into on 2026-12-30: possible on GitHub Pages, not started |
+| 10 Browser version, 214 missions without Mathlib | done on 2026-12-31: https://nez0b.github.io/lean-tui-game/ |
 
 348 missions in all, 33 of them bosses. 105 pictures, 44 tactic cards, 36 error notes.
 
@@ -32,3 +32,13 @@
 | Save after a codespace restart; a new codespace with the final settings | not tested |
 | Solutions inside a browser tab (QED64, Chrome 146) | 213 of 214 without Mathlib, 103 of 134 with |
 | Played by hand | Planet Sorry, `PSet3/debts_paid`, von Neumann's theorem |
+
+## Browser version (2026-12-31)
+
+| Check | Result |
+|---|---|
+| 214 solutions, 214 starting files, 214 wrong files and the cheats, in Chrome 146 | 0 problems |
+| The full game after the change: all 348 missions with normal Lean, Go tests, real terminal | 0 problems |
+| Build from a fresh clone; the full game builds without Node | works |
+| Public page: two missions by keys and mouse, reopening, export, import, full storage, second tab | works |
+| Firefox; keys pressed by hand | not tried yet |
