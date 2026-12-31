@@ -1,0 +1,16 @@
+{
+  "name": "lean-voyage-web",
+  "private": true,
+  "type": "module",
+  "description": "The page around the browser version of Lean Voyage",
+  "dependencies": {
+    "@xterm/addon-fit": "0.11.0",
+    "@xterm/addon-unicode11": "0.9.0",
+    "@xterm/addon-webgl": "0.19.0",
+    "@xterm/xterm": "6.0.0",
+    "qed64": "https://codeload.github.com/FawadHa1der/QED64/tar.gz/557ae1e3e0c752117711c65ea3b2f170b381b2b7"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

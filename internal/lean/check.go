@@ -1,14 +1,7 @@
 package lean
 
 import (
-	"bytes"
 	"context"
-	"encoding/json"
-	"errors"
-	"fmt"
-	"os"
-	"os/exec"
-	"path/filepath"
 	"regexp"
 	"slices"
 	"strings"
@@ -139,123 +132,19 @@ type compiled struct {
 	axioms         []string
 }
 
-func (e *Env) compile(ctx context.Context, source string) compiled {
-	out, stderr, code, stopped := e.run(ctx, source, "--json")
-	c := compiled{failed: code != 0, stopped: stopped}
-	var extra []string
-	for _, line := range strings.Split(out, "\n") {
-		if line == "" {
-			continue
-		}
-		var m struct {
-			Severity string `json:"severity"`
-			Data     string `json:"data"`
-			Kind     string `json:"kind"`
-			Pos      struct{ Line, Column int }
-			EndPos   *struct{ Line, Column int }
-		}
-		if json.Unmarshal([]byte(line), &m) != nil || m.Severity == "" {
-			extra = append(extra, line) // printed by the player's own program
-			continue
-		}
-		d := Diagnostic{Start: Pos{m.Pos.Line - 1, m.Pos.Column}, Message: m.Data, Kind: m.Kind}
-		d.End = d.Start
-		if m.EndPos != nil {
-			d.End = Pos{m.EndPos.Line - 1, m.EndPos.Column}
-		}
-		switch m.Severity {
-		case "error":
-			d.Severity = Error
-		case "warning":
-			d.Severity = Warning
-		default:
-			d.Severity = Info
-		}
-		if m.Kind == "hasSorry" || strings.Contains(m.Data, "declaration uses `sorry`") {
-			c.sorry = true
-		}
-		for _, ax := range axiomLine.FindAllStringSubmatch(m.Data, -1) {
-			for _, a := range strings.Split(ax[1], ",") {
-				if a = strings.TrimSpace(a); a == "sorryAx" {
-					c.sorry = true
-				} else if a != "" {
-					c.axioms = append(c.axioms, a)
-				}
+// note keeps one message and what it says about the proof.
+func (c *compiled) note(d Diagnostic) {
+	if d.Kind == "hasSorry" || strings.Contains(d.Message, "declaration uses `sorry`") {
+		c.sorry = true
+	}
+	for _, ax := range axiomLine.FindAllStringSubmatch(d.Message, -1) {
+		for _, a := range strings.Split(ax[1], ",") {
+			if a = strings.TrimSpace(a); a == "sorryAx" {
+				c.sorry = true
+			} else if a != "" {
+				c.axioms = append(c.axioms, a)
 			}
 		}
-		c.diags = append(c.diags, d)
 	}
-	if stderr != "" {
-		extra = append(extra, stderr)
-	}
-	c.extra = strings.TrimSpace(strings.Join(extra, "\n"))
-	return c
-}
-
-func (e *Env) runProgram(ctx context.Context, source string) (out string, code int, stopped string) {
-	stdout, stderr, code, stopped := e.run(ctx, source, "--run")
-	if code != 0 {
-		stdout += stderr
-	}
-	return stdout, code, stopped
-}
-
-// maxOutput keeps a program that prints forever from filling memory.
-const maxOutput = 4 << 20
-
-type limitedBuffer struct{ bytes.Buffer }
-
-func (b *limitedBuffer) Write(p []byte) (int, error) {
-	if room := maxOutput - b.Len(); room > 0 {
-		b.Buffer.Write(p[:min(room, len(p))])
-	}
-	return len(p), nil
-}
-
-// run compiles source from a throwaway folder, under a time and memory limit.
-func (e *Env) run(ctx context.Context, source, mode string) (stdout, stderr string, code int, stopped string) {
-	dir, err := os.MkdirTemp("", "voyage-")
-	if err != nil {
-		return "", "", 1, err.Error()
-	}
-	defer os.RemoveAll(dir)
-	file := filepath.Join(dir, "Mission.lean")
-	if err := os.WriteFile(file, []byte(source), 0o600); err != nil {
-		return "", "", 1, err.Error()
-	}
-	ctx, cancel := context.WithTimeout(ctx, e.Timeout)
-	defer cancel()
-	cmd := e.command(ctx, "--root="+dir, mode, file)
-	var outBuf, errBuf limitedBuffer
-	cmd.Stdout, cmd.Stderr = &outBuf, &errBuf
-	if err := cmd.Start(); err != nil {
-		return "", "", 1, err.Error()
-	}
-	done, tooBig := make(chan struct{}), make(chan int, 1)
-	go guard(cmd.Process.Pid, e.MemoryMB, 250*time.Millisecond, done, func(mb int) {
-		tooBig <- mb
-		_ = killGroup(cmd.Process.Pid)
-	})
-	err = cmd.Wait()
-	close(done)
-	stdout, stderr = outBuf.String(), errBuf.String()
-	select {
-	case mb := <-tooBig:
-		return stdout, stderr, 1, fmt.Sprintf("Lean was using %.1f GB of memory, so I stopped it. Look for a computation that never ends or grows without limit.", float64(mb)/1024)
-	default:
-	}
-	if ctx.Err() != nil {
-		if errors.Is(ctx.Err(), context.DeadlineExceeded) {
-			return stdout, stderr, 1, fmt.Sprintf("Lean was still working after %s, so I stopped it. Look for a loop, or a tactic with too much to search.", e.Timeout)
-		}
-		return stdout, stderr, 1, "cancelled"
-	}
-	var exit *exec.ExitError
-	if errors.As(err, &exit) {
-		return stdout, stderr, exit.ExitCode(), ""
-	}
-	if err != nil {
-		return stdout, stderr, 1, err.Error()
-	}
-	return stdout, stderr, 0, ""
+	c.diags = append(c.diags, d)
 }

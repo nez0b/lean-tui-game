@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lean Voyage in the browser</title>
+<meta name="description" content="Learn Lean 4 in a star voyage: 214 missions in your browser, nothing to install.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230b0e1a'/%3E%3Cpath d='M8 2l1.6 4.4L14 8l-4.4 1.6L8 14l-1.6-4.4L2 8l4.4-1.6z' fill='%23ffd479'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="page.css">
+<script src="isolate.js"></script>
+</head>
+<body>
+<header>
+  <strong>Lean Voyage</strong>
+  <span class="about">214 of the 348 missions, no install. The other 134 need Mathlib: <a href="https://github.com/nez0b/lean-tui-game" target="_blank" rel="noopener">get the full game</a></span>
+  <span id="lean" role="status"></span>
+  <button id="export-button" title="Save all progress as a file">Export</button>
+  <button id="import-button" title="Load progress from a file">Import</button>
+</header>
+<main>
+  <section id="loading">
+    <h1>Lean Voyage</h1>
+    <p id="words" role="status">Loading …</p>
+    <progress id="bar" max="1" value="0"></progress>
+    <p class="small">The first visit downloads about 60 MB. After that it starts in seconds.</p>
+  </section>
+  <section id="notice" hidden>
+    <h1 id="notice-title"></h1>
+    <p id="notice-text"></p>
+    <p><button id="notice-button" hidden></button></p>
+    <p><a href="https://github.com/nez0b/lean-tui-game">Get the full game for the terminal</a></p>
+  </section>
+  <section id="game" hidden><div id="terminal"></div></section>
+</main>
+<footer>
+  Progress stays in this browser only. Clearing site data erases it, so export it now and then.
+  <a href="licences.txt">Licences</a>
+</footer>
+<dialog id="import">
+  <h2>Import progress</h2>
+  <p>Choose a file that the Export button made.</p>
+  <input type="file" id="import-file" accept=".json,application/json">
+  <p id="import-says" role="status"></p>
+  <button id="import-yes" disabled>Replace my progress</button>
+  <button id="import-no">Cancel</button>
+</dialog>
+<script type="application/json" id="sizes">SIZES</script>
+<script type="module" src="page.js"></script>
+</body>
+</html>

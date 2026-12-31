@@ -91,6 +91,9 @@ func (s *mission) Calm() bool       { return true }
 func (s *mission) Hints(a *App) []Hint {
 	h := []Hint{{"ctrl+s", "Check"}, {"f1", "Hint"}, {"f2", "Cards"}, {"f3", "Replay"}, {"f4", "Solution"}, {"f5", "Switch pane"},
 		{"f6", "Guide"}, {"f7", "Picture"}, {"ctrl+n", "Next sorry"}, {"ctrl+e", "Editor"}, {"ctrl+r", "Start over"}, {"esc", "Map"}}
+	if inBrowser {
+		h = withoutKey(h, "ctrl+e")
+	}
 	if len(a.Lib.DiagramsFor(s.m.Unit.Course.ID, s.m.Unit.ID)) == 0 {
 		h = append(h[:7], h[8:]...)
 	}
@@ -303,6 +306,10 @@ func (s *mission) tacticHere() string {
 
 // outside opens the file in the player's own editor.
 func (s *mission) outside(a *App) tea.Cmd {
+	if inBrowser {
+		a.say(noOutside, art.Worried)
+		return nil
+	}
 	if cmd, ok := s.settle(a, s.reread); !ok {
 		return cmd
 	}

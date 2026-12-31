@@ -514,6 +514,20 @@ func (s *help) Update(a *App, msg any) tea.Cmd {
 	return nil
 }
 
+// helpHere is the help without the keys that do nothing in a browser.
+func helpHere() string {
+	if !inBrowser {
+		return helpText
+	}
+	var kept []string
+	for _, line := range strings.Split(helpText, "\n") {
+		if !strings.HasPrefix(line, "| `ctrl+e` |") {
+			kept = append(kept, line)
+		}
+	}
+	return strings.Join(kept, "\n")
+}
+
 const helpText = "" +
 	"## Everywhere\n\n" +
 	"| Key | What it does |\n|---|---|\n" +
@@ -546,7 +560,7 @@ const helpText = "" +
 
 func (s *help) Draw(a *App, c *tui.Canvas) {
 	box := a.panel(c, "Help", true)
-	s.pager.draw(a, box, a.markdown(helpText+symbolTable(), box.W()-2))
+	s.pager.draw(a, box, a.markdown(helpHere()+symbolTable(), box.W()-2))
 }
 
 func symbolTable() string {

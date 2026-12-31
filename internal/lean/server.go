@@ -8,11 +8,9 @@ import (
 	"fmt"
 	"io"
 	"net/textproto"
-	"os/exec"
 	"strconv"
 	"strings"
 	"sync"
-	"time"
 )
 
 // Server is one running Lean language server with at most one open file.
@@ -20,8 +18,10 @@ import (
 // Everything it learns arrives on Events. Goal and Hover block until Lean
 // answers, so call them away from the UI loop.
 type Server struct {
-	cmd    *exec.Cmd
 	in     io.WriteCloser
+	wait   func() error
+	kill   func()
+	pid    int // the process, where there is one
 	events chan Event
 	done   chan struct{}
 
@@ -82,29 +82,14 @@ type message struct {
 	} `json:"error,omitempty"`
 }
 
-// Start launches a language server for this pack.
-func (e *Env) Start(ctx context.Context) (*Server, error) {
-	return start(ctx, e.command(context.Background(), "--server"), 2*e.MemoryMB)
-}
-
-func start(ctx context.Context, cmd *exec.Cmd, limitMB int) (*Server, error) {
-	in, err := cmd.StdinPipe()
-	if err != nil {
-		return nil, err
-	}
-	out, err := cmd.StdoutPipe()
-	if err != nil {
-		return nil, err
-	}
-	if err := cmd.Start(); err != nil {
-		return nil, err
-	}
-	s := &Server{cmd: cmd, in: in, events: make(chan Event, 64), done: make(chan struct{}), waiting: map[string]chan reply{}}
+// connect speaks to a language server over its two pipes. wait returns once it
+// has stopped; kill makes it stop.
+func connect(ctx context.Context, in io.WriteCloser, out io.Reader, wait func() error, kill func(), watch func(*Server)) (*Server, error) {
+	s := &Server{in: in, wait: wait, kill: kill, events: make(chan Event, 64), done: make(chan struct{}), waiting: map[string]chan reply{}}
 	go s.read(bufio.NewReaderSize(out, 1<<16))
-	go guard(cmd.Process.Pid, limitMB, 2*time.Second, s.done, func(mb int) {
-		s.fail(fmt.Errorf("the live goal engine was using %.1f GB of memory, so I stopped it", float64(mb)/1024))
-		_ = killGroup(cmd.Process.Pid)
-	})
+	if watch != nil {
+		go watch(s)
+	}
 	if _, err := s.request(ctx, "initialize", map[string]any{
 		"processId": nil, "rootUri": nil, "capabilities": map[string]any{},
 	}); err != nil {
@@ -229,7 +214,7 @@ func (s *Server) Close() {
 	s.closing = true
 	s.mu.Unlock()
 	_ = s.in.Close()
-	_ = killGroup(s.cmd.Process.Pid)
+	s.kill()
 	<-s.done
 }
 
@@ -312,8 +297,8 @@ func (s *Server) read(r *bufio.Reader) {
 			s.answer(m)
 		}
 	}
-	waitErr := s.cmd.Wait()
-	_ = killGroup(s.cmd.Process.Pid)
+	waitErr := s.wait()
+	s.kill()
 	s.mu.Lock()
 	if s.err == nil && !s.closing {
 		s.err = fmt.Errorf("the Lean language server stopped unexpectedly (%v)", waitErr)
@@ -433,6 +418,3 @@ func (s *Server) translate(m message) Event {
 	}
 	return nil
 }
-
-// PID is the server's process, which leads its own process group.
-func (s *Server) PID() int { return s.cmd.Process.Pid }

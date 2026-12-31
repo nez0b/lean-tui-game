@@ -1,0 +1,84 @@
+{
+ "about": "The browser build of Lean 4.37.0 from QED64 (MIT, github.com/FawadHa1der/QED64, commit 557ae1e3e0c752117711c65ea3b2f170b381b2b7). scripts/build-web.sh fetches these files from this repository's release web-lean-4.37.0 and checks every hash.",
+ "runtime": {
+  "schema": "org.lean-browser64.runtime/v1",
+  "buildId": "wasm64-4f79d5fbd110fd46",
+  "leanVersion": "4.37.0",
+  "sourceRevision": "qed64-wasm64@4da0c71f68 (upstream v4.37.0)",
+  "target": "wasm64-unknown-emscripten",
+  "pointerBits": 64,
+  "memory": {
+   "initialBytes": 134217728,
+   "maximumBytes": 17179869184,
+   "shared": true
+  },
+  "files": {
+   "lean.js": {
+    "bytes": 149323,
+    "sha256": "bb684c65caf36332141e9782c0a46a20e416c000d852c07693eeceacbc8dfe46",
+    "chunks": [
+     {
+      "url": "/runtime/chunks/lean.js.bb684c65caf36332141e.part-000",
+      "bytes": 149323,
+      "sha256": "bb684c65caf36332141e9782c0a46a20e416c000d852c07693eeceacbc8dfe46"
+     }
+    ]
+   },
+   "lean.wasm": {
+    "bytes": 115718898,
+    "sha256": "4f79d5fbd110fd4637b6116d0e4ae16326e4d64e8ffd3e01014e1e36ef06bc75",
+    "chunks": [
+     {
+      "url": "/runtime/chunks/lean.wasm.df8d04104de3674dde15.part-000",
+      "bytes": 16777216,
+      "sha256": "df8d04104de3674dde150bc09b6f17ec328d3d0a43e52b3b50d1d945a093f56f"
+     },
+     {
+      "url": "/runtime/chunks/lean.wasm.9b3d0b954775267a7eaf.part-001",
+      "bytes": 16777216,
+      "sha256": "9b3d0b954775267a7eafd342c20085b0b33a46e8ffc1983442ffdebd197123a9"
+     },
+     {
+      "url": "/runtime/chunks/lean.wasm.5b5f3eeb783c2dafd789.part-002",
+      "bytes": 16777216,
+      "sha256": "5b5f3eeb783c2dafd78913cae8506737632bf6fd1cc076dd81c3e3362552fd37"
+     },
+     {
+      "url": "/runtime/chunks/lean.wasm.f255c5da9ea31d089e72.part-003",
+      "bytes": 16777216,
+      "sha256": "f255c5da9ea31d089e72e419f8502a2ef45c92edfe0dce5cc7c88f8b59b96c8b"
+     },
+     {
+      "url": "/runtime/chunks/lean.wasm.979350cbc92fd151a28a.part-004",
+      "bytes": 16777216,
+      "sha256": "979350cbc92fd151a28ac66ddb9a14316514d6385df5039f2423b37dbe323860"
+     },
+     {
+      "url": "/runtime/chunks/lean.wasm.2f1e8e14b48d622fd855.part-005",
+      "bytes": 16777216,
+      "sha256": "2f1e8e14b48d622fd85559fe1a933917d5f16cfb5b2dcee4faeefd98aeb30c6a"
+     },
+     {
+      "url": "/runtime/chunks/lean.wasm.228aed4504fd17664e19.part-006",
+      "bytes": 15055602,
+      "sha256": "228aed4504fd17664e1925c49ef4bf19fd73c98806f0d5deee1c95bc8f1686bc"
+     }
+    ]
+   }
+  }
+ },
+ "snapshots": {
+  "schema": "qed64.snapshot-index/v1",
+  "snapshots": [
+   {
+    "name": "init",
+    "url": "/snapshots/init.f371118c210d650e.snapz",
+    "digest": "sha256:f371118c210d650e2acb483a3221d48f8dfe4e9afc6d66e86d86a4aceddc6661",
+    "bytes": 116317333,
+    "transfer": 31394331,
+    "imports": [],
+    "runtime": "wasm64-4f79d5fbd110fd46"
+   }
+  ]
+ }
+}

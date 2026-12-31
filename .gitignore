@@ -9,3 +9,7 @@ packs/*/workspace/
 *.test
 *.prof
 .DS_Store
+# The web version
+/web/dist/
+/web/lean/
+/web/node_modules/

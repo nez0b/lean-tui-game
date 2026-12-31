@@ -277,7 +277,11 @@ func (s *labPage) Name(*App) string { return s.file.name() }
 func (s *labPage) Typing() bool     { return !s.onGoal }
 func (s *labPage) Calm() bool       { return true }
 func (s *labPage) Hints(*App) []Hint {
-	return []Hint{{"ctrl+s", "Save"}, {"f2", "Cards"}, {"f3", "Replay"}, {"f5", "Switch pane"}, {"ctrl+n", "Next sorry"}, {"ctrl+e", "Editor"}, {"esc", "Back"}}
+	h := []Hint{{"ctrl+s", "Save"}, {"f2", "Cards"}, {"f3", "Replay"}, {"f5", "Switch pane"}, {"ctrl+n", "Next sorry"}, {"ctrl+e", "Editor"}, {"esc", "Back"}}
+	if inBrowser {
+		h = withoutKey(h, "ctrl+e")
+	}
+	return h
 }
 
 func (s *labPage) Enter(a *App) tea.Cmd { s.sent = false; s.sync(a); return nil }
@@ -337,6 +341,10 @@ func (s *labPage) Update(a *App, msg any) tea.Cmd {
 			s.sync(a)
 			return nil
 		case "ctrl+e":
+			if inBrowser {
+				a.say(noOutside, art.Worried)
+				return nil
+			}
 			if cmd, ok := s.settle(a, s.reread); !ok {
 				return cmd
 			}
