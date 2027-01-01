@@ -1,10 +1,6 @@
 #include <exception>
-#include <fcntl.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <string>
-#include <vector>
-#include <unistd.h>
 
 #include <lean/lean.h>
 
@@ -16,26 +12,44 @@ extern "C" {
 lean_object *initialize_voyage__check_VoyageCheck(uint8_t builtin);
 void lean_initialize();
 void lean_init_task_manager();
+void lean_init_task_manager_using(unsigned num_workers);
 void lean_enable_initializer_execution();
 void lean_io_mark_end_initialization();
 lean_object *voyage_check(b_lean_obj_arg bundleRoot, b_lean_obj_arg source);
 lean_object *voyage_run(b_lean_obj_arg bundleRoot, b_lean_obj_arg source);
+// @[export] IO functions: Lean emits these without an explicit world argument.
+lean_object *voyage_set_config(uint8_t reuseImports, uint8_t singleThread, uint8_t freeRegions);
+lean_object *voyage_clear_env_cache(void);
+
+// Defined in library/module.cpp (patched).
+void lean_voyage_mmap_stats_get(uint64_t *batches, uint64_t *success, uint64_t *fallback,
+                                uint64_t *files);
+void lean_voyage_mmap_stats_reset(void);
 
 static std::string g_bridge_output;
+static int g_reuse_imports = 1;
+static int g_single_thread = 0;
+static int g_free_regions = 0;
+static bool g_task_manager_initialized = false;
 
 static bool ensure_lean_initialized() {
   static bool runtime_initialized = false;
   static bool module_initialized = false;
-  static bool task_manager_initialized = false;
 
   if (!runtime_initialized) {
     lean_initialize();
     runtime_initialized = true;
   }
 
-  if (!task_manager_initialized) {
-    lean_init_task_manager();
-    task_manager_initialized = true;
+  if (!g_task_manager_initialized) {
+    if (g_single_thread) {
+      // num_workers=0 leaves g_task_manager null and breaks promises used by elaboration.
+      // Cap at 1 worker and also set Elab.async=false via voyage_set_config.
+      lean_init_task_manager_using(1);
+    } else {
+      lean_init_task_manager();
+    }
+    g_task_manager_initialized = true;
   }
 
   lean_enable_initializer_execution();
@@ -50,6 +64,16 @@ static bool ensure_lean_initialized() {
     lean_dec_ref(init);
     lean_io_mark_end_initialization();
     module_initialized = true;
+
+    // Apply default config after module init.
+    lean_object *cfg = voyage_set_config(static_cast<uint8_t>(g_reuse_imports != 0),
+                                         static_cast<uint8_t>(g_single_thread != 0),
+                                         static_cast<uint8_t>(g_free_regions != 0));
+    if (lean_io_result_is_error(cfg)) {
+      lean_dec_ref(cfg);
+      return false;
+    }
+    lean_dec_ref(cfg);
   }
 
   return true;
@@ -77,143 +101,54 @@ static void run_lean_io_string_fn(
   }
 }
 
-static std::string json_escape(const std::string &s) {
-  std::string o;
-  o.reserve(s.size() + 8);
-  for (unsigned char c : s) {
-    switch (c) {
-    case '\\': o += "\\\\"; break;
-    case '"': o += "\\\""; break;
-    case '\n': o += "\\n"; break;
-    case '\r': o += "\\r"; break;
-    case '\t': o += "\\t"; break;
-    default:
-      if (c < 0x20) {
-        char buf[8];
-        snprintf(buf, sizeof(buf), "\\u%04x", c);
-        o += buf;
-      } else {
-        o += static_cast<char>(c);
-      }
-    }
-  }
-  return o;
-}
-
-/// `#eval main` prints via the Lean runtime to stdout; fold that into evalOutput.
-static void inject_eval_output(std::string &json, const std::string &printed) {
-  if (printed.empty()) {
-    return;
-  }
-  std::string field = "\"evalOutput\":\"" + json_escape(printed) + "\"";
-  auto pos = json.find("\"evalOutput\"");
-  if (pos != std::string::npos) {
-    auto colon = json.find(':', pos);
-    auto start = json.find_first_not_of(" \t", colon + 1);
-    if (start != std::string::npos && json[start] == '"') {
-      auto end = start + 1;
-      while (end < json.size()) {
-        if (json[end] == '\\') {
-          end += 2;
-          continue;
-        }
-        if (json[end] == '"') {
-          break;
-        }
-        end++;
-      }
-      if (end < json.size()) {
-        json.replace(pos, end - pos + 1, field);
-        return;
-      }
-    }
-  }
-  if (!json.empty() && json.back() == '}') {
-    json.insert(json.size() - 1, "," + field);
-  }
-}
-
-static std::string capture_stdout_during(
-    lean_object *(*fn)(lean_object *, lean_object *), const char *bundle_root,
-    const char *source) {
-  std::string json;
-  // iOS app sandbox: prefer TMPDIR over /tmp.
-  const char *tmpdir = getenv("TMPDIR");
-  if (tmpdir == nullptr || tmpdir[0] == '\0') {
-    tmpdir = "/tmp";
-  }
-  std::string tmpl = std::string(tmpdir) + "leanvoyage-stdout-XXXXXX";
-  std::vector<char> tmpl_buf(tmpl.begin(), tmpl.end());
-  tmpl_buf.push_back('\0');
-  int tmp_fd = mkstemp(tmpl_buf.data());
-  if (tmp_fd < 0) {
-    run_lean_io_string_fn(fn, bundle_root, source, json);
-    return json;
-  }
-  fflush(stdout);
-  int saved = dup(STDOUT_FILENO);
-  if (dup2(tmp_fd, STDOUT_FILENO) < 0) {
-    close(tmp_fd);
-    if (saved >= 0) {
-      close(saved);
-    }
-    unlink(tmpl_buf.data());
-    run_lean_io_string_fn(fn, bundle_root, source, json);
-    return json;
-  }
-  close(tmp_fd);
-
-  run_lean_io_string_fn(fn, bundle_root, source, json);
-
-  fflush(stdout);
-  // Also flush the C FILE* that Lean wrapped at init.
-  if (stdout != nullptr) {
-    fflush(stdout);
-  }
-  if (saved >= 0) {
-    dup2(saved, STDOUT_FILENO);
-    close(saved);
-  }
-
-  std::string printed;
-  FILE *f = fopen(tmpl_buf.data(), "rb");
-  unlink(tmpl_buf.data());
-  if (f) {
-    char buf[4096];
-    size_t n;
-    while ((n = fread(buf, 1, sizeof(buf), f)) > 0) {
-      printed.append(buf, n);
-    }
-    fclose(f);
-  }
-  inject_eval_output(json, printed);
-  return json;
-}
-
-static const char *run_and_cache(
-    lean_object *(*fn)(lean_object *, lean_object *), const char *bundle_root,
-    const char *source, bool capture_stdout) {
+static const char *run_and_cache(lean_object *(*fn)(lean_object *, lean_object *),
+                                 const char *bundle_root, const char *source) {
   if (!ensure_lean_initialized()) {
     g_bridge_output =
         "{\"ok\":false,\"hasSorry\":false,\"axioms\":[],\"messages\":[{\"severity\":\"error\",\"caption\":\"bridge\",\"data\":\"Failed to initialize Lean runtime\",\"pos\":{\"line\":0,\"column\":0}}]}";
     return g_bridge_output.c_str();
   }
-  if (capture_stdout) {
-    g_bridge_output = capture_stdout_during(fn, bundle_root, source);
-  } else {
-    g_bridge_output.clear();
-    run_lean_io_string_fn(fn, bundle_root, source, g_bridge_output);
-  }
+  g_bridge_output.clear();
+  run_lean_io_string_fn(fn, bundle_root, source, g_bridge_output);
   return g_bridge_output.c_str();
 }
 
 const char *lean_voyage_check(const char *bundle_root, const char *source) {
-  return run_and_cache(voyage_check, bundle_root, source, false);
+  return run_and_cache(voyage_check, bundle_root, source);
 }
 
 const char *lean_voyage_run(const char *bundle_root, const char *source) {
-  // `#eval` already captures stdout via withIsolatedStreams into info messages;
-  // VoyageCheck folds that into evalOutput. No C-level stdout redirect needed.
-  return run_and_cache(voyage_run, bundle_root, source, false);
+  return run_and_cache(voyage_run, bundle_root, source);
 }
+
+void lean_voyage_set_config(int reuse_imports, int single_thread, int free_regions) {
+  g_reuse_imports = reuse_imports != 0;
+  g_single_thread = single_thread != 0;
+  g_free_regions = free_regions != 0;
+  if (!ensure_lean_initialized()) {
+    return;
+  }
+  lean_object *cfg = voyage_set_config(static_cast<uint8_t>(g_reuse_imports != 0),
+                                       static_cast<uint8_t>(g_single_thread != 0),
+                                       static_cast<uint8_t>(g_free_regions != 0));
+  lean_dec_ref(cfg);
+  lean_object *clr = voyage_clear_env_cache();
+  lean_dec_ref(clr);
+}
+
+void lean_voyage_clear_env_cache(void) {
+  if (!ensure_lean_initialized()) {
+    return;
+  }
+  lean_object *clr = voyage_clear_env_cache();
+  lean_dec_ref(clr);
+}
+
+lean_voyage_mmap_stats lean_voyage_get_mmap_stats(void) {
+  lean_voyage_mmap_stats s{};
+  lean_voyage_mmap_stats_get(&s.batches, &s.mmap_success, &s.mmap_fallback, &s.files_attempted);
+  return s;
+}
+
+void lean_voyage_reset_mmap_stats(void) { lean_voyage_mmap_stats_reset(); }
 }

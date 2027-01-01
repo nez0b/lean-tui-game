@@ -10,6 +10,39 @@ open Lean Elab Json
 
 namespace VoyageCheck
 
+/-- Ablation / runtime knobs, set from the C bridge via env vars before first check. -/
+structure Config where
+  /-- Cache imported environments and elaborate against them (Leaner-style). -/
+  reuseImports : Bool := true
+  /-- Force `Elab.async := false`. -/
+  singleThread : Bool := false
+  /-- Free previous import regions when the single-slot cache replaces an env (or after a
+  non-reuse check). Default off: safer with loadExts; enable for ablation (`-freeRegions`). -/
+  freeRegions : Bool := false
+  deriving Inhabited
+
+private initialize configRef : IO.Ref Config ← IO.mkRef {}
+
+/-- Single-slot import cache: one leaked Environment at a time. -/
+private structure EnvSlot where
+  key : String
+  env : Environment
+
+private initialize envSlotRef : IO.Ref (Option EnvSlot) ← IO.mkRef none
+
+@[export voyage_set_config]
+def voyage_set_config (reuseImports singleThread freeRegions : UInt8) : IO Unit :=
+  configRef.set {
+    reuseImports := reuseImports != 0
+    singleThread := singleThread != 0
+    freeRegions := freeRegions != 0
+  }
+
+/-- Drop the cached env. Does not call `freeRegions` (may leave regions mapped until process exit). -/
+@[export voyage_clear_env_cache]
+def voyage_clear_env_cache : IO Unit := do
+  envSlotRef.set none
+
 private def collectMessages (snap : Language.SnapshotTree) : MessageLog :=
   snap.getAll.foldl (init := MessageLog.empty) fun messages snapshot =>
     messages ++ snapshot.diagnostics.msgLog
@@ -73,10 +106,6 @@ private def parseAxiomBracket (data : String) : List String :=
 private def scanMessage (st : ScanState) (data kind : String) : ScanState :=
   let st :=
     if mentionsSorry data kind then { st with hasSorry := true } else st
-  let st :=
-    if mentionsSorry data kind && data.contains "sorryAx" then
-      { st with hasSorry := true }
-    else st
   let names := parseAxiomBracket data
   names.foldl (init := st) fun st name =>
     if name == "sorryAx" then { st with hasSorry := true }
@@ -92,8 +121,7 @@ private def scanLog (msgs : MessageLog) : IO ScanState := do
 private def hasError (msgs : MessageLog) : Bool :=
   msgs.toList.any fun msg => msg.severity == .error
 
-/-- Collect `#eval` stdout captured by `IO.FS.withIsolatedStreams`.
-Preserve trailing newlines so program missions match `lean --run` / expectedOutput. -/
+/-- Collect `#eval` stdout captured by `IO.FS.withIsolatedStreams`. -/
 private def evalOutputFrom (msgs : MessageLog) : IO String := do
   let mut out := ""
   for msg in msgs.toList do
@@ -104,7 +132,6 @@ private def evalOutputFrom (msgs : MessageLog) : IO String := do
       continue
     if data.startsWith "info:" || data.startsWith "warning:" || data.startsWith "error:" then
       continue
-    -- Only strip leading whitespace; trailing `\n` from `IO.println` must stay.
     let cleaned := data.trimAsciiStart.toString
     if cleaned.isEmpty then
       continue
@@ -144,25 +171,118 @@ private def failJson (msg : String) : IO String :=
     ]])
   ]
 
-private def elaborateSource (bundleRoot input : String) (runMain : Bool) : IO String := do
+private def mkOpts (cfg : Config) : Options :=
+  let opts := Options.empty
+  let opts := if cfg.singleThread then Elab.async.set opts false else opts
+  opts
+
+private def importKey (imports : Array Import) : String :=
+  String.intercalate ";" (imports.toList.map fun i =>
+    s!"{i.module}:{i.isMeta}:{i.isExported}:{i.importAll}")
+
+/--
+Leaner-style reuse with a **single** cached Environment keyed by the mission import header.
+
+Re-checking the same mission (or any mission with the same imports, e.g. all intro files)
+reuses one leaked env and stays flat in `phys_footprint`. Switching to a different import
+set replaces the slot. Optionally (`Config.freeRegions`) we unmap the previous env's olean
+regions so the next import can mmap at fixed addresses again; that path is fragile with
+`loadExts := true` after many swaps (seen as intermittent EXC_BAD_ACCESS), so the app
+default leaves previous regions mapped and accepts growth when navigating the course chain.
+-/
+private unsafe def getSharedEnv (imports : Array Import) (opts : Options) : IO Environment := do
+  let key := importKey imports
+  let cfg ← configRef.get
+  match ← envSlotRef.get with
+  | some slot =>
+    if slot.key == key then
+      return slot.env
+    envSlotRef.set none
+    if cfg.freeRegions then
+      slot.env.freeRegions
+  | none => pure ()
+  let env ← importModules (leakEnv := true) (loadExts := true) imports opts
+  envSlotRef.set (some { key, env })
+  return env
+
+/-- Stock path: `Language.Lean.process` (re-imports every call, leakEnv:=true). -/
+private def elaborateFreshLeak (source : String) (opts : Options) : IO (MessageLog × ScanState) := do
+  let inputCtx := Parser.mkInputContext source "<input>"
+  let setup stx := do
+    return .ok {
+      imports := stx.imports
+      isModule := stx.isModule
+      mainModuleName := `VoyageMissionInput
+      opts
+      trustLevel := 0
+      plugins := #[]
+    }
+  let snap ← Language.Lean.process setup none { inputCtx with }
+  let msgs := snap |> Language.toSnapshotTree |> collectMessages
+  let scan ← scanLog msgs
+  pure (msgs, scan)
+
+/-- Re-import each check but free compacted regions afterwards (`Environment.freeRegions`). -/
+private unsafe def elaborateFreshFree (source : String) (opts : Options) : IO (MessageLog × ScanState) := do
+  let inputCtx := Parser.mkInputContext source "<input>"
+  let (header, parserState, headerMsgs) ← Parser.parseHeader inputCtx
+  if headerMsgs.hasErrors then
+    let scan ← scanLog headerMsgs
+    return (headerMsgs, scan)
+  let imports := HeaderSyntax.imports header
+  -- Non-module mission files match processHeaderCore's default: OLeanLevel.private.
+  -- loadExts must be false before freeRegions (see Environment.withImportModules):
+  -- extension state can retain pointers into compacted regions.
+  let env ← importModules (leakEnv := false) (loadExts := false) imports opts
+  try
+    let cmdState := Command.mkState env headerMsgs opts
+    let cmdState := { cmdState with env := env.setMainModule `VoyageMissionInput }
+    let frontendState ← Lean.Elab.IO.processCommands inputCtx parserState cmdState
+    let msgs := frontendState.commandState.messages
+    let scan ← scanLog msgs
+    pure (msgs, scan)
+  finally
+    -- Unmap this check's import regions. Safe because leakEnv := false.
+    env.freeRegions
+
+/--
+Reuse a shared imported Environment; elaborate only the body after the header.
+Per-check command state is dropped; import regions stay alive in the cache.
+-/
+private unsafe def elaborateReuse (source : String) (opts : Options) : IO (MessageLog × ScanState) := do
+  let inputCtx := Parser.mkInputContext source "<input>"
+  let (header, parserState, headerMsgs) ← Parser.parseHeader inputCtx
+  if headerMsgs.hasErrors then
+    let scan ← scanLog headerMsgs
+    return (headerMsgs, scan)
+  let imports := HeaderSyntax.imports header
+  let env ← getSharedEnv imports opts
+  -- Fresh command state derived from the shared import env; decls from this check
+  -- live only in this state and become unreachable when we return.
+  let cmdState := Command.mkState env headerMsgs opts
+  let cmdState := { cmdState with env := env.setMainModule `VoyageMissionInput }
+  -- `IO.processCommands` lives in `Lean.Elab`, not `Lean.Elab.Frontend`.
+  let frontendState ← Lean.Elab.IO.processCommands inputCtx parserState cmdState
+  let msgs := frontendState.commandState.messages
+  let scan ← scanLog msgs
+  -- Intentionally do NOT call Environment.freeRegions: that would unmap the shared
+  -- import regions. Dropping `frontendState` releases per-check heap objects.
+  pure (msgs, scan)
+
+private unsafe def elaborateSource (bundleRoot input : String) (runMain : Bool) : IO String := do
   try
     setSearchPath bundleRoot
-    let opts := Options.empty
+    let cfg ← configRef.get
+    let opts := mkOpts cfg
     let source :=
       if runMain then input ++ "\n\n#eval main\n" else input
-    let inputCtx := Parser.mkInputContext source "<input>"
-    let setup stx := do
-      return .ok {
-        imports := stx.imports
-        isModule := stx.isModule
-        mainModuleName := `VoyageMissionInput
-        opts
-        trustLevel := 0
-        plugins := #[]
-      }
-    let snap ← Language.Lean.process setup none { inputCtx with }
-    let msgs := snap |> Language.toSnapshotTree |> collectMessages
-    let scan ← scanLog msgs
+    let (msgs, scan) ←
+      if cfg.reuseImports then
+        elaborateReuse source opts
+      else if cfg.freeRegions then
+        elaborateFreshFree source opts
+      else
+        elaborateFreshLeak source opts
     let err := hasError msgs
     let msgJson ← msgs.toList.mapM messageJson
     let evalOut? ← if runMain then
@@ -170,25 +290,22 @@ private def elaborateSource (bundleRoot input : String) (runMain : Bool) : IO St
       pure (if out.isEmpty then none else some out)
     else
       pure none
-    let ok := !err
-    let out := toString <| elaborationJson {
-      ok
+    pure <| toString <| elaborationJson {
+      ok := !err
       hasSorry := scan.hasSorry
       axioms := scan.axioms
       messages := msgJson.toArray
       evalOutput := evalOut?
     }
-    -- Drop elaboration artifacts before returning so a long harness can GC.
-    pure out
   catch e =>
     failJson s!"{e}"
 
 @[export voyage_check]
-def voyage_check (bundleRoot : @& String) (input : @& String) : IO String :=
+unsafe def voyage_check (bundleRoot : @& String) (input : @& String) : IO String :=
   elaborateSource bundleRoot input (runMain := false)
 
 @[export voyage_run]
-def voyage_run (bundleRoot : @& String) (input : @& String) : IO String :=
+unsafe def voyage_run (bundleRoot : @& String) (input : @& String) : IO String :=
   elaborateSource bundleRoot input (runMain := true)
 
 end VoyageCheck
