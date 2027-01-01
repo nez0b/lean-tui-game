@@ -1,0 +1,768 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 198f5ad8f5..85fec242d1 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -25,10 +25,10 @@ foreach(var ${vars})
+     if(var MATCHES "USE_GMP|CHECK_OLEAN_VERSION|LEAN_VERSION_.*|LEAN_SPECIAL_VERSION_DESC")
+       # must forward options that generate incompatible .olean format
+       list(APPEND STAGE0_ARGS "-D${var}=${${var}}")
+-    elseif(var MATCHES "LLVM*|PKG_CONFIG|USE_LAKE|USE_MIMALLOC")
++    elseif(var MATCHES "LLVM*|PKG_CONFIG|USE_LAKE|USE_MIMALLOC|USE_LIBUV")
+       list(APPEND STAGE0_ARGS "-D${var}=${${var}}")
+     endif()
+-  elseif(var MATCHES "USE_MIMALLOC")
++  elseif(var MATCHES "USE_MIMALLOC|USE_LIBUV")
+     list(APPEND CL_ARGS "-D${var}=${${var}}")
+     list(APPEND STAGE0_ARGS "-D${var}=${${var}}")
+   elseif((var MATCHES "CMAKE_.*") AND NOT (var MATCHES "CMAKE_BUILD_TYPE") AND NOT (var MATCHES "CMAKE_HOME_DIRECTORY"))
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index 9a3d36b251..256f9145e7 100644
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -110,6 +110,7 @@ option(RUNTIME_STATS "RUNTIME_STATS" OFF)
+ option(BSYMBOLIC "Link with -Bsymbolic to reduce call overhead in shared libraries (Linux)" ON)
+ option(USE_GMP "USE_GMP" ON)
+ option(USE_MIMALLOC "use mimalloc" ON)
++option(USE_LIBUV "USE_LIBUV" ON)
+ 
+ # development-specific options
+ option(CHECK_OLEAN_VERSION "Only load .olean files compiled with the current version of Lean" OFF)
+@@ -131,6 +132,10 @@ if(USE_MIMALLOC)
+   set(LEAN_MIMALLOC "#define LEAN_MIMALLOC")
+ endif()
+ 
++if(USE_LIBUV)
++  set(LEAN_USE_LIBUV "#define LEAN_USE_LIBUV")
++endif()
++
+ if(SMALL_ALLOCATOR MATCHES "ON")
+   set(LEAN_SMALL_ALLOCATOR "#define LEAN_SMALL_ALLOCATOR")
+ endif()
+@@ -295,7 +300,21 @@ if(USE_GMP MATCHES "ON")
+ endif()
+ 
+ # LibUV
+-if(CMAKE_SYSTEM_NAME MATCHES "Emscripten")
++if(NOT USE_LIBUV)
++  # ExternalProject stage directories preserve CMake caches across reconfigure.
++  # When switching from USE_LIBUV=ON to OFF, purge any stale discovery results
++  # so later status output and link flags cannot still report host libuv.
++  get_cmake_property(_lean_cache_vars CACHE_VARIABLES)
++  foreach(_lean_cache_var ${_lean_cache_vars})
++    if(_lean_cache_var MATCHES "^LIBUV_")
++      unset(${_lean_cache_var} CACHE)
++    endif()
++  endforeach()
++  unset(_lean_cache_vars)
++  unset(_lean_cache_var)
++  set(LIBUV_INCLUDE_DIRS "")
++  set(LIBUV_LDFLAGS "")
++elseif(CMAKE_SYSTEM_NAME MATCHES "Emscripten")
+   # Only on WebAssembly we compile LibUV ourselves
+   set(LIBUV_EMSCRIPTEN_FLAGS "${EMSCRIPTEN_SETTINGS}")
+ 
+@@ -351,8 +370,10 @@ index 5e8e0166..f3b29134 100644
+ else()
+   find_package(LibUV 1.0.0 REQUIRED)
+ endif()
+-include_directories(${LIBUV_INCLUDE_DIRS})
+-if(NOT LEAN_STANDALONE)
++if(USE_LIBUV)
++  include_directories(${LIBUV_INCLUDE_DIRS})
++endif()
++if(USE_LIBUV AND NOT LEAN_STANDALONE)
+   string(JOIN " " LIBUV_LDFLAGS ${LIBUV_LDFLAGS})
+   string(APPEND LEAN_EXTRA_LINKER_FLAGS " ${LIBUV_LDFLAGS}")
+ endif()
+@@ -763,7 +784,7 @@ if(STAGE GREATER 1)
+   endif()
+ else()
+   add_subdirectory(runtime)
+-  if(CMAKE_SYSTEM_NAME MATCHES "Emscripten")
++  if(USE_LIBUV AND CMAKE_SYSTEM_NAME MATCHES "Emscripten")
+     add_dependencies(leanrt libuv)
+     add_dependencies(leanrt_initial-exec libuv)
+   endif()
+diff --git a/src/config.h.in b/src/config.h.in
+index 32619b322d..5c43abc02c 100644
+--- a/src/config.h.in
++++ b/src/config.h.in
+@@ -8,6 +8,11 @@ Author: Leonardo de Moura
+ #include <lean/version.h>
+ 
+ @LEAN_MIMALLOC@
++@LEAN_USE_LIBUV@
+ @LEAN_SMALL_ALLOCATOR@
+ @LEAN_LAZY_RC@
+ @LEAN_IS_STAGE0@
++
++#if defined(LEAN_USE_LIBUV) && !defined(LEAN_EMSCRIPTEN)
++#define LEAN_USE_LIBUV_RUNTIME
++#endif
+diff --git a/src/runtime/CMakeLists.txt b/src/runtime/CMakeLists.txt
+index b49ca7c0e4..d059e0b1d6 100644
+--- a/src/runtime/CMakeLists.txt
++++ b/src/runtime/CMakeLists.txt
+@@ -34,6 +34,9 @@ set(
+   uv/system.cpp
+   uv/signal.cpp
+ )
++if(NOT USE_LIBUV)
++  list(APPEND RUNTIME_OBJS no_libuv_stubs.cpp)
++endif()
+ if(USE_MIMALLOC)
+   list(APPEND RUNTIME_OBJS ${LEAN_BINARY_DIR}/../mimalloc/src/mimalloc/src/static.c)
+   # Lean code includes it as `lean/mimalloc.h` but for compiling `static.c` itself, add original dir
+diff --git a/src/runtime/debug.cpp b/src/runtime/debug.cpp
+index ecd5da1bfc..24123efe6f 100644
+--- a/src/runtime/debug.cpp
++++ b/src/runtime/debug.cpp
+@@ -21,6 +21,13 @@ Author: Leonardo de Moura
+ #include "runtime/debug.h"
+ 
+ namespace lean {
++
++#if defined(__ENVIRONMENT_IPHONE_OS_VERSION_MIN_REQUIRED__)
++#define LEAN_RUNTIME_IOS 1
++#else
++#define LEAN_RUNTIME_IOS 0
++#endif
++
+ static volatile bool           g_has_violations     = false;
+ static volatile bool           g_enable_assertions  = true;
+ static std::set<std::string> * g_enabled_debug_tags = nullptr;
+@@ -97,7 +104,7 @@ void invoke_debugger() {
+     for (;;) {
+         if (std::cin.eof())
+             debuggable_exit();
+-#if !defined(LEAN_WINDOWS)
++#if !defined(LEAN_WINDOWS) && !LEAN_RUNTIME_IOS
+         std::cerr << "(C)ontinue, (A)bort/exit, (S)top/trap\n";
+ #else
+         std::cerr << "(C)ontinue, (A)bort/exit, (S)top/trap, Invoke (G)DB\n";
+@@ -117,7 +124,7 @@ void invoke_debugger() {
+         case 's':
+             // force seg fault...
+             debuggable_exit();
+-#if !defined(LEAN_WINDOWS)
++#if !defined(LEAN_WINDOWS) && !LEAN_RUNTIME_IOS
+         case 'G':
+         case 'g': {
+             std::cerr << "INVOKING GDB...\n";
+diff --git a/src/runtime/io.cpp b/src/runtime/io.cpp
+index faad7c7631..0c47bce531 100644
+--- a/src/runtime/io.cpp
++++ b/src/runtime/io.cpp
+@@ -40,7 +40,9 @@ Authors: Leonardo de Moura, Sebastian Ullrich
+ #include <cstdlib>
+ #include <cctype>
+ #include <sys/stat.h>
++#ifdef LEAN_USE_LIBUV
+ #include <uv.h>
++#endif
+ #include "util/io.h"
+ #include "runtime/alloc.h"
+ #include "runtime/io.h"
+@@ -256,6 +258,7 @@ extern "C" LEAN_EXPORT obj_res lean_decode_io_error(int errnum, b_lean_obj_arg f
+ }
+ 
+ extern "C" LEAN_EXPORT obj_res lean_decode_uv_error(int errnum, b_lean_obj_arg fname) {
++#ifdef LEAN_USE_LIBUV
+     object * details = mk_string(uv_strerror(errnum));
+     // Keep in sync with lean_decode_io_error above
+     switch (errnum) {
+@@ -360,6 +363,9 @@ extern "C" LEAN_EXPORT obj_res lean_decode_uv_error(int errnum, b_lean_obj_arg f
+         lean_assert(fname == nullptr);
+         return lean_mk_io_error_other_error(errnum, details);
+     }
++#else
++    return lean_decode_io_error(errnum, fname);
++#endif
+ }
+ 
+ // Used for when you try to convert a string with NUL bytes into a C string
+@@ -1098,17 +1104,37 @@ structure Metadata where
+ 
+ constant metadata : @& FilePath → IO IO.FS.Metadata
+ */
+-static obj_res timespec_to_obj(uv_timespec_t const & ts) {
++static obj_res timespec_to_obj(
++#ifdef LEAN_USE_LIBUV
++    uv_timespec_t const & ts
++#else
++    struct timespec const & ts
++#endif
++) {
+     object * o = alloc_cnstr(0, 1, sizeof(uint32));
+     cnstr_set(o, 0, lean_int64_to_int(ts.tv_sec));
+     cnstr_set_uint32(o, sizeof(object *), ts.tv_nsec);
+     return o;
+ }
+ 
+-static obj_res metadata_core(uv_stat_t const & st) {
++static obj_res metadata_core(
++#ifdef LEAN_USE_LIBUV
++    uv_stat_t const & st
++#else
++    struct stat const & st
++#endif
++) {
+     object * mdata = alloc_cnstr(0, 2, 2 * sizeof(uint64) + sizeof(uint8));
++#ifdef LEAN_USE_LIBUV
+     cnstr_set(mdata, 0, timespec_to_obj(st.st_atim));
+     cnstr_set(mdata, 1, timespec_to_obj(st.st_mtim));
++#elif defined(__APPLE__)
++    cnstr_set(mdata, 0, timespec_to_obj(st.st_atimespec));
++    cnstr_set(mdata, 1, timespec_to_obj(st.st_mtimespec));
++#else
++    cnstr_set(mdata, 0, timespec_to_obj(st.st_atim));
++    cnstr_set(mdata, 1, timespec_to_obj(st.st_mtim));
++#endif
+     cnstr_set_uint64(mdata, 2 * sizeof(object *), st.st_size);
+     cnstr_set_uint64(mdata, 2 * sizeof(object *) + sizeof(uint64), st.st_nlink);
+     cnstr_set_uint8(mdata, 2 * sizeof(object *) + 2 * sizeof(uint64),
+@@ -1126,6 +1152,7 @@ extern "C" LEAN_EXPORT obj_res lean_io_metadata(b_obj_arg filename) {
+     if (strlen(fname) != lean_string_size(filename) - 1) {
+         return mk_embedded_nul_error(filename);
+     }
++    #ifdef LEAN_USE_LIBUV
+     uv_fs_t req;
+     int ret = uv_fs_stat(NULL, &req, fname, NULL);
+     if (ret < 0) {
+@@ -1136,6 +1163,14 @@ extern "C" LEAN_EXPORT obj_res lean_io_metadata(b_obj_arg filename) {
+         uv_fs_req_cleanup(&req);
+         return mdata;
+     }
++    #else
++    struct stat st;
++    if (stat(fname, &st) != 0) {
++        return io_result_mk_error(decode_io_error(errno, filename));
++    } else {
++        return metadata_core(st);
++    }
++    #endif
+ }
+ 
+ extern "C" LEAN_EXPORT obj_res lean_io_symlink_metadata(b_obj_arg filename) {
+@@ -1146,6 +1181,7 @@ extern "C" LEAN_EXPORT obj_res lean_io_symlink_metadata(b_obj_arg filename) {
+     if (strlen(fname) != lean_string_size(filename) - 1) {
+         return mk_embedded_nul_error(filename);
+     }
++    #ifdef LEAN_USE_LIBUV
+     uv_fs_t req;
+     int ret = uv_fs_lstat(NULL, &req, fname, NULL);
+     if (ret < 0) {
+@@ -1156,6 +1192,14 @@ extern "C" LEAN_EXPORT obj_res lean_io_symlink_metadata(b_obj_arg filename) {
+         uv_fs_req_cleanup(&req);
+         return mdata;
+     }
++    #else
++    struct stat st;
++    if (lstat(fname, &st) != 0) {
++        return io_result_mk_error(decode_io_error(errno, filename));
++    } else {
++        return metadata_core(st);
++    }
++    #endif
+ #endif
+ }
+ 
+@@ -1228,6 +1272,7 @@ extern "C" LEAN_EXPORT obj_res lean_io_hard_link(b_obj_arg orig, b_obj_arg link)
+     if (strlen(link_str) != lean_string_size(link) - 1) {
+         return mk_embedded_nul_error(link);
+     }
++    #ifdef LEAN_USE_LIBUV
+     uv_fs_t req;
+     int ret = uv_fs_link(NULL, &req, orig_str, link_str, NULL);
+     uv_fs_req_cleanup(&req);
+@@ -1236,11 +1281,19 @@ extern "C" LEAN_EXPORT obj_res lean_io_hard_link(b_obj_arg orig, b_obj_arg link)
+     } else {
+         return io_result_mk_ok(box(0));
+     }
++    #else
++    if (::link(orig_str, link_str) != 0) {
++        return io_result_mk_error(decode_io_error(errno, orig));
++    } else {
++        return io_result_mk_ok(box(0));
++    }
++    #endif
+ }
+ 
+ /* createTempFile : IO (Handle × FilePath) */
+ extern "C" LEAN_EXPORT obj_res lean_io_create_tempfile(lean_object * /* w */) {
+     char path[PATH_MAX];
++    #ifdef LEAN_USE_LIBUV
+     size_t base_len = PATH_MAX;
+     int ret = uv_os_tmpdir(path, &base_len);
+     if (ret < 0) {
+@@ -1248,6 +1301,15 @@ extern "C" LEAN_EXPORT obj_res lean_io_create_tempfile(lean_object * /* w */) {
+     } else if (base_len == 0) {
+         return lean_io_result_mk_error(decode_uv_error(UV_ENOENT, mk_string("")));
+     }
++    #else
++    const char * tmp = getenv("TMPDIR");
++    if (tmp == nullptr || tmp[0] == '\0') {
++        tmp = "/tmp";
++    }
++    size_t base_len = strnlen(tmp, PATH_MAX - 1);
++    memcpy(path, tmp, base_len);
++    path[base_len] = '\0';
++    #endif
+ 
+ #if defined(LEAN_WINDOWS)
+     // On Windows `GetTempPathW` always returns a path ending in \, but libuv removes it.
+@@ -1269,12 +1331,11 @@ extern "C" LEAN_EXPORT obj_res lean_io_create_tempfile(lean_object * /* w */) {
+     lean_always_assert(PATH_MAX >= strlen(path) + file_pattern_size + 1);
+     strcat(path, file_pattern);
+ 
++    #ifdef LEAN_USE_LIBUV
+     uv_fs_t req;
+-    // Differences from lean_io_create_tempdir start here
+     ret = uv_fs_mkstemp(NULL, &req, path, NULL);
+     if (ret < 0) {
+         uv_fs_req_cleanup(&req);
+-        // If mkstemp throws an error we cannot rely on path to contain a proper file name.
+         return io_result_mk_error(decode_uv_error(ret, nullptr));
+     } else {
+         FILE* handle = fdopen(req.result, "r+");
+@@ -1282,11 +1343,22 @@ extern "C" LEAN_EXPORT obj_res lean_io_create_tempfile(lean_object * /* w */) {
+         uv_fs_req_cleanup(&req);
+         return lean_io_result_mk_ok(pair.steal());
+     }
++    #else
++    int fd = mkstemp(path);
++    if (fd < 0) {
++        return io_result_mk_error(decode_io_error(errno, nullptr));
++    } else {
++        FILE * handle = fdopen(fd, "r+");
++        object_ref pair = mk_cnstr(0, io_wrap_handle(handle), mk_string(path));
++        return lean_io_result_mk_ok(pair.steal());
++    }
++    #endif
+ }
+ 
+ /* createTempDir : IO FilePath */
+ extern "C" LEAN_EXPORT obj_res lean_io_create_tempdir(lean_object * /* w */) {
+     char path[PATH_MAX];
++    #ifdef LEAN_USE_LIBUV
+     size_t base_len = PATH_MAX;
+     int ret = uv_os_tmpdir(path, &base_len);
+     if (ret < 0) {
+@@ -1294,6 +1366,15 @@ extern "C" LEAN_EXPORT obj_res lean_io_create_tempdir(lean_object * /* w */) {
+     } else if (base_len == 0) {
+         return lean_io_result_mk_error(decode_uv_error(UV_ENOENT, mk_string("")));
+     }
++    #else
++    const char * tmp = getenv("TMPDIR");
++    if (tmp == nullptr || tmp[0] == '\0') {
++        tmp = "/tmp";
++    }
++    size_t base_len = strnlen(tmp, PATH_MAX - 1);
++    memcpy(path, tmp, base_len);
++    path[base_len] = '\0';
++    #endif
+ 
+ #if defined(LEAN_WINDOWS)
+     // On Windows `GetTempPathW` always returns a path ending in \, but libuv removes it.
+@@ -1315,18 +1396,24 @@ extern "C" LEAN_EXPORT obj_res lean_io_create_tempdir(lean_object * /* w */) {
+     lean_always_assert(PATH_MAX >= strlen(path) + file_pattern_size + 1);
+     strcat(path, file_pattern);
+ 
++    #ifdef LEAN_USE_LIBUV
+     uv_fs_t req;
+-    // Differences from lean_io_create_tempfile start here
+     ret = uv_fs_mkdtemp(NULL, &req, path, NULL);
+     if (ret < 0) {
+         uv_fs_req_cleanup(&req);
+-        // If mkdtemp throws an error we cannot rely on path to contain a proper file name.
+         return io_result_mk_error(decode_uv_error(ret, nullptr));
+     } else {
+         obj_res res = lean_io_result_mk_ok(mk_string(req.path));
+         uv_fs_req_cleanup(&req);
+         return res;
+     }
++    #else
++    if (mkdtemp(path) == nullptr) {
++        return io_result_mk_error(decode_io_error(errno, nullptr));
++    } else {
++        return lean_io_result_mk_ok(mk_string(path));
++    }
++    #endif
+ }
+ 
+ extern "C" LEAN_EXPORT obj_res lean_io_remove_file(b_obj_arg filename) {
+@@ -1334,6 +1421,7 @@ extern "C" LEAN_EXPORT obj_res lean_io_remove_file(b_obj_arg filename) {
+     if (strlen(fname) != lean_string_size(filename) - 1) {
+         return mk_embedded_nul_error(filename);
+     }
++    #ifdef LEAN_USE_LIBUV
+     uv_fs_t req;
+     int ret = uv_fs_unlink(NULL, &req, fname, NULL);
+     uv_fs_req_cleanup(&req);
+@@ -1342,6 +1430,13 @@ extern "C" LEAN_EXPORT obj_res lean_io_remove_file(b_obj_arg filename) {
+     } else {
+         return io_result_mk_ok(box(0));
+     }
++    #else
++    if (unlink(fname) != 0) {
++        return io_result_mk_error(decode_io_error(errno, filename));
++    } else {
++        return io_result_mk_ok(box(0));
++    }
++    #endif
+ }
+ 
+ extern "C" LEAN_EXPORT obj_res lean_io_app_path() {
+diff --git a/src/runtime/libuv.cpp b/src/runtime/libuv.cpp
+index 656e53dbed..3b75fc1af2 100644
+--- a/src/runtime/libuv.cpp
++++ b/src/runtime/libuv.cpp
+@@ -8,13 +8,13 @@ Author: Markus Himmel, Sofia Rodrigues
+ #include "runtime/libuv.h"
+ #include "runtime/object.h"
+ 
+-#ifndef LEAN_EMSCRIPTEN
++#ifdef LEAN_USE_LIBUV_RUNTIME
+ #include <uv.h>
+ #endif
+ 
+ namespace lean {
+ 
+-#ifndef LEAN_EMSCRIPTEN
++#ifdef LEAN_USE_LIBUV_RUNTIME
+ 
+ extern "C" void initialize_libuv() {
+     initialize_libuv_timer();
+diff --git a/src/runtime/no_libuv_stubs.cpp b/src/runtime/no_libuv_stubs.cpp
+new file mode 100644
+index 0000000000..bd13d88113
+--- /dev/null
++++ b/src/runtime/no_libuv_stubs.cpp
+@@ -0,0 +1,27 @@
++#include <stdint.h>
++
++#include <lean/lean.h>
++
++extern "C" {
++
++static lean_obj_res lean_no_libuv_unsupported(const char * fn) {
++    lean_object * msg = lean_mk_string(fn);
++    return lean_mk_io_error_unsupported_operation(0, msg);
++}
++
++lean_obj_res lean_uv_tcp_wait_readable(lean_obj_arg) {
++    return lean_no_libuv_unsupported("libuv is disabled: lean_uv_tcp_wait_readable");
++}
++lean_obj_res lean_uv_tcp_cancel_recv(lean_obj_arg) {
++    return lean_no_libuv_unsupported("libuv is disabled: lean_uv_tcp_cancel_recv");
++}
++lean_obj_res lean_uv_tcp_try_accept(lean_obj_arg) {
++    return lean_no_libuv_unsupported("libuv is disabled: lean_uv_tcp_try_accept");
++}
++lean_obj_res lean_uv_udp_wait_readable(lean_obj_arg) {
++    return lean_no_libuv_unsupported("libuv is disabled: lean_uv_udp_wait_readable");
++}
++lean_obj_res lean_uv_udp_cancel_recv(lean_obj_arg) {
++    return lean_no_libuv_unsupported("libuv is disabled: lean_uv_udp_cancel_recv");
++}
++}
+diff --git a/src/runtime/uv/dns.cpp b/src/runtime/uv/dns.cpp
+index d49a6a4e90..52e05168ce 100644
+--- a/src/runtime/uv/dns.cpp
++++ b/src/runtime/uv/dns.cpp
+@@ -7,12 +7,12 @@ Author: Sofia Rodrigues, Henrik Böving
+ #include "runtime/uv/dns.h"
+ #include <cstring>
+ 
+-#ifndef LEAN_EMSCRIPTEN
++#ifdef LEAN_USE_LIBUV_RUNTIME
+ #include <uv.h>
+ #endif
+ 
+ namespace lean {
+-#ifndef LEAN_EMSCRIPTEN
++#ifdef LEAN_USE_LIBUV_RUNTIME
+ 
+ using namespace std;
+ 
+@@ -173,7 +173,7 @@ extern "C" LEAN_EXPORT lean_obj_res lean_uv_dns_get_name(b_obj_arg addr) {
+ #else
+ 
+ // Std.Internal.IO.Async.DNS.getAddrInfo (host service : @& String) (family : UInt8) : IO (IO.Promise (Except IO.Error (Array IPAddr)))
+-extern "C" LEAN_EXPORT lean_obj_res lean_uv_dns_get_info(b_obj_arg name, b_obj_arg service, uint8_t family, int8_t protocol) {
++extern "C" LEAN_EXPORT lean_obj_res lean_uv_dns_get_info(b_obj_arg name, b_obj_arg service, uint8_t family) {
+     lean_always_assert(
+         false && ("Please build a version of Lean4 with libuv to invoke this.")
+     );
+diff --git a/src/runtime/uv/dns.h b/src/runtime/uv/dns.h
+index 7fe2f59628..01e668d8e3 100644
+--- a/src/runtime/uv/dns.h
++++ b/src/runtime/uv/dns.h
+@@ -11,10 +11,9 @@ Author: Sofia Rodrigues
+ 
+ namespace lean {
+ 
+-#ifndef LEAN_EMSCRIPTEN
++#ifdef LEAN_USE_LIBUV_RUNTIME
+ using namespace std;
+ #include <uv.h>
+-
+ #endif
+ 
+ // =======================================
+diff --git a/src/runtime/uv/event_loop.cpp b/src/runtime/uv/event_loop.cpp
+index fa85439315..0939f2d98e 100644
+--- a/src/runtime/uv/event_loop.cpp
++++ b/src/runtime/uv/event_loop.cpp
+@@ -18,7 +18,7 @@ to continue its execution.
+ */
+ 
+ namespace lean {
+-#ifndef LEAN_EMSCRIPTEN
++#ifdef LEAN_USE_LIBUV_RUNTIME
+ using namespace std;
+ 
+ event_loop_t global_ev;
+@@ -145,9 +145,9 @@ extern "C" LEAN_EXPORT lean_obj_res lean_uv_event_loop_configure(b_obj_arg optio
+     return io_result_mk_error("lean_uv_event_loop_configure is not supported");
+ }
+ 
+-/* Std.Internal.UV.Loop.alive : BaseIO UInt64 */
+-extern "C" LEAN_EXPORT lean_obj_res lean_uv_event_loop_alive() {
+-    return io_result_mk_error("lean_uv_event_loop_alive is not supported");
++/* Std.Internal.UV.Loop.alive : BaseIO Bool */
++extern "C" LEAN_EXPORT uint8_t lean_uv_event_loop_alive() {
++    return 0;
+ }
+ 
+ #endif
+diff --git a/src/runtime/uv/event_loop.h b/src/runtime/uv/event_loop.h
+index a44700b4cd..f4506603f3 100644
+--- a/src/runtime/uv/event_loop.h
++++ b/src/runtime/uv/event_loop.h
+@@ -9,7 +9,7 @@ Author: Sofia Rodrigues
+ #include "runtime/io.h"
+ #include "runtime/object.h"
+ 
+-#ifndef LEAN_EMSCRIPTEN
++#ifdef LEAN_USE_LIBUV_RUNTIME
+ #include <uv.h>
+ #endif
+ 
+@@ -17,7 +17,7 @@ namespace lean {
+ 
+ void initialize_libuv_loop();
+ 
+-#ifndef LEAN_EMSCRIPTEN
++#ifdef LEAN_USE_LIBUV_RUNTIME
+ using namespace std;
+ 
+ // Event loop structure for managing asynchronous events and synchronization across multiple threads.
+diff --git a/src/runtime/uv/net_addr.cpp b/src/runtime/uv/net_addr.cpp
+index 80fb633960..bd9622f799 100644
+--- a/src/runtime/uv/net_addr.cpp
++++ b/src/runtime/uv/net_addr.cpp
+@@ -9,7 +9,7 @@ Author: Henrik Böving
+ 
+ namespace lean {
+ 
+-#ifndef LEAN_EMSCRIPTEN
++#ifdef LEAN_USE_LIBUV_RUNTIME
+ 
+ void lean_ipv4_addr_to_in_addr(b_obj_arg ipv4_addr, in_addr* out) {
+     out->s_addr = 0;
+diff --git a/src/runtime/uv/net_addr.h b/src/runtime/uv/net_addr.h
+index c6ac0aa935..fb1b83c6d6 100644
+--- a/src/runtime/uv/net_addr.h
++++ b/src/runtime/uv/net_addr.h
+@@ -7,13 +7,13 @@ Author: Henrik Böving
+ #include <lean/lean.h>
+ #include "runtime/object.h"
+ 
+-#ifndef LEAN_EMSCRIPTEN
++#ifdef LEAN_USE_LIBUV_RUNTIME
+ #include <uv.h>
+ #endif
+ 
+ namespace lean {
+ 
+-#ifndef LEAN_EMSCRIPTEN
++#ifdef LEAN_USE_LIBUV_RUNTIME
+ 
+ typedef union in_addr_storage {
+     in_addr ipv4;
+diff --git a/src/runtime/uv/signal.cpp b/src/runtime/uv/signal.cpp
+index ae8b695a6a..2a4fe48609 100644
+--- a/src/runtime/uv/signal.cpp
++++ b/src/runtime/uv/signal.cpp
+@@ -6,7 +6,7 @@ Author: Sofia Rodrigues
+ #include "runtime/uv/signal.h"
+ 
+ namespace lean {
+-#ifndef LEAN_EMSCRIPTEN
++#ifdef LEAN_USE_LIBUV_RUNTIME
+ 
+ using namespace std;
+ 
+diff --git a/src/runtime/uv/signal.h b/src/runtime/uv/signal.h
+index f899f6aadd..0c855960a2 100644
+--- a/src/runtime/uv/signal.h
++++ b/src/runtime/uv/signal.h
+@@ -8,7 +8,7 @@ Author: Sofia Rodrigues
+ #include <lean/lean.h>
+ #include "runtime/uv/event_loop.h"
+ 
+-#ifndef LEAN_EMSCRIPTEN
++#ifdef LEAN_USE_LIBUV_RUNTIME
+ #include <uv.h>
+ #endif
+ 
+@@ -17,7 +17,7 @@ namespace lean {
+ static lean_external_class * g_uv_signal_external_class = NULL;
+ void initialize_libuv_signal();
+ 
+-#ifndef LEAN_EMSCRIPTEN
++#ifdef LEAN_USE_LIBUV_RUNTIME
+ using namespace std;
+ 
+ enum uv_signal_state {
+diff --git a/src/runtime/uv/system.cpp b/src/runtime/uv/system.cpp
+index f02ee3b4db..afa5c51dd3 100644
+--- a/src/runtime/uv/system.cpp
++++ b/src/runtime/uv/system.cpp
+@@ -7,7 +7,7 @@ Author: Sofia Rodrigues
+ #include "runtime/uv/system.h"
+ 
+ namespace lean {
+-#ifndef LEAN_EMSCRIPTEN
++#ifdef LEAN_USE_LIBUV_RUNTIME
+ 
+ using namespace std;
+ 
+@@ -628,7 +628,7 @@ extern "C" LEAN_EXPORT lean_obj_res lean_uv_os_get_passwd() {
+ }
+ 
+ // Std.Internal.UV.System.osGetGroup : IO (Option GroupInfo)
+-extern "C" LEAN_EXPORT lean_obj_res lean_uv_os_get_group() {
++extern "C" LEAN_EXPORT lean_obj_res lean_uv_os_get_group(uint64_t gid) {
+     lean_always_assert(
+         false && ("Please build a version of Lean4 with libuv to invoke this.")
+     );
+diff --git a/src/runtime/uv/system.h b/src/runtime/uv/system.h
+index 8ef8f82c32..7ae54da7e6 100644
+--- a/src/runtime/uv/system.h
++++ b/src/runtime/uv/system.h
+@@ -4,7 +4,7 @@
+ 
+ namespace lean {
+ 
+-#ifndef LEAN_EMSCRIPTEN
++#ifdef LEAN_USE_LIBUV_RUNTIME
+ using namespace std;
+ #include <uv.h>
+ #endif
+diff --git a/src/runtime/uv/tcp.cpp b/src/runtime/uv/tcp.cpp
+index bd9f6026b0..a6b89b0283 100644
+--- a/src/runtime/uv/tcp.cpp
++++ b/src/runtime/uv/tcp.cpp
+@@ -9,7 +9,7 @@ Author: Sofia Rodrigues
+ 
+ namespace lean {
+ 
+-#ifndef LEAN_EMSCRIPTEN
++#ifdef LEAN_USE_LIBUV_RUNTIME
+ 
+ // Stores all the things needed to connect to a TCP socket.
+ typedef struct {
+diff --git a/src/runtime/uv/tcp.h b/src/runtime/uv/tcp.h
+index dca1511e4b..bd0249460b 100644
+--- a/src/runtime/uv/tcp.h
++++ b/src/runtime/uv/tcp.h
+@@ -9,7 +9,7 @@ Author: Sofia Rodrigues
+ #include "runtime/uv/net_addr.h"
+ #include "runtime/object_ref.h"
+ 
+-#ifndef LEAN_EMSCRIPTEN
++#ifdef LEAN_USE_LIBUV_RUNTIME
+ #include <uv.h>
+ #endif
+ 
+@@ -18,7 +18,7 @@ namespace lean {
+ static lean_external_class* g_uv_tcp_socket_external_class = NULL;
+ void initialize_libuv_tcp_socket();
+ 
+-#ifndef LEAN_EMSCRIPTEN
++#ifdef LEAN_USE_LIBUV_RUNTIME
+ 
+ // Structure for managing a single TCP socket object, including promise handling,
+ // connection state, and read/write buffers.
+diff --git a/src/runtime/uv/timer.cpp b/src/runtime/uv/timer.cpp
+index c935acbd78..86fe28ff04 100644
+--- a/src/runtime/uv/timer.cpp
++++ b/src/runtime/uv/timer.cpp
+@@ -7,7 +7,7 @@ Author: Sofia Rodrigues, Henrik Böving
+ #include "runtime/uv/timer.h"
+ 
+ namespace lean {
+-#ifndef LEAN_EMSCRIPTEN
++#ifdef LEAN_USE_LIBUV_RUNTIME
+ 
+ using namespace std;
+ 
+diff --git a/src/runtime/uv/timer.h b/src/runtime/uv/timer.h
+index b2fc3c64a0..6eb008895b 100644
+--- a/src/runtime/uv/timer.h
++++ b/src/runtime/uv/timer.h
+@@ -8,7 +8,7 @@ Author: Sofia Rodrigues, Henrik Böving
+ #include <lean/lean.h>
+ #include "runtime/uv/event_loop.h"
+ 
+-#ifndef LEAN_EMSCRIPTEN
++#ifdef LEAN_USE_LIBUV_RUNTIME
+ #include <uv.h>
+ #endif
+ 
+@@ -17,7 +17,7 @@ namespace lean {
+ static lean_external_class * g_uv_timer_external_class = NULL;
+ void initialize_libuv_timer();
+ 
+-#ifndef LEAN_EMSCRIPTEN
++#ifdef LEAN_USE_LIBUV_RUNTIME
+ using namespace std;
+ 
+ enum uv_timer_state {
+diff --git a/src/runtime/uv/udp.cpp b/src/runtime/uv/udp.cpp
+index 5675bde4cc..f82d7f76b7 100644
+--- a/src/runtime/uv/udp.cpp
++++ b/src/runtime/uv/udp.cpp
+@@ -9,7 +9,7 @@ Author: Sofia Rodrigues
+ 
+ namespace lean {
+ 
+-#ifndef LEAN_EMSCRIPTEN
++#ifdef LEAN_USE_LIBUV_RUNTIME
+ 
+ // Stores all the things needed to send data to a UDP socket.
+ typedef struct {
+diff --git a/src/runtime/uv/udp.h b/src/runtime/uv/udp.h
+index 4c2f46b970..cc0ccd6cbc 100644
+--- a/src/runtime/uv/udp.h
++++ b/src/runtime/uv/udp.h
+@@ -9,7 +9,7 @@ Author: Sofia Rodrigues
+ #include "runtime/uv/net_addr.h"
+ #include "runtime/object_ref.h"
+ 
+-#ifndef LEAN_EMSCRIPTEN
++#ifdef LEAN_USE_LIBUV_RUNTIME
+ #include <uv.h>
+ #endif
+ 
+@@ -18,7 +18,7 @@ namespace lean {
+ static lean_external_class * g_uv_udp_socket_external_class = NULL;
+ void initialize_libuv_udp_socket();
+ 
+-#ifndef LEAN_EMSCRIPTEN
++#ifdef LEAN_USE_LIBUV_RUNTIME
+ 
+ // Structure for managing a single UDP socket object, including promise handling,
+ // connection state, and read/write buffers.

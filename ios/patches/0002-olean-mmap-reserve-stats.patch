@@ -1,0 +1,249 @@
+diff --git a/src/library/module.cpp b/src/library/module.cpp
+index 97a53f8..e719981 100644
+--- a/src/library/module.cpp
++++ b/src/library/module.cpp
+@@ -13,6 +13,7 @@ Authors: Leonardo de Moura, Gabriel Ebner, Sebastian Ullrich
+ #include <sstream>
+ #include <fstream>
+ #include <algorithm>
++#include <atomic>
+ #include <sys/stat.h>
+ #include "runtime/thread.h"
+ #include "runtime/interrupt.h"
+@@ -46,8 +47,141 @@ Authors: Leonardo de Moura, Gabriel Ebner, Sebastian Ullrich
+ #endif
+ #endif
+ 
++// Address reservation (Apple + LEAN_MMAP): keep XNU's free-space hole list short while mapping
++// many `.olean` parts at their hinted addresses. Adapted from Dan Romik's leanopt fork.
++#if defined(__APPLE__) && defined(LEAN_MMAP) && !defined(LEAN_WINDOWS)
++#define LEAN_OLEAN_ADDRESS_RESERVE 1
++#include <mach/mach.h>
++#include <mach/vm_map.h> // vm_region_64 (mach_vm.h is unsupported on iOS Simulator SDK)
++#include <map>
++#include <mutex>
++#include <cstdlib>
++#endif
++
+ namespace lean {
+ 
++#ifdef LEAN_OLEAN_ADDRESS_RESERVE
++namespace {
++/*
++Reserve free ranges above 1 TB with PROT_NONE so subsequent MAP_FIXED file mappings carve out of
++reservations (O(log n)) instead of walking XNU's hole list. LEAN_MMAP_RESERVE=0 disables.
++Omits lean_register_persistent_address_range (no-touch RC not ported in this spike).
++*/
++class olean_address_reserver {
++    std::mutex m_mutex;
++    bool m_initialized = false;
++    bool m_enabled = false;
++    std::map<uintptr_t, uintptr_t> m_free;
++    uintptr_t m_page_size = 0;
++
++    static constexpr uintptr_t floor_addr = uintptr_t(1) << 40; // 1 TB
++    static constexpr uintptr_t ceil_addr  = uintptr_t(0x7f0000000000) + (uintptr_t(1) << 32);
++
++    void insert_free(uintptr_t s, uintptr_t e) {
++        auto it = m_free.lower_bound(s);
++        if (it != m_free.begin()) {
++            auto prev = std::prev(it);
++            if (prev->second == s) { s = prev->first; m_free.erase(prev); }
++        }
++        it = m_free.find(e);
++        if (it != m_free.end()) { e = it->second; m_free.erase(it); }
++        m_free[s] = e;
++    }
++
++    bool reserve(uintptr_t s, uintptr_t e) {
++        void * p = mmap(reinterpret_cast<void *>(s), e - s, PROT_NONE,
++                        MAP_ANON | MAP_PRIVATE | MAP_NORESERVE, -1, 0);
++        if (p == MAP_FAILED) return false;
++        if (reinterpret_cast<uintptr_t>(p) != s) { munmap(p, e - s); return false; }
++        insert_free(s, e);
++        return true;
++    }
++
++    void initialize() {
++        m_initialized = true;
++        if (char const * v = getenv("LEAN_MMAP_RESERVE")) {
++            if (v[0] == '0' && v[1] == '\0') return;
++        }
++        m_page_size = static_cast<uintptr_t>(getpagesize());
++        mach_port_t task = mach_task_self();
++        uintptr_t cursor = floor_addr;
++        int retries = 0;
++        while (cursor < ceil_addr) {
++            // Prefer vm_region_64 over mach_vm_region: the latter's header is #error'd out
++            // on the iOS Simulator SDK even though the process is still XNU.
++            vm_address_t addr = static_cast<vm_address_t>(cursor);
++            vm_size_t size = 0;
++            vm_region_basic_info_data_64_t info;
++            mach_msg_type_number_t count = VM_REGION_BASIC_INFO_COUNT_64;
++            mach_port_t obj = MACH_PORT_NULL;
++            kern_return_t kr = vm_region_64(task, &addr, &size, VM_REGION_BASIC_INFO_64,
++                                            reinterpret_cast<vm_region_info_t>(&info), &count, &obj);
++            if (obj != MACH_PORT_NULL) mach_port_deallocate(task, obj);
++            uintptr_t hole_s = cursor;
++            uintptr_t hole_e = kr == KERN_SUCCESS
++                ? std::min<uintptr_t>(static_cast<uintptr_t>(addr), ceil_addr)
++                : ceil_addr;
++            if (hole_e > hole_s && !reserve(hole_s, hole_e)) {
++                if (++retries < 8) continue;
++                retries = 0;
++            } else {
++                retries = 0;
++            }
++            if (kr != KERN_SUCCESS) break;
++            cursor = std::max<uintptr_t>(
++                hole_e, static_cast<uintptr_t>(addr) + static_cast<uintptr_t>(size));
++        }
++        m_enabled = !m_free.empty();
++    }
++
++    bool covers(uintptr_t s, uintptr_t e, std::map<uintptr_t, uintptr_t>::iterator & it) {
++        it = m_free.upper_bound(s);
++        if (it == m_free.begin()) return false;
++        --it;
++        return it->first <= s && e <= it->second;
++    }
++
++public:
++    char * map_file(char * base_addr, size_t size, int fd) {
++        std::lock_guard<std::mutex> lock(m_mutex);
++        if (!m_initialized) initialize();
++        if (!m_enabled) return nullptr;
++        uintptr_t s = reinterpret_cast<uintptr_t>(base_addr);
++        if (s % m_page_size != 0 || size == 0) return nullptr;
++        uintptr_t e = (s + size + m_page_size - 1) & ~(m_page_size - 1);
++        std::map<uintptr_t, uintptr_t>::iterator it;
++        if (!covers(s, e, it)) return nullptr;
++        // PROT_READ only: keep pages clean when possible (no-touch RC not yet ported).
++        void * p = mmap(base_addr, size, PROT_READ, MAP_PRIVATE | MAP_FIXED, fd, 0);
++        if (p == MAP_FAILED) return nullptr;
++        lean_always_assert(p == base_addr);
++        uintptr_t fs = it->first, fe = it->second;
++        m_free.erase(it);
++        if (fs < s) m_free[fs] = s;
++        if (e < fe) m_free[e] = fe;
++        return base_addr;
++    }
++
++    void unmap(char * buffer, size_t size) {
++        std::lock_guard<std::mutex> lock(m_mutex);
++        uintptr_t s = reinterpret_cast<uintptr_t>(buffer);
++        if (m_enabled && s >= floor_addr && s < ceil_addr && s % m_page_size == 0) {
++            uintptr_t e = (s + size + m_page_size - 1) & ~(m_page_size - 1);
++            void * p = mmap(buffer, e - s, PROT_NONE,
++                            MAP_ANON | MAP_PRIVATE | MAP_NORESERVE | MAP_FIXED, -1, 0);
++            if (p == buffer) { insert_free(s, e); return; }
++        }
++        lean_always_assert(munmap(buffer, size) == 0);
++    }
++};
++
++olean_address_reserver & get_olean_address_reserver() {
++    static olean_address_reserver * r = new olean_address_reserver(); // intentionally leaked
++    return *r;
++}
++}
++#endif
++
+ /** Trivial RAII wrapper for file descriptors so we don't have to worry about `close` management. */
+ class file_descriptor {
+ private:
+@@ -206,6 +340,28 @@ struct module_file {
+     std::function<void()> m_free_data;
+ };
+ 
++namespace {
++std::atomic<uint64_t> g_mmap_batches{0};
++std::atomic<uint64_t> g_mmap_success{0};
++std::atomic<uint64_t> g_mmap_fallback{0};
++std::atomic<uint64_t> g_mmap_files{0};
++}
++
++extern "C" LEAN_EXPORT void lean_voyage_mmap_stats_get(uint64_t * batches, uint64_t * success,
++                                                       uint64_t * fallback, uint64_t * files) {
++    if (batches) *batches = g_mmap_batches.load(std::memory_order_relaxed);
++    if (success) *success = g_mmap_success.load(std::memory_order_relaxed);
++    if (fallback) *fallback = g_mmap_fallback.load(std::memory_order_relaxed);
++    if (files) *files = g_mmap_files.load(std::memory_order_relaxed);
++}
++
++extern "C" LEAN_EXPORT void lean_voyage_mmap_stats_reset(void) {
++    g_mmap_batches.store(0, std::memory_order_relaxed);
++    g_mmap_success.store(0, std::memory_order_relaxed);
++    g_mmap_fallback.store(0, std::memory_order_relaxed);
++    g_mmap_files.store(0, std::memory_order_relaxed);
++}
++
+ extern "C" LEAN_EXPORT object * lean_read_module_data_parts(b_obj_arg ofnames, object *) {
+     array_ref<string_ref> fnames(ofnames, true);
+ 
+@@ -266,6 +422,9 @@ extern "C" LEAN_EXPORT object * lean_read_module_data_parts(b_obj_arg ofnames, o
+         }
+     }
+ 
++    g_mmap_batches.fetch_add(1, std::memory_order_relaxed);
++    g_mmap_files.fetch_add(static_cast<uint64_t>(files.size()), std::memory_order_relaxed);
++
+ #ifndef LEAN_MMAP
+     bool is_mmap = false;
+ #else
+@@ -294,16 +453,29 @@ extern "C" LEAN_EXPORT object * lean_read_module_data_parts(b_obj_arg ofnames, o
+             };
+ #else
+             int fd = file.m_fd.get();
+-            // NOTE: `file.m_fd` does NOT need to outlive `buffer` after this call
+-            char * buffer = static_cast<char *>(mmap(base_addr, file.m_size, PROT_READ, MAP_PRIVATE, fd, 0));
+-            if (buffer == MAP_FAILED) {
+-                is_mmap = false;
+-                break;
++            char * buffer = nullptr;
++#ifdef LEAN_OLEAN_ADDRESS_RESERVE
++            // Fast path: carve out of pre-reserved address space.
++            buffer = get_olean_address_reserver().map_file(base_addr, file.m_size, fd);
++            if (buffer) {
++                size_t size = file.m_size;
++                file.m_free_data = [=]() {
++                    get_olean_address_reserver().unmap(buffer, size);
++                };
++            } else
++#endif
++            {
++                // NOTE: `file.m_fd` does NOT need to outlive `buffer` after this call
++                buffer = static_cast<char *>(mmap(base_addr, file.m_size, PROT_READ, MAP_PRIVATE, fd, 0));
++                if (buffer == MAP_FAILED) {
++                    is_mmap = false;
++                    break;
++                }
++                size_t size = file.m_size;
++                file.m_free_data = [=]() {
++                    lean_always_assert(munmap(buffer, size) == 0);
++                };
+             }
+-            size_t size = file.m_size;
+-            file.m_free_data = [=]() {
+-                lean_always_assert(munmap(buffer, size) == 0);
+-            };
+ #endif
+             if (buffer == base_addr) {
+                 file.m_buffer = buffer;
+@@ -320,6 +492,7 @@ extern "C" LEAN_EXPORT object * lean_read_module_data_parts(b_obj_arg ofnames, o
+     // if *any* file failed to mmap, read all of them into a single big allocation so that offsets
+     // between them are unchanged
+     if (!is_mmap) {
++        g_mmap_fallback.fetch_add(1, std::memory_order_relaxed);
+         for (auto & file : files) {
+             if (file.m_free_data) {
+                 file.m_free_data();
+@@ -343,6 +516,8 @@ extern "C" LEAN_EXPORT object * lean_read_module_data_parts(b_obj_arg ofnames, o
+         files[0].m_free_data = [=]() {
+             free_sized(big_buffer, big_size);
+         };
++    } else {
++        g_mmap_success.fetch_add(1, std::memory_order_relaxed);
+     }
+ 
+     std::vector<object_ref> res;

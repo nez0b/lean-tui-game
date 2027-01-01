@@ -1,0 +1,16 @@
+import Init.Prelude
+import Init.Notation
+import Init.Tactics
+import Init.TacticsExtra
+import Init.Core
+import Init.Guard
+import Init.Classical
+import Init.Data.Nat
+import Init.Data.Bool
+import Init.Data.String
+import Init.Data.List
+import Init.Data.Option
+import Init.Data.Prod
+import Init.SimpLemmas
+import Init.PropLemmas
+import Init.System.IO

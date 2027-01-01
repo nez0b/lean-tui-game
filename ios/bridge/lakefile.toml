@@ -1,0 +1,12 @@
+name = "voyage_check"
+version = "0.1.0"
+defaultTargets = ["VoyageCheck"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "VoyageCheck"
+srcDir = "lean"
+roots = ["VoyageCheck"]
+defaultFacets = ["static"]

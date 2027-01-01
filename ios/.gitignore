@@ -1,0 +1,12 @@
+# Large / regenerable build products
+build/
+vendor/
+**/.lake/
+*.o
+*.a
+module-cache/
+
+# Local Xcode / DerivedData if opened as a project later
+DerivedData/
+*.xcuserstate
+xcuserdata/
